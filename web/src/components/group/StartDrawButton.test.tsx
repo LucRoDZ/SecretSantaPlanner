@@ -38,12 +38,15 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("StartDrawButton", () => {
-  it("is off under 3 people and explains why", () => {
+  it("is off under 3 people and says how many are missing", () => {
     setup(2);
-    const button = screen.getByRole("button", { name: t("draw.start") });
-    expect(button).toBeDisabled();
-    const hint = screen.getByText(t("draw.needMore", { min: 3 }));
-    expect(button).toHaveAttribute("aria-describedby", hint.id);
+    expect(screen.getByRole("button", { name: t("draw.needMorePerson") })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: t("draw.start") })).toBeNull();
+  });
+
+  it("counts several missing people", () => {
+    setup(1);
+    expect(screen.getByRole("button", { name: t("draw.needMorePeople", { count: 2 }) })).toBeDisabled();
   });
 
   it("is on at 3 people and opens the confirmation", async () => {

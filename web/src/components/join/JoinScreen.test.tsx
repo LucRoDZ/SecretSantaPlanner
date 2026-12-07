@@ -20,6 +20,10 @@ const preview = {
   member_count: 4,
   status: "open",
   theme: "pine",
+  exchange_date: "2026-12-24",
+  budget_min: null,
+  budget_max: 30,
+  currency: "EUR",
 };
 const user = { id: "u1", pseudo: "lucas" };
 
@@ -56,6 +60,10 @@ describe("JoinScreen", () => {
     renderScreen();
     expect(await screen.findByText("Cousins 2026")).toBeInTheDocument();
     expect(screen.getByText(t("join.organisedBy", { name: "marie" }))).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Cousins 2026" })).toBeInTheDocument();
+    expect(screen.getByText(t("join.participants", { count: 4 }))).toBeInTheDocument();
+    expect(screen.getByText("€30 max")).toBeInTheDocument();
+    expect(screen.getByText("Dec 24")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: t("join.createAccount") })).toHaveAttribute(
       "href",
       "/register?next=%2Fjoin%2Fabc123",

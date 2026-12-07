@@ -40,7 +40,9 @@ const group: GroupDetail = {
   name: "Family",
   description: "Be kind",
   exchange_date: "2026-12-24",
-  max_budget_euros: 25,
+  budget_min: null,
+  budget_max: 25,
+  currency: "EUR",
   theme: "pine",
   status: "open",
   is_admin: true,
@@ -84,13 +86,52 @@ afterEach(() => {
 });
 
 describe("WaitingRoom", () => {
-  it("shows the group, its participants and the invite button", async () => {
+  it("shows the group, its count, its tiles and one h1", async () => {
     fetchMock.mockImplementation(() => reply(200, group));
     setup();
     expect(await screen.findByText("Louise")).toBeInTheDocument();
-    expect(screen.getByText(t("waitingRoom.statusOpen"))).toBeInTheDocument();
-    expect(screen.getByText(/Dec 24/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: t("group.invite") })).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1, name: "Family" })).toBeInTheDocument();
+    expect(screen.getByText(t("waitingRoom.moreNeeded", { count: 1 }))).toBeInTheDocument();
+    expect(screen.getByText("Dec 24")).toBeInTheDocument();
+    expect(screen.getByText("€25 max")).toBeInTheDocument();
+  });
+
+  it("sends the organiser to the invite screen to share the link", async () => {
+    fetchMock.mockImplementation(() => reply(200, group));
+    setup();
+    await userEvent.click(await screen.findByRole("button", { name: t("waitingRoom.share") }));
+    expect(push).toHaveBeenCalledWith("/groups/g1/invite");
+    expect(screen.getByRole("link", { name: t("waitingRoom.shareAgain") })).toHaveAttribute(
+      "href",
+      "/groups/g1/invite",
+    );
+    expect(screen.getByRole("link", { name: t("waitingRoom.settings") })).toHaveAttribute(
+      "href",
+      "/groups/g1/settings",
+    );
+  });
+
+  it("says when the group is ready to draw", async () => {
+    const third = { ...group.members[1], user_id: "u3", display_name: "Marc" };
+    fetchMock.mockImplementation(() => reply(200, { ...group, members: [...group.members, third] }));
+    setup();
+    expect(await screen.findByText(t("waitingRoom.readyToDraw"))).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: t("draw.start") })).toBeEnabled();
+  });
+
+  it("opens the wishlist editor from its row", async () => {
+    fetchMock.mockImplementation(() => reply(200, group));
+    setup();
+    await userEvent.click(await screen.findByRole("button", { name: new RegExp(t("waitingRoom.wishlistLabel")) }));
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("shows the days to go over the photo", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 11, 6, 15, 0) });
+    fetchMock.mockImplementation(() => reply(200, group));
+    setup();
+    expect(await screen.findByText(t("group.daysToGo", { count: 18 }))).toBeInTheDocument();
   });
 
   it("asks a lone organiser to share the link", async () => {
@@ -133,7 +174,7 @@ describe("WaitingRoom", () => {
   it("lets the organiser start the draw only with enough people", async () => {
     fetchMock.mockImplementation(() => reply(200, group));
     setup();
-    expect(await screen.findByRole("button", { name: t("draw.start") })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: t("draw.needMorePerson") })).toBeDisabled();
   });
 
   it("hides the draw button from members", async () => {
@@ -178,7 +219,7 @@ describe("WaitingRoom", () => {
     setup();
     expect(await screen.findByText(t("draw.doneTitle"))).toBeInTheDocument();
     expect(screen.getByRole("link", { name: t("draw.seeAgain") })).toHaveAttribute("href", "/groups/g1/reveal");
-    expect(screen.getByText(t("draw.progress", { opened: 1, total: 2 }))).toBeInTheDocument();
+    expect(screen.getByText(t("draw.openedOf", { opened: 1, total: 2 }))).toBeInTheDocument();
     expect(screen.getByRole("progressbar")).toBeInTheDocument();
     expect(push).not.toHaveBeenCalled();
   });

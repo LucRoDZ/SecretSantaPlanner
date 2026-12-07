@@ -1,35 +1,40 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState, type ReactNode } from "react";
+import { ActionBar } from "@/components/ui/ActionBar";
 import { Button } from "@/components/ui/Button";
 import { t } from "@/lib/i18n";
 import { MIN_DRAW_MEMBERS } from "@/lib/types";
 import { DrawConfirmSheet } from "./DrawConfirmSheet";
 
-export function StartDrawButton({ groupId, memberCount }: { groupId: string; memberCount: number }) {
+export interface StartDrawButtonProps {
+  groupId: string;
+  memberCount: number;
+  /** A secondary action under the button (share the link again). */
+  children?: ReactNode;
+}
+
+/** The organiser's primary action, in the bottom bar. Disabled, it says how many people are missing. */
+export function StartDrawButton({ groupId, memberCount, children }: StartDrawButtonProps) {
   const [confirming, setConfirming] = useState(false);
-  const hintId = useId();
-  const enough = memberCount >= MIN_DRAW_MEMBERS;
+  const missing = MIN_DRAW_MEMBERS - memberCount;
+  const enough = missing <= 0;
   return (
-    <div className="flex flex-col gap-2 px-4">
-      <Button
-        disabled={!enough}
-        aria-describedby={enough ? undefined : hintId}
-        onClick={() => setConfirming(true)}
-      >
-        {t("draw.start")}
+    <ActionBar>
+      <Button disabled={!enough} onClick={() => setConfirming(true)}>
+        {enough
+          ? t("draw.start")
+          : missing === 1
+            ? t("draw.needMorePerson")
+            : t("draw.needMorePeople", { count: missing })}
       </Button>
-      {enough ? null : (
-        <p id={hintId} className="text-secondary text-text-2">
-          {t("draw.needMore", { min: MIN_DRAW_MEMBERS })}
-        </p>
-      )}
+      {children}
       <DrawConfirmSheet
         groupId={groupId}
         memberCount={memberCount}
         open={confirming}
         onOpenChange={setConfirming}
       />
-    </div>
+    </ActionBar>
   );
 }

@@ -147,7 +147,7 @@ Légende des phases : **MVP** = version 1.0, **V1** = juste après, **V2** = plu
 | --- | --- | --- | --- |
 | F10 | Créer un groupe | Nom (2 à 60 caractères), montant maximum, date d'échange, message (280 caractères), thème de couleur ; l'administrateur est participant | MVP |
 | F11 | Lien d'invitation | Bouton copier, bouton partager (Web Share API si disponible), régénération avec confirmation | MVP |
-| F12 | Aperçu public du lien | Nom du groupe, pseudo de l'administrateur, nombre de participants ; aucune autre donnée | MVP |
+| F12 | Aperçu public du lien | Nom du groupe, pseudo de l'administrateur, nombre de participants, date d'échange et budget (phase 7, D42) ; aucune autre donnée | MVP |
 | F13 | Rejoindre un groupe | Nom affiché modifiable (2 à 30 caractères) ; refus propre si groupe `drawn`, plein, ou déjà membre | MVP |
 | F14 | Liste des participants | Avatars, noms affichés, badge administrateur ; mise à jour automatique toutes les 5 secondes | MVP |
 | F15 | Modifier le groupe | Tous les champs de F10, par l'administrateur, tant que le groupe est `open` ; nom et message modifiables après tirage | MVP |

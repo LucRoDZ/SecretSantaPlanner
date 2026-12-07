@@ -26,6 +26,17 @@ def list_user_groups(db: Session, user: User) -> list[Group]:
     )
 
 
+def _check_budget(budget_min: int | None, budget_max: int | None) -> None:
+    """Both bounds set: the minimum cannot exceed the maximum."""
+    if budget_min is not None and budget_max is not None and budget_min > budget_max:
+        raise AppError(
+            422,
+            "VALIDATION_ERROR",
+            "Some fields need another look.",
+            [{"field": "budget_min", "message": "The minimum can't be above the maximum."}],
+        )
+
+
 def create_group(db: Session, user: User, body: GroupCreate) -> Group:
     # Lock the user's row so two concurrent creations cannot both pass the RG19 count.
     db.execute(select(User.id).where(User.id == user.id).with_for_update())
@@ -34,11 +45,14 @@ def create_group(db: Session, user: User, body: GroupCreate) -> Group:
     )
     if (administered or 0) >= MAX_ADMINISTERED_GROUPS:
         raise too_many_groups()
+    _check_budget(body.budget_min, body.budget_max)
     group = Group(
         admin_id=user.id,
         name=body.name,
         description=body.description,
-        max_budget_euros=body.max_budget_euros,
+        budget_min=body.budget_min,
+        budget_max=body.budget_max,
+        currency=body.currency,
         exchange_date=body.exchange_date,
         theme=body.theme,
         invite_code=new_unique_code(db),
@@ -53,7 +67,7 @@ def create_group(db: Session, user: User, body: GroupCreate) -> Group:
 def update_group(db: Session, user: User, group_id: uuid.UUID, body: GroupUpdate) -> Group:
     group = get_group_as_admin(db, group_id, user)
     sent = body.model_fields_set
-    nulls = [f for f in ("name", "theme") if f in sent and getattr(body, f) is None]
+    nulls = [f for f in ("name", "theme", "currency") if f in sent and getattr(body, f) is None]
     if nulls:
         raise AppError(
             422,
@@ -63,6 +77,9 @@ def update_group(db: Session, user: User, group_id: uuid.UUID, body: GroupUpdate
         )
     if group.status == "drawn" and sent - _LOCKED_FREE_FIELDS:
         raise group_locked()
+    budget_min = body.budget_min if "budget_min" in sent else group.budget_min
+    budget_max = body.budget_max if "budget_max" in sent else group.budget_max
+    _check_budget(budget_min, budget_max)
     for field in sent:
         setattr(group, field, getattr(body, field))
     db.commit()

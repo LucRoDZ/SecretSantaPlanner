@@ -7,7 +7,8 @@
 
 ## Critères de fin de phase
 
-Toutes les phases sont archivées dans `docs/archive/`.
+Phases 1 à 7 archivées dans `docs/archive/`.
+
 
 ## Décisions prises
 - D1 : branche de base `master` (pas `main`).
@@ -50,6 +51,9 @@ Toutes les phases sont archivées dans `docs/archive/`.
 - D37 : la page du groupe ne bascule vers `/reveal` que sur un passage open → drawn observé ; sinon bouton « Open my gift » (pas de boucle avec Retour).
 - D38 : le service worker ne met en cache que la page hors ligne et les icônes, en réseau d'abord ; `/api/*` et les pages ne passent jamais par le cache.
 - D39 : production sur le VPS (`/opt/apps/santa-planner`, stack `/opt/forge/stacks/santa-planner`), mise à jour par `deploy/deploy.sh` ; l'API ne croit `X-Forwarded-For` que du réseau `proxy`.
+- D40 : budget en unités entières de la devise du groupe, 1 à 100 000, min ≤ max ; devises EUR, USD, GBP, CHF, CAD, AUD, JPY, SEK, NOK, DKK, PLN ; `max_budget_euros` renommé `budget_max`.
+- D41 : refonte phase 7 : interface claire uniquement, Outfit, photo Pexels libre ; le choix du thème disparaît de l'interface (colonne conservée).
+- D42 : l'aperçu public du lien (F12) montre aussi la date d'échange et le budget, comme l'invitation de la référence ; rien d'autre.
 
 ## Problèmes bloquants
 

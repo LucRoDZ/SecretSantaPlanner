@@ -9,7 +9,7 @@ from app.tests.factories import CSRF, act_as, make_group, make_user
 def test_reveal_flow(client: TestClient, db: Session) -> None:
     admin = make_user(db)
     others = [make_user(db), make_user(db), make_user(db)]
-    group = make_group(db, admin, others, max_budget_euros=30)
+    group = make_group(db, admin, others, budget_max=30)
     for m in db.query(GroupMember).filter_by(group_id=group.id):
         m.wishlist = f"wish-{m.user_id}"
     db.commit()
@@ -30,7 +30,7 @@ def test_reveal_flow(client: TestClient, db: Session) -> None:
     body = res.json()
     assert body["receiver"]["user_id"] == str(pair.receiver_id)
     assert body["receiver_wishlist"] == f"wish-{pair.receiver_id}"
-    assert body["max_budget_euros"] == 30
+    assert body["budget_max"] == 30
     assert body["receiver"]["is_deleted"] is False
 
     member = db.get(GroupMember, (group.id, giver.id))

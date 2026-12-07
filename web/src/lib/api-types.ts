@@ -417,12 +417,20 @@ export interface components {
          * @description R11 body (F10).
          */
         GroupCreate: {
+            /** Budget Max */
+            budget_max?: number | null;
+            /** Budget Min */
+            budget_min?: number | null;
+            /**
+             * Currency
+             * @default EUR
+             * @enum {string}
+             */
+            currency: "EUR" | "USD" | "GBP" | "CHF" | "CAD" | "AUD" | "JPY" | "SEK" | "NOK" | "DKK" | "PLN";
             /** Description */
             description?: string | null;
             /** Exchange Date */
             exchange_date?: string | null;
-            /** Max Budget Euros */
-            max_budget_euros?: number | null;
             /** Name */
             name: string;
             /**
@@ -440,6 +448,15 @@ export interface components {
          *     has_opened: the caller has opened their gift (R22 called once since the last draw).
          */
         GroupDetail: {
+            /** Budget Max */
+            budget_max: number | null;
+            /** Budget Min */
+            budget_min: number | null;
+            /**
+             * Currency
+             * @enum {string}
+             */
+            currency: "EUR" | "USD" | "GBP" | "CHF" | "CAD" | "AUD" | "JPY" | "SEK" | "NOK" | "DKK" | "PLN";
             /** Description */
             description: string | null;
             /** Draw Cancelled At */
@@ -459,8 +476,6 @@ export interface components {
             invite_code: string | null;
             /** Is Admin */
             is_admin: boolean;
-            /** Max Budget Euros */
-            max_budget_euros: number | null;
             /** Members */
             members: components["schemas"]["Member"][];
             /** My Wishlist */
@@ -485,6 +500,15 @@ export interface components {
          * @description R10 item (F19). member_preview_avatars: the first 5 members by joined_at.
          */
         GroupSummary: {
+            /** Budget Max */
+            budget_max: number | null;
+            /** Budget Min */
+            budget_min: number | null;
+            /**
+             * Currency
+             * @enum {string}
+             */
+            currency: "EUR" | "USD" | "GBP" | "CHF" | "CAD" | "AUD" | "JPY" | "SEK" | "NOK" | "DKK" | "PLN";
             /** Exchange Date */
             exchange_date: string | null;
             /**
@@ -494,8 +518,6 @@ export interface components {
             id: string;
             /** Is Admin */
             is_admin: boolean;
-            /** Max Budget Euros */
-            max_budget_euros: number | null;
             /** Member Count */
             member_count: number;
             /** Member Preview Avatars */
@@ -516,15 +538,20 @@ export interface components {
         /**
          * GroupUpdate
          * @description R13 body (F15). Only the fields sent are changed (model_fields_set); sending null clears
-         *     description, max_budget_euros or exchange_date. name and theme cannot be null.
+         *     description, budget_min, budget_max or exchange_date. name, theme and currency cannot be null.
+         *     budget_min <= budget_max is checked on the merged values (422 on budget_min).
          */
         GroupUpdate: {
+            /** Budget Max */
+            budget_max?: number | null;
+            /** Budget Min */
+            budget_min?: number | null;
+            /** Currency */
+            currency?: ("EUR" | "USD" | "GBP" | "CHF" | "CAD" | "AUD" | "JPY" | "SEK" | "NOK" | "DKK" | "PLN") | null;
             /** Description */
             description?: string | null;
             /** Exchange Date */
             exchange_date?: string | null;
-            /** Max Budget Euros */
-            max_budget_euros?: number | null;
             /** Name */
             name?: string | null;
             /** Theme */
@@ -551,6 +578,17 @@ export interface components {
         InvitePreview: {
             /** Admin Pseudo */
             admin_pseudo: string;
+            /** Budget Max */
+            budget_max: number | null;
+            /** Budget Min */
+            budget_min: number | null;
+            /**
+             * Currency
+             * @enum {string}
+             */
+            currency: "EUR" | "USD" | "GBP" | "CHF" | "CAD" | "AUD" | "JPY" | "SEK" | "NOK" | "DKK" | "PLN";
+            /** Exchange Date */
+            exchange_date: string | null;
             /** Group Id */
             group_id: string | null;
             /** Group Name */
@@ -636,8 +674,15 @@ export interface components {
          * @description R22 response: only the caller's own receiver (RG12, RG17).
          */
         Reveal: {
-            /** Max Budget Euros */
-            max_budget_euros: number | null;
+            /** Budget Max */
+            budget_max: number | null;
+            /** Budget Min */
+            budget_min: number | null;
+            /**
+             * Currency
+             * @enum {string}
+             */
+            currency: "EUR" | "USD" | "GBP" | "CHF" | "CAD" | "AUD" | "JPY" | "SEK" | "NOK" | "DKK" | "PLN";
             receiver: components["schemas"]["RevealReceiver"];
             /** Receiver Wishlist */
             receiver_wishlist: string | null;

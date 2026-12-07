@@ -27,7 +27,7 @@ export function Sheet({ open, onOpenChange, title, description, children, classN
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild forceMount>
               <motion.div
-                className="fixed inset-0 z-40 bg-black/40"
+                className="fixed inset-0 z-40 bg-ink/40"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -41,7 +41,7 @@ export function Sheet({ open, onOpenChange, title, description, children, classN
               >
                 <motion.div
                   className={cn(
-                    "pointer-events-auto relative w-full max-w-[480px] rounded-t-sheet bg-surface px-4 pb-[calc(env(safe-area-inset-bottom)+16px)] pt-2 text-text shadow-[0_8px_24px_rgb(0_0_0/0.10)] focus:outline-none",
+                    "pointer-events-auto relative w-full max-w-[480px] rounded-t-sheet bg-surface px-4 pb-[calc(env(safe-area-inset-bottom)+16px)] pt-2 text-text focus:outline-none",
                     className,
                   )}
                   initial={reduce ? { opacity: 0 } : { y: "100%" }}

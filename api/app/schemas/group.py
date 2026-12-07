@@ -7,6 +7,8 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, BeforeValidator, Field, StringConstraints
 
 Theme = Literal["red", "pine", "graphite"]
+# Amounts are whole units of the group currency (phase 7, D40).
+Currency = Literal["EUR", "USD", "GBP", "CHF", "CAD", "AUD", "JPY", "SEK", "NOK", "DKK", "PLN"]
 GroupStatus = Literal["open", "drawn"]
 
 MAX_MEMBERS = 50  # RG7
@@ -30,7 +32,7 @@ Wishlist = Annotated[
     Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None,
     BeforeValidator(_blank_to_none),
 ]
-Budget = Annotated[int | None, Field(ge=1, le=1000)]
+Budget = Annotated[int | None, Field(ge=1, le=100000)]
 
 
 class GroupCreate(BaseModel):
@@ -38,18 +40,23 @@ class GroupCreate(BaseModel):
 
     name: GroupName
     description: Description = None
-    max_budget_euros: Budget = None
+    budget_min: Budget = None
+    budget_max: Budget = None
+    currency: Currency = "EUR"
     exchange_date: date | None = None
     theme: Theme = "red"
 
 
 class GroupUpdate(BaseModel):
     """R13 body (F15). Only the fields sent are changed (model_fields_set); sending null clears
-    description, max_budget_euros or exchange_date. name and theme cannot be null."""
+    description, budget_min, budget_max or exchange_date. name, theme and currency cannot be null.
+    budget_min <= budget_max is checked on the merged values (422 on budget_min)."""
 
     name: GroupName | None = None
     description: Description = None
-    max_budget_euros: Budget = None
+    budget_min: Budget = None
+    budget_max: Budget = None
+    currency: Currency | None = None
     exchange_date: date | None = None
     theme: Theme | None = None
 
@@ -66,7 +73,9 @@ class GroupSummary(BaseModel):
     name: str
     status: GroupStatus
     theme: Theme
-    max_budget_euros: int | None
+    budget_min: int | None
+    budget_max: int | None
+    currency: Currency
     exchange_date: date | None
     member_count: int
     member_preview_avatars: list[MemberPreview]
@@ -96,7 +105,9 @@ class GroupDetail(BaseModel):
     description: str | None
     status: GroupStatus
     theme: Theme
-    max_budget_euros: int | None
+    budget_min: int | None
+    budget_max: int | None
+    currency: Currency
     exchange_date: date | None
     invite_code: str | None
     is_admin: bool
@@ -123,6 +134,10 @@ class InvitePreview(BaseModel):
     member_count: int
     status: GroupStatus
     theme: Theme
+    exchange_date: date | None
+    budget_min: int | None
+    budget_max: int | None
+    currency: Currency
     is_member: bool
     group_id: uuid.UUID | None
 
@@ -155,4 +170,6 @@ class Reveal(BaseModel):
 
     receiver: RevealReceiver
     receiver_wishlist: str | None
-    max_budget_euros: int | None
+    budget_min: int | None
+    budget_max: int | None
+    currency: Currency

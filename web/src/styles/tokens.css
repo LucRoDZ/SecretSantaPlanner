@@ -1,38 +1,54 @@
+/* Phase 7 direction (docs/design-log.md section 7): white everywhere, one light scheme only,
+   soft grey tiles without borders, one warm red for the main action, Outfit for titles only. */
 @theme {
   --color-*: initial;
-  /* Kept for the switch thumb and the sheet backdrop, which stay the same in both schemes. */
   --color-white: #ffffff;
   --color-black: #000000;
 
-  --color-bg: #f2f2f7;
+  --color-bg: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-2: #e5e5ea;
-  --color-text: #1c1c1e;
-  --color-text-2: #636366;
-  --color-separator: #d1d1d6;
-  --color-accent: #c8102e;
+  --color-surface-2: #f4f4f6; /* tiles, rows, fields */
+  --color-surface-3: #e9e9ed; /* pressed tile, unselected track */
+  --color-text: #111214;
+  --color-text-2: #6b6e76;
+  --color-separator: #e7e7ea;
+  --color-accent: #e0294b;
   --color-accent-pressed: color-mix(in srgb, var(--color-accent) 85%, black);
   --color-accent-soft: #fdecef;
   --color-on-accent: #ffffff;
-  --color-success: #34c759;
-  --color-danger: #d70015;
+  --color-ink: #111214; /* selected chip, secondary pill */
+  --color-on-ink: #ffffff;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e7f4ec;
+  --color-danger: #c4112f;
 
-  --radius-field: 10px;
-  --radius-button: 14px;
-  --radius-sheet: 22px;
+  --radius-field: 16px;
+  --radius-tile: 24px;
+  --radius-button: 999px;
+  --radius-sheet: 28px;
 
-  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Public Sans", sans-serif;
-  --font-voice: "Young Serif", "New York", Georgia, serif;
+  /* P7.9: Outfit only for what is read at a glance (screen titles, big numbers, the drawn name);
+     everything else is the system font with the scale of /opt/inventaire/docs/hig.md. */
+  --font-ui: system-ui, -apple-system, "SF Pro Text", sans-serif; /* system-ui is Roboto on Android */
+  --font-voice: "Outfit Variable", system-ui, -apple-system, sans-serif;
 
+  --text-display: 64px;
+  --text-display--line-height: 1;
   --text-large-title: 34px;
+  --text-large-title--line-height: 41px;
   --text-title: 22px;
+  --text-title--line-height: 28px;
   --text-body: 17px;
+  --text-body--line-height: 22px;
   --text-secondary: 15px;
+  --text-secondary--line-height: 20px;
   --text-caption: 13px;
+  --text-caption--line-height: 18px;
 }
 
+/* Group themes keep only their accent; text and surfaces never change. */
 [data-theme="red"] {
-  --color-accent: #c8102e;
+  --color-accent: #e0294b;
   --color-accent-soft: #fdecef;
 }
 
@@ -46,38 +62,6 @@
   --color-accent-soft: #ebebed;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #000000;
-    --color-surface: #1c1c1e;
-    --color-surface-2: #2c2c2e;
-    --color-text: #ffffff;
-    --color-text-2: #98989f;
-    --color-separator: #38383a;
-    --color-accent: #ff453a;
-    --color-accent-soft: #3a1418;
-    --color-on-accent: #000000;
-    --color-success: #30d158;
-    --color-danger: #ff453a;
-  }
-
-  [data-theme="red"] {
-    --color-accent: #ff453a;
-    --color-accent-soft: #3a1418;
-  }
-
-  [data-theme="pine"] {
-    --color-accent: #3ddc84;
-    --color-accent-soft: #0f2a1e;
-  }
-
-  [data-theme="graphite"] {
-    --color-accent: #aeaeb2;
-    --color-accent-soft: #2c2c2e;
-  }
-}
-
-/* Recomputed on each themed element so the pressed shade follows its own accent. */
 [data-theme] {
   --color-accent-pressed: color-mix(in srgb, var(--color-accent) 85%, black);
 }

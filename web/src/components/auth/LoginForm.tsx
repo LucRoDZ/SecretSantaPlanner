@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { buttonClasses } from "@/components/ui/buttonClasses";
 import { ActionBar } from "@/components/ui/ActionBar";
 import { Button } from "@/components/ui/Button";
 import { PasswordField } from "@/components/ui/PasswordField";
@@ -80,7 +81,7 @@ export function LoginForm() {
   return (
     <>
       {expired ? (
-        <p role="status" className="mb-4 rounded-card bg-accent-soft px-4 py-3 text-secondary">
+        <p role="status" className="mb-4 rounded-field bg-accent-soft px-4 py-3 text-secondary">
           {t("login.sessionExpired")}
         </p>
       ) : null}
@@ -104,20 +105,14 @@ export function LoginForm() {
             {formError}
           </p>
         ) : null}
-        <p className="text-center text-secondary text-text-2">
-          {t("login.noAccount")}{" "}
-          <Link
-            href={authUrl("/register", next)}
-            className="inline-flex min-h-11 items-center font-semibold text-accent"
-          >
-            {t("login.createAccountLink")}
-          </Link>
-        </p>
       </form>
       <ActionBar>
         <Button type="submit" form="login-form" loading={mutation.isPending || mutation.isSuccess}>
           {t("login.submit")}
         </Button>
+        <Link href={authUrl("/register", next)} className={buttonClasses("ghost")}>
+          {t("login.createAccountLink")}
+        </Link>
       </ActionBar>
     </>
   );

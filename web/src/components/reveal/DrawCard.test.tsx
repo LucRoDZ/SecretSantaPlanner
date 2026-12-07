@@ -8,7 +8,9 @@ import { DrawCard } from "./DrawCard";
 const base: Reveal = {
   receiver: { user_id: "u2", display_name: "Camille", avatar_url: null, is_deleted: false },
   receiver_wishlist: "A good book\nWool socks",
-  max_budget_euros: 25,
+  budget_min: null,
+  budget_max: 25,
+  currency: "EUR",
 };
 
 describe("DrawCard", () => {
@@ -16,7 +18,7 @@ describe("DrawCard", () => {
     render(<DrawCard reveal={base} onDone={vi.fn()} />);
     expect(screen.getByRole("heading", { level: 2, name: "Camille" })).toBeInTheDocument();
     expect(screen.getByText(t("reveal.givingTo"))).toBeInTheDocument();
-    expect(screen.getByText(t("group.budget", { amount: 25 }))).toBeInTheDocument();
+    expect(screen.getByText("€25 max")).toBeInTheDocument();
     expect(screen.getByText(/A good book/)).toHaveClass("whitespace-pre-line");
     expect(screen.getByRole("img")).toHaveTextContent("C");
   });
@@ -33,7 +35,7 @@ describe("DrawCard", () => {
   });
 
   it("shows the empty state without ideas and the no-budget label", () => {
-    render(<DrawCard reveal={{ ...base, receiver_wishlist: null, max_budget_euros: null }} onDone={vi.fn()} />);
+    render(<DrawCard reveal={{ ...base, receiver_wishlist: null, budget_max: null }} onDone={vi.fn()} />);
     expect(screen.getByText(t("reveal.noIdeas"))).toBeInTheDocument();
     expect(screen.getByText(t("group.noBudget"))).toBeInTheDocument();
   });

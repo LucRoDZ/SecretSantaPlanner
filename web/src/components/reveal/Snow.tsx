@@ -5,7 +5,7 @@ const FLAKES = Array.from({ length: 14 }, (_, i) => ({
   size: 3 + (i % 3) * 2,
   duration: 7 + (i % 5) * 2,
   delay: -((i * 1.7) % 9),
-  opacity: 0.35 + (i % 4) * 0.15,
+  opacity: 0.5 + (i % 4) * 0.1,
 }));
 
 /** A few flakes drifting down in pure CSS. Decorative only. */
@@ -16,7 +16,7 @@ export function Snow() {
       {FLAKES.map((f, i) => (
         <span
           key={i}
-          className="absolute top-0 rounded-full bg-white"
+          className="absolute top-0 rounded-full bg-surface-3"
           style={{
             left: f.left,
             width: f.size,

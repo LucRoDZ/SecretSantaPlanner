@@ -86,7 +86,7 @@ export default function RevealPage() {
     const cancelled = reveal.error instanceof ApiError && reveal.error.code === "GROUP_NOT_DRAWN";
     if (cancelled) {
       return (
-        <AppShell theme={group.theme} className="flex flex-col items-start gap-4 pt-16">
+        <AppShell className="flex flex-col items-start gap-4 pt-16">
           <p role="alert" className="text-body text-text">
             {t("reveal.cancelled")}
           </p>
@@ -102,7 +102,7 @@ export default function RevealPage() {
       );
     }
     return (
-      <AppShell theme={group.theme} className="flex flex-col items-start gap-4 pt-16">
+      <AppShell className="flex flex-col items-start gap-4 pt-16">
         <p role="alert" className="text-body text-text">
           {t("reveal.error")}
         </p>
@@ -114,7 +114,7 @@ export default function RevealPage() {
   const showCard = reveal.data && (alreadyOpened || (phase === "opening" && animationDone));
   if (showCard && reveal.data) {
     return (
-      <AppShell theme={group.theme}>
+      <AppShell>
         <DrawCard reveal={reveal.data} onDone={goBack} />
       </AppShell>
     );
@@ -131,13 +131,13 @@ export default function RevealPage() {
   }
 
   if (phase === "opening") {
-    return <GiftOpening theme={group.theme} onDone={() => setAnimationDone(true)} />;
+    return <GiftOpening onDone={() => setAnimationDone(true)} />;
   }
 
   return (
     <>
       <GiftScene
-      theme={group.theme}
+     
       onOpen={() => {
         if (started.current) return;
         started.current = true;
@@ -148,7 +148,7 @@ export default function RevealPage() {
       {/* Opening can wait (P5 of the spec: "close and come back later"): a way back to the group without seeing the draw. */}
       <Link
         href={`/groups/${id}`}
-        className="fixed left-4 top-[calc(env(safe-area-inset-top)+16px)] z-50 inline-flex min-h-11 items-center rounded-full bg-black/25 px-4 text-secondary font-semibold text-white focus-visible:outline-2 focus-visible:outline-white"
+        className="fixed left-4 top-[calc(env(safe-area-inset-top)+16px)] z-50 inline-flex min-h-11 items-center rounded-full bg-surface-2 px-4 text-secondary font-semibold text-text focus-visible:outline-2 focus-visible:outline-accent"
       >
         {t("reveal.close")}
       </Link>

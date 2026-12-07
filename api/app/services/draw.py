@@ -110,7 +110,9 @@ def reveal(db: Session, group_id: uuid.UUID, user: User) -> Reveal:
             is_deleted=deleted,
         ),
         receiver_wishlist=receiver.wishlist,
-        max_budget_euros=group.max_budget_euros,
+        budget_min=group.budget_min,
+        budget_max=group.budget_max,
+        currency=group.currency,  # type: ignore[arg-type]
     )
     db.commit()
     return out

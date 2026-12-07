@@ -3,32 +3,35 @@ import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/Toast";
 import { ApiError } from "@/lib/api";
+import { t } from "@/lib/i18n";
 import type { GroupCreate } from "@/lib/types";
 import { GroupForm } from "./GroupForm";
 
 beforeAll(() => {
-  // jsdom has no ResizeObserver; the Radix switch measures its button.
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
+  window.matchMedia ??= ((query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+    onchange: null,
+  })) as unknown as typeof window.matchMedia;
 });
 
 function setup(props: Partial<Parameters<typeof GroupForm>[0]> = {}) {
   const onSubmit = vi.fn<(v: GroupCreate) => Promise<void>>().mockResolvedValue(undefined);
   render(
     <ToastProvider>
-      <GroupForm submitLabel="Create" onSubmit={onSubmit} {...props} />
+      <GroupForm submitLabel="Save" onSubmit={onSubmit} {...props} />
     </ToastProvider>,
   );
   return { onSubmit, user: userEvent.setup() };
 }
 
-const submitButton = () => screen.getByRole("button", { name: "Create" });
+const submitButton = () => screen.getByRole("button", { name: "Save" });
+const nameField = () => screen.getByLabelText(t("groupForm.nameLabel"));
 
 describe("GroupForm", () => {
   it("can be sent again after a successful save (settings page stays open)", async () => {
@@ -42,66 +45,54 @@ describe("GroupForm", () => {
 
   it("rejects a name that is too short", async () => {
     const { onSubmit, user } = setup();
-    await user.type(screen.getByLabelText("Group name"), "A");
+    await user.type(nameField(), "A");
     await user.click(submitButton());
     expect(await screen.findByText(/between 2 and 60/)).toBeInTheDocument();
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
-  it("rejects a budget out of range", async () => {
-    const { onSubmit, user } = setup({ initial: { name: "Cousins" } });
-    const amount = screen.getByLabelText("Amount in euros");
-    await user.clear(amount);
-    await user.type(amount, "5000");
-    await user.click(submitButton());
-    expect(await screen.findByText(/between 1 and 1000/)).toBeInTheDocument();
-    expect(onSubmit).not.toHaveBeenCalled();
-  });
-
-  it("sends a null budget when the field is empty, and the chosen theme", async () => {
+  it("sends no budget and the default currency for a bare group", async () => {
     const { onSubmit, user } = setup();
-    await user.type(screen.getByLabelText("Group name"), "Cousins");
-    await user.click(screen.getByRole("radio", { name: "Pine" }));
+    await user.type(nameField(), "Cousins");
     await user.click(submitButton());
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit).toHaveBeenCalledWith({
       name: "Cousins",
-      max_budget_euros: null,
       exchange_date: null,
       description: null,
-      theme: "pine",
+      theme: "red",
+      budget_min: null,
+      budget_max: null,
+      currency: "EUR",
     });
   });
 
-  it("keeps slider and number field in sync and sends the amount and date", async () => {
-    const { onSubmit, user } = setup({ initial: { name: "Cousins", max_budget_euros: 20 } });
-    fireEvent.change(screen.getByRole("slider"), { target: { value: "45" } });
-    expect(screen.getByLabelText("Amount in euros")).toHaveValue(45);
-    fireEvent.change(screen.getByLabelText("Exchange date"), { target: { value: "2026-12-24" } });
+  it("shows the stored budget and sends the edited one with the date", async () => {
+    const { onSubmit, user } = setup({
+      initial: { name: "Cousins", budget_min: 10, budget_max: 30, currency: "USD" },
+    });
+    expect(screen.getByRole("radio", { name: t("groupForm.budgetBoth") })).toBeChecked();
+    await user.click(
+      screen.getByRole("button", { name: t("groupForm.increase", { label: t("groupForm.maxLabel") }) }),
+    );
+    fireEvent.change(screen.getByLabelText(t("groupForm.dateLabel")), { target: { value: "2026-12-24" } });
     await user.click(submitButton());
     await waitFor(() => expect(onSubmit).toHaveBeenCalled());
     expect(onSubmit.mock.calls[0][0]).toMatchObject({
-      max_budget_euros: 45,
+      budget_min: 10,
+      budget_max: 35,
+      currency: "USD",
       exchange_date: "2026-12-24",
     });
   });
 
-  it("the no-budget switch clears and restores the amount", async () => {
-    const { user } = setup({ initial: { name: "Cousins", max_budget_euros: 30 } });
-    await user.click(screen.getByRole("switch", { name: "No budget" }));
-    expect(screen.getByLabelText("Amount in euros")).toHaveValue(null);
-    await user.click(screen.getByRole("switch", { name: "No budget" }));
-    expect(screen.getByLabelText("Amount in euros")).toHaveValue(30);
-  });
-
   it("locks everything but name and message", () => {
-    setup({ lockedFields: true, initial: { name: "Cousins", max_budget_euros: 20 } });
-    expect(screen.getByLabelText("Group name")).toBeEnabled();
-    expect(screen.getByLabelText("Message to the group")).toBeEnabled();
-    expect(screen.getByLabelText("Amount in euros")).toBeDisabled();
-    expect(screen.getByLabelText("Exchange date")).toBeDisabled();
-    expect(screen.getByRole("radio", { name: "Pine" })).toBeDisabled();
-    expect(screen.getByRole("switch", { name: "No budget" })).toBeDisabled();
+    setup({ lockedFields: true, initial: { name: "Cousins", budget_max: 20 } });
+    expect(nameField()).toBeEnabled();
+    expect(screen.getByLabelText(t("groupForm.descriptionLabel"))).toBeEnabled();
+    expect(screen.getByLabelText(t("groupForm.dateLabel"))).toBeDisabled();
+    expect(screen.getByRole("radio", { name: t("groupForm.budgetMax") })).toBeDisabled();
+    expect(screen.getByText(t("groupForm.lockedHint"))).toBeInTheDocument();
   });
 
   it("attaches server field errors to their field", async () => {
@@ -109,12 +100,12 @@ describe("GroupForm", () => {
       .fn()
       .mockRejectedValue(
         new ApiError(422, "VALIDATION_ERROR", "Invalid", [
-          { field: "name", message: "That name is not allowed." },
+          { field: "budget_min", message: "The minimum cannot be above the maximum." },
         ]),
       );
-    const { user } = setup({ initial: { name: "Cousins" }, onSubmit });
+    const { user } = setup({ initial: { name: "Cousins", budget_min: 50, budget_max: 20 }, onSubmit });
     await user.click(submitButton());
-    expect(await screen.findByText("That name is not allowed.")).toBeInTheDocument();
+    expect(await screen.findByText("The minimum cannot be above the maximum.")).toBeInTheDocument();
   });
 
   it("shows a toast for other server errors", async () => {

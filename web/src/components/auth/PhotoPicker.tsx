@@ -90,7 +90,7 @@ export function PhotoPicker({ value, onChange, error }: PhotoPickerProps) {
           type="button"
           onClick={() => inputRef.current?.click()}
           aria-describedby={message ? errorId : undefined}
-          className="flex size-24 flex-col items-center justify-center gap-1 rounded-full border border-dashed border-separator bg-surface text-caption text-text-2 focus-visible:outline-2 focus-visible:outline-accent"
+          className="flex size-24 flex-col items-center justify-center gap-1 rounded-full bg-surface-2 text-caption text-text-2 focus-visible:outline-2 focus-visible:outline-accent"
         >
           <Camera aria-hidden className="size-6" />
           <span>{t("register.photoAdd")}</span>

@@ -29,9 +29,9 @@ export function DrawCancelledBanner({ groupId, cancelledAt }: { groupId: string;
   }
 
   return (
-    <div role="status" className="mx-4 flex items-start gap-3 rounded-sheet bg-surface-2 p-4">
+    <div role="status" className="flex items-start gap-3 rounded-tile bg-surface-2 p-4">
       <div className="flex flex-1 flex-col gap-1">
-        <p className="font-voice text-title text-text">{t("draw.cancelledBanner")}</p>
+        <p className="text-body font-semibold text-text">{t("draw.cancelledBanner")}</p>
         <p className="text-secondary text-text-2">{t("draw.cancelledBannerHint")}</p>
       </div>
       <button

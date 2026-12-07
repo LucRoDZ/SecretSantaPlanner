@@ -36,14 +36,18 @@ const drawn = {
   theme: "pine",
   status: "drawn",
   has_opened: false,
-  max_budget_euros: 25,
+  budget_min: null,
+  budget_max: 25,
+  currency: "EUR",
   members: [],
 } as unknown as GroupDetail;
 
 const reveal: Reveal = {
   receiver: { user_id: "u2", display_name: "Louise", avatar_url: null, is_deleted: false },
   receiver_wishlist: null,
-  max_budget_euros: 25,
+  budget_min: null,
+  budget_max: 25,
+  currency: "EUR",
 };
 
 const fetchMock = vi.fn();

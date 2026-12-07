@@ -115,3 +115,19 @@ Coché (x) seulement si vérifié dans le code en 5.1 ; vide si non vérifiable 
 | S14 Profil et compte | | x | x | x | x | x | | x | x | | Photo, mot de passe, suppression : chargement et erreur ; déconnexion : libellé « Logging you out… » (ajouté en 5.1). |
 | S15 États d'erreur | | x | x | x | x | x | | x | x | | 404, lien invalide, session expirée, réseau : `ErrorScreen`. |
 | S16 Modales | | x | x | x | x | x | | x | x | | Titre, conséquence, boutons ; saisie du nom pour la suppression. |
+
+## 7. Refonte (phase 7) : blanc, net, photo
+
+Demande de l'utilisateur (7 décembre 2026) : l'interface précédente fait « IA », le fond sombre déplaît, l'en-tête serif aussi. Référence fournie : une app de tirage au sort entre amis, épurée, à grands titres gras, cartes grises arrondies et photo de branchages. On en reprend la grammaire, pas l'écran : textes, structure et identité restent les nôtres. Remplace les sections 2, 4 et 5 là où elles divergent.
+
+- **Fond** : blanc partout (`bg`), un seul schéma clair, plus de mode sombre.
+- **Surfaces** : tuiles `surface-2` (#f4f4f6) sans bordure ni ombre, rayon `--radius-tile` 24 px ; champs sur la même teinte, rayon 16 px. Séparateurs rares.
+- **Police** : Outfit (variable, auto-hébergée) pour les titres d'écran, grands nombres et nom tiré ; police du système (échelle de l'inventaire, `hig.md`) pour tout le reste (P7.9). Titres de page 36 px, graisse 700, interlettrage -0,02 em, alignés à gauche, sur deux lignes au besoin (« A budget / for the gifts? »). Grands nombres (montant, inscrits) 64 px, 700. Corps 17 px 400, secondaire 15 px `text-2`. Libellés de tuile 15 px `text-2` au-dessus de la valeur 24 px 600.
+- **Action principale** : une seule par écran, pilule pleine largeur 60 px, `accent` (#e0294b), texte blanc 18 px 600, collée en bas (`ActionBar`, fond blanc, sans flou). Action secondaire : lien texte centré sous le bouton, ou bouton rond 60 px `surface-2` à côté (copier).
+- **Choix** : pastilles (chips) 48 px, rayon plein ; non choisie `surface-2` texte `text`, choisie `ink` (#111214) texte blanc. Montants rapides : texte seul, le choisi en `accent`.
+- **Rangées** : tuile pleine largeur, pictogramme lucide dans un carré 44 px `accent-soft` ou `success-soft`, titre 17 px 600, sous-titre 15 px `text-2`, chevron à droite.
+- **Photo d'en-tête** (`components/layout/HeroPhoto`) : `public/images/hero.webp` (branchages et pommes de pin sur fond blanc, Pexels, photo 6102038 de Laura James, licence Pexels : usage libre, attribution non requise). En haut des écrans S01, création étape 1, écran « prêt » et salle d'attente ; se fond dans le blanc par un masque vertical (pas de dégradé de couleur). Puce blanche posée dessus pour le compte à rebours (« 18 days to go »).
+- **Étapes** : barre de progression en segments (3) sous le chevron retour pour la création.
+- **Pas d'emoji** (règle anti-slop) : pictogrammes lucide à la place des emoji de la référence.
+- **Exclus de la référence** : exclusions « qui ne tire pas qui », restriction par e-mail, partage par e-mail, plan de Noël, nombre de participants attendu, choix de la photo, notifications.
+- **Thèmes** de groupe : la donnée reste, le choix disparaît de l'interface ; l'accent reste rouge.

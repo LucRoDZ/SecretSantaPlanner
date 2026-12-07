@@ -13,7 +13,7 @@ export interface GiftOpeningProps {
   onDone: () => void;
 }
 
-/** S10: lid opens, red/white/silver confetti, warm flash, then hands over to the card (~1.2 s). */
+/** S10: lid opens, red/green/silver confetti, warm flash, then hands over to the card (~1.2 s). */
 export function GiftOpening({ theme, onDone }: GiftOpeningProps) {
   const reduced = useReducedMotion() ?? false;
 
@@ -27,7 +27,7 @@ export function GiftOpening({ theme, onDone }: GiftOpeningProps) {
           spread: 80,
           startVelocity: 38,
           origin: { y: 0.6 },
-          colors: ["#c8102e", "#ffffff", "#c0c0c8"],
+          colors: ["#e0294b", "#1f7a4d", "#c0c0c8"],
           disableForReducedMotion: true,
         });
       });
@@ -49,7 +49,7 @@ export function GiftOpening({ theme, onDone }: GiftOpeningProps) {
         className="pointer-events-none fixed inset-0 z-50"
         style={{ backgroundColor: "#fff3d6" }}
         initial={{ opacity: 0 }}
-        animate={{ opacity: reduced ? [0, 0.6] : [0, 0, 0.85, 0] }}
+        animate={{ opacity: reduced ? [0, 0.3] : [0, 0, 0.5, 0] }}
         transition={{ duration: reduced ? REDUCED_MS / 1000 : OPENING_MS / 1000, times: reduced ? undefined : [0, 0.35, 0.6, 1] }}
       />
     </div>
