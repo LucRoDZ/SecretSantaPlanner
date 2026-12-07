@@ -28,12 +28,17 @@
   --text-caption: 13px;
 }
 
-:root[data-theme="pine"] {
+[data-theme="red"] {
+  --color-accent: #c8102e;
+  --color-accent-soft: #fdecef;
+}
+
+[data-theme="pine"] {
   --color-accent: #1f6b45;
   --color-accent-soft: #e6f2ec;
 }
 
-:root[data-theme="graphite"] {
+[data-theme="graphite"] {
   --color-accent: #3a3a3c;
   --color-accent-soft: #ebebed;
 }
@@ -53,12 +58,17 @@
     --color-danger: #ff453a;
   }
 
-  :root[data-theme="pine"] {
+  [data-theme="red"] {
+    --color-accent: #ff453a;
+    --color-accent-soft: #3a1418;
+  }
+
+  [data-theme="pine"] {
     --color-accent: #3ddc84;
     --color-accent-soft: #0f2a1e;
   }
 
-  :root[data-theme="graphite"] {
+  [data-theme="graphite"] {
     --color-accent: #aeaeb2;
     --color-accent-soft: #2c2c2e;
   }
