@@ -125,5 +125,3 @@
 - D37 : la page du groupe ne bascule vers `/reveal` que sur un passage open → drawn observé ; sinon bouton « Open my gift » (pas de boucle avec Retour).
 
 ## Problèmes bloquants
-
-STOP: validation requise
