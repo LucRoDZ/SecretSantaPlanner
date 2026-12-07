@@ -10,7 +10,7 @@ Branche `phase-5-finitions` (depuis `master` après fusion de la PR #4). Tâches
 | 1 | A États et retours | 5.1 | worker | fait | 77c9c1e |
 | 1 | B PWA | 5.2 | worker | fait | 8556806 |
 | 1 | C Cas d'erreur et README | 5.5, 5.6 | worker | fait | 0b90bd7, 4cad583, d4aeaf0 |
-| 2 | D Accessibilité AA | 5.3 | worker | à faire | |
+| 2 | D Accessibilité AA | 5.3 | worker | fait | 5bb154d, 6d99245 |
 
 ## Contrat (figé pour la phase)
 - Page publique `/privacy` (`web/src/app/(public)/privacy/page.tsx`), liée depuis S01 (ActionBar), S02 (sous le formulaire) et S14 ; textes `privacy.*`.

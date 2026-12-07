@@ -21,7 +21,7 @@
   - Tests : e2e : manifeste valide et service worker enregistré.
   - Fin : `pnpm --dir web exec playwright test pwa` vert.
 
-- [ ] **5.3 Accessibilité AA**
+- [x] **5.3 Accessibilité AA** (5bb154d)
   - Fichiers : `web/tests/e2e/a11y.spec.ts`, corrections ciblées.
   - Comportement : axe sur chaque écran en clair et en sombre, navigation clavier complète des parcours, focus visible, contraste des jetons vérifié par un test unitaire.
   - Fin : `pnpm --dir web exec playwright test a11y` sans violation.
