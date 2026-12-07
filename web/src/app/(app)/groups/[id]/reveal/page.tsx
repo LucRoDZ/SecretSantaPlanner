@@ -148,7 +148,7 @@ export default function RevealPage() {
       {/* Opening can wait (P5 of the spec: "close and come back later"): a way back to the group without seeing the draw. */}
       <Link
         href={`/groups/${id}`}
-        className="fixed left-4 top-[calc(env(safe-area-inset-top)+16px)] z-50 inline-flex min-h-11 items-center rounded-full bg-black/25 px-4 text-secondary font-semibold text-white focus-visible:outline-2 focus-visible:outline-white"
+        className="fixed left-4 top-[calc(env(safe-area-inset-top)+16px)] z-50 inline-flex min-h-11 items-center rounded-full bg-surface-2 px-4 text-secondary font-semibold text-text focus-visible:outline-2 focus-visible:outline-accent"
       >
         {t("reveal.close")}
       </Link>
