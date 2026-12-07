@@ -5,5 +5,18 @@
   "errors": {
     "network": "You seem to be offline. Check your connection and try again.",
     "generic": "That did not work, and the fault is ours. Give it another try in a moment."
+  },
+  "ui": {
+    "loading": "Working on it…",
+    "close": "Close",
+    "back": "Back",
+    "cancel": "Cancel",
+    "dismiss": "Dismiss",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "avatarAlt": "{name}'s photo",
+    "avatarStackMore": "and {count} more",
+    "confirmTypeHint": "Type {value} to confirm",
+    "optional": "Optional"
   }
 }

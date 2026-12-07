@@ -12,3 +12,12 @@ describe("t", () => {
     expect(value).toBeUndefined();
   });
 });
+
+describe("t with placeholders", () => {
+  it("replaces named placeholders", () => {
+    expect(t("ui.avatarAlt", { name: "Camille" })).toBe("Camille's photo");
+  });
+  it("leaves unknown placeholders visible", () => {
+    expect(t("ui.avatarStackMore", {})).toBe("and {count} more");
+  });
+});

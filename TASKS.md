@@ -9,21 +9,21 @@
 
 > Contrat, vagues, avancement : `docs/phase-1.md`.
 
-- [ ] **1.1 Mettre le cahier à jour (pilote)**
+- [x] **1.1 Mettre le cahier à jour (pilote)** (7709ef1)
   - Résultat : cahier v1.3 cohérent avec les décisions D1 à D26.
   - Fichiers : `docs/cahier-des-charges.md`.
   - Comportement : retirer Figma (S01–S16 décrits par `docs/design-log.md`, 17 et 19.4/19.6 réécrits), Caddy remplacé par Traefik du VPS (9.1, 10, 16 phase 6), F26 en phase 3, page `/privacy`, colonne `draw_cancelled_at`, codes d'erreur ajoutés (`ADMIN_CANNOT_LEAVE`, `CSRF_HEADER_MISSING`, `RATE_LIMITED`, `VALIDATION_ERROR`), exemple d'erreur en anglais, Q6/Q7 tranchées.
   - Tests : aucun.
   - Fin : `grep -c -i "figma\|caddy" docs/cahier-des-charges.md` ne renvoie que des mentions historiques explicites.
 
-- [ ] **1.2 Squelette API**
+- [x] **1.2 Squelette API** (1797ff4)
   - Résultat : FastAPI démarre, `/api/health` répond, format d'erreur unique.
   - Fichiers : `api/pyproject.toml`, `api/uv.lock`, `api/app/main.py`, `api/app/core/{config,db,errors,logging,ratelimit}.py`, `api/alembic.ini`, `api/alembic/env.py`, `api/alembic/versions/0001_extensions.py` (citext, pgcrypto), `api/app/tests/{conftest,test_health,test_errors}.py`, `api/Dockerfile`.
   - Comportement : config par variables d'environnement (pydantic-settings) ; `/api/health` → 200 `{"status":"ok","db":"ok"}`, 503 si la base est injoignable ; toute erreur → `{"error":{"code","message"}}` (422 → `VALIDATION_ERROR`, 404, 500 sans détail interne) ; journal JSON avec identifiant de requête (`X-Request-ID`) ; aucun secret journalisé.
   - Tests : santé, base coupée, format des erreurs 404/422/500.
   - Fin : `cd api && uv run ruff check . && uv run ruff format --check . && uv run mypy app && uv run pytest -q` vert.
 
-- [ ] **1.3 Squelette web, jetons et textes**
+- [x] **1.3 Squelette web, jetons et textes** (4dee8dc, f25cbb5, 77b1e9f)
   - Résultat : Next.js démarre avec la palette, les thèmes et les polices de la section 8.
   - Fichiers : `web/package.json`, `pnpm-lock.yaml`, `web/next.config.ts`, `web/tsconfig.json`, `web/eslint.config.mjs`, `web/vitest.config.ts`, `web/playwright.config.ts`, `web/src/app/layout.tsx`, `web/src/styles/{tokens,globals}.css`, `web/src/messages/en.json`, `web/src/lib/{i18n,api}.ts`, `web/Dockerfile`.
   - Comportement : `<html lang="en">`, clair/sombre par `prefers-color-scheme`, thèmes `red|pine|graphite` par `data-theme`, Public Sans + Young Serif auto-hébergées, `t("key")` lit `en.json` (clé absente = erreur de type), `api.ts` ajoute `X-Requested-With`, `credentials: "same-origin"`, et transforme les erreurs en `ApiError{code,message,status}` ; réécriture `/api/*` vers `API_URL`.
@@ -51,7 +51,7 @@
   - Tests : unitaire de la page (liens vers `/register` et `/login`).
   - Fin : `pnpm vitest run` vert et capture clair/sombre jointe à la PR.
 
-- [ ] **1.7 Script anti-slop**
+- [x] **1.7 Script anti-slop** (3cd5e86)
   - Résultat : `scripts/check-slop.sh` applique 19.5.
   - Fichiers : `scripts/check-slop.sh`, `scripts/tests/check-slop.test.sh`, `scripts/tests/fixtures/*`.
   - Comportement : échoue (code 1, fichier:ligne) sur `background-clip: text`, `bg-gradient-to` hors `components/reveal/`, `indigo-|violet-|purple-|amber-`, `backdrop-blur` hors NavBar/ActionBar, police Inter, Lorem ipsum, John Doe, Acme, emoji dans `components/` et `app/`, texte d'interface en dur dans le JSX ou dans `aria-label|placeholder|title|alt` (exception par commentaire `slop-allow`).
