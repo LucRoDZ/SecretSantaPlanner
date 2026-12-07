@@ -1,3 +1,5 @@
+const KEYFRAMES = "@keyframes santa-snow-fall{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(24px,110vh,0)}}";
+
 const FLAKES = Array.from({ length: 14 }, (_, i) => ({
   left: `${(i * 37) % 100}%`,
   size: 3 + (i % 3) * 2,
@@ -10,7 +12,7 @@ const FLAKES = Array.from({ length: 14 }, (_, i) => ({
 export function Snow() {
   return (
     <div aria-hidden data-testid="snow" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <style>{`@keyframes santa-snow-fall{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(24px,110vh,0)}}`}</style>
+      <style>{KEYFRAMES}</style>
       {FLAKES.map((f, i) => (
         <span
           key={i}
