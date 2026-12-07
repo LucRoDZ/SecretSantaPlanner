@@ -109,7 +109,7 @@
     "retry": "Try again",
     "openGroup": "Open {name}",
     "newTitle": "New Secret Santa",
-    "newSubmit": "Create",
+    "newSubmit": "Create the Secret Santa",
     "createError": "We could not create the group. Give it another try in a moment."
   },
   "session": {
