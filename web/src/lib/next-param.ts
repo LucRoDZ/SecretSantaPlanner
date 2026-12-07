@@ -2,7 +2,13 @@
 export const DEFAULT_AFTER_LOGIN = "/groups";
 
 export function safeNext(raw: string | null | undefined, fallback = DEFAULT_AFTER_LOGIN): string {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) {
+  // Browsers strip tabs and newlines and read a backslash as "/", so "/\t/evil.com" becomes
+  // "//evil.com": refuse those characters, then check the origin as the browser resolves it.
+  if (!raw || !raw.startsWith("/") || /[\\\u0000-\u001f\u007f]/.test(raw)) return fallback;
+  const base = "http://same.invalid";
+  try {
+    if (new URL(raw, base).origin !== base) return fallback;
+  } catch {
     return fallback;
   }
   return raw;

@@ -100,5 +100,9 @@
   "groups": {
     "placeholderTitle": "My Secret Santas",
     "placeholderLead": "Your groups will show up here."
+  },
+  "session": {
+    "loadFailed": "We couldn't check whether you're logged in. Your connection or our server may be down.",
+    "retry": "Try again"
   }
 }

@@ -73,7 +73,11 @@ export function PhotoPicker({ value, onChange, error }: PhotoPickerProps) {
             className="size-24 rounded-full object-cover"
           />
           <div className="mt-2 flex gap-2">
-            <Button variant="secondary" onClick={() => inputRef.current?.click()}>
+            <Button
+              variant="secondary"
+              onClick={() => inputRef.current?.click()}
+              aria-describedby={message ? errorId : undefined}
+            >
               {t("register.photoChange")}
             </Button>
             <Button variant="secondary" onClick={() => onChange(null)}>
@@ -94,7 +98,7 @@ export function PhotoPicker({ value, onChange, error }: PhotoPickerProps) {
       )}
       <p className="mt-2 text-center text-caption text-text-2">{t("register.photoHint")}</p>
       {message ? (
-        <p id={errorId} className="mt-1 text-center text-caption text-danger">
+        <p id={errorId} role="alert" className="mt-1 text-center text-caption text-danger">
           {message}
         </p>
       ) : null}

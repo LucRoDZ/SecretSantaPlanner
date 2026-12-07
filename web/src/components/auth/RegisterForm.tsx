@@ -99,14 +99,14 @@ export function RegisterForm() {
         return;
       }
       if (field) {
-        setError(field, { message: error.message });
+        setError(field, { message: error.message }, { shouldFocus: true });
         return;
       }
       const known = (error.fields ?? []).filter((f): f is { field: Field; message: string } =>
         ["pseudo", "password"].includes(f.field),
       );
       if (known.length > 0) {
-        known.forEach((f) => setError(f.field, { message: f.message }));
+        known.forEach((f, i) => setError(f.field, { message: f.message }, { shouldFocus: i === 0 }));
         return;
       }
       setFormError(error.message);

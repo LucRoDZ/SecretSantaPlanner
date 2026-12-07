@@ -5,7 +5,16 @@ describe("safeNext", () => {
   it("keeps same-site paths", () => {
     expect(safeNext("/join/abc123?x=1")).toBe("/join/abc123?x=1");
   });
-  it.each(["//evil.com", "/\\evil.com", "https://evil.com", "javascript:alert(1)", "", null])(
+  it.each([
+    "//evil.com",
+    "/\\evil.com",
+    "/\t/evil.com",
+    "/\n/evil.com",
+    "https://evil.com",
+    "javascript:alert(1)",
+    "",
+    null,
+  ])(
     "refuses %s",
     (raw) => {
       expect(safeNext(raw)).toBe("/groups");
