@@ -6,7 +6,7 @@ Branche `phase-2-comptes` (depuis `master` après fusion de la PR #1). Tâches 2
 
 | Vague | Cluster | Tâches | Par | Statut | Commits |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Contrat | 2.1, 2.6 | pilote | fait | (commit du contrat) |
+| 0 | Contrat | 2.1, 2.6 | pilote | fait | b080052 |
 | 1 | A Sécurité et photos | 2.2, 2.3 | worker | à faire | |
 | 1 | C Inscription et connexion | 2.7, 2.8 | worker | à faire | |
 | 1 | D Profil | 2.9 | worker | à faire | |
