@@ -6,7 +6,7 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 
 | Vague | Cluster | Tâches | Qui | Statut | Commits |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Contrat | 7.1 | pilote | fait | |
+| 0 | Contrat | 7.1 | pilote | fait | 92e9b4c |
 | 1 | A Primitives et coquille | 7.2 | worker | à faire | |
 | 2 | B Comptes, réglages, liste | 7.3 | worker | à faire | |
 | 2 | C Création, « prêt », QR | 7.4 | worker | à faire | |

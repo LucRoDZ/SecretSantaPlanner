@@ -9,7 +9,7 @@
 
 > Demande de l'utilisateur du 7 décembre 2026 (captures d'une app de référence). Contrat, vagues, avancement : `docs/phase-7.md`. Direction : `docs/design-log.md` section 7.
 
-- [ ] **7.1 Contrat (pilote)**
+- [x] **7.1 Contrat (pilote)** (92e9b4c)
   - Résultat : migration 0005 (`budget_min`, `budget_max`, `currency`), schémas et types, `lib/money.ts`, jetons blancs et Outfit, photo d'en-tête, textes « Wishlist ».
   - Fin : API et web verts, `pnpm gen:api` sans dérive.
 
