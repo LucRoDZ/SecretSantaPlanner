@@ -1,42 +1,58 @@
 "use client";
 
+import { Gift, Settings, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { AppShell } from "@/components/layout/AppShell";
-import { Badge } from "@/components/ui/Badge";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { HeroPhoto } from "@/components/layout/HeroPhoto";
+import { ActionBar } from "@/components/ui/ActionBar";
 import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/buttonClasses";
+import { IconButton } from "@/components/ui/IconButton";
 import { NavBar } from "@/components/ui/NavBar";
+import { PageTitle } from "@/components/ui/PageTitle";
+import { RowLink } from "@/components/ui/RowLink";
+import { Tile } from "@/components/ui/Tile";
 import { ApiError } from "@/lib/api";
 import { formatExchangeDate, useGroup } from "@/lib/groups";
 import { t } from "@/lib/i18n";
 import { formatBudget } from "@/lib/money";
 import { useMe } from "@/lib/session";
-import type { Member } from "@/lib/types";
-import { AdminMenu } from "./AdminMenu";
+import { MIN_DRAW_MEMBERS, type Member } from "@/lib/types";
 import { CancelDrawSheet } from "./CancelDrawSheet";
 import { DrawCancelledBanner } from "./DrawCancelledBanner";
 import { DrawStatus } from "./DrawStatus";
-import { InviteShare } from "./InviteShare";
 import { LeaveGroupSheet } from "./LeaveGroupSheet";
 import { OpenProgress } from "./OpenProgress";
 import { ParticipantList } from "./ParticipantList";
 import { RemoveMemberSheet } from "./RemoveMemberSheet";
 import { StartDrawButton } from "./StartDrawButton";
+import { countdownLabel } from "./WaitingRoomCountdown";
 import { WishlistCard } from "./WishlistCard";
+
+function Page({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-dvh bg-bg text-text">
+      <div className="mx-auto w-full max-w-[480px] pb-[calc(env(safe-area-inset-bottom)+160px)]">{children}</div>
+    </div>
+  );
+}
 
 function Skeleton() {
   return (
-    <AppShell>
-      <div role="status" aria-label={t("waitingRoom.loading")} className="flex flex-col gap-4 pt-16">
-        <div className="h-9 w-2/3 rounded-field bg-surface-2" />
-        <div className="h-24 rounded-sheet bg-surface-2" />
-        <div className="h-48 rounded-sheet bg-surface-2" />
+    <Page>
+      <div role="status" aria-label={t("waitingRoom.loading")} className="flex flex-col gap-4">
+        <div className="h-[320px] bg-surface-2" />
+        <div className="mx-4 h-9 w-2/3 rounded-field bg-surface-2" />
+        <div className="mx-4 h-24 rounded-tile bg-surface-2" />
       </div>
-    </AppShell>
+    </Page>
   );
 }
+
+const roundAction =
+  "inline-flex size-11 items-center justify-center rounded-full bg-white text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function WaitingRoom({ groupId }: { groupId: string }) {
   const { data: group, error, refetch, isFetching } = useGroup(groupId, { poll: true });
@@ -45,6 +61,7 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
   const [removing, setRemoving] = useState<Member | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [cancelling, setCancelling] = useState(false);
+  const [editingWishlist, setEditingWishlist] = useState(false);
   const reduce = useReducedMotion();
   const lastStatus = useRef<string | undefined>(undefined);
   const [switching, setSwitching] = useState(false);
@@ -67,11 +84,10 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
   if (error && !group) {
     const gone = error instanceof ApiError && error.status === 404;
     return (
-      <AppShell>
-        <div role="alert" className="flex flex-col items-start gap-3 pt-24">
-          <h1 className="font-voice text-large-title text-text">
-            {gone ? t("waitingRoom.notFoundTitle") : t("waitingRoom.loadFailed")}
-          </h1>
+      <Page>
+        <NavBar back={{ href: "/groups" }} />
+        <div role="alert" className="flex flex-col items-start gap-4 px-4 pt-8">
+          <PageTitle>{gone ? t("waitingRoom.notFoundTitle") : t("waitingRoom.loadFailed")}</PageTitle>
           {gone ? <p className="text-body text-text-2">{t("waitingRoom.notFoundBody")}</p> : null}
           {gone ? null : (
             <Button loading={isFetching} onClick={() => void refetch()}>
@@ -82,91 +98,140 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
             {t("waitingRoom.notFoundBack")}
           </Link>
         </div>
-      </AppShell>
+      </Page>
     );
   }
   if (!group) return <Skeleton />;
 
   const open = group.status === "open";
   const drawn = group.status === "drawn";
-  const info = [
-    formatBudget(group) ?? t("group.noBudget"),
-    group.exchange_date
-      ? t("waitingRoom.exchangeOn", { date: formatExchangeDate(group.exchange_date) })
-      : t("waitingRoom.noDate"),
-  ].join(" · ");
+  const count = group.members.length;
+  const needed = Math.max(0, MIN_DRAW_MEMBERS - count);
+  const budget = formatBudget(group);
+  const wishlistLine = group.my_wishlist?.split("\n")[0]?.slice(0, 80);
+  const admin = group.is_admin;
+  const countdown = countdownLabel(group.exchange_date);
+  const inviteHref = `/groups/${group.id}/invite`;
 
   return (
-    <AppShell theme={group.theme}>
-      <NavBar
-        title={group.name}
-        back={{ href: "/groups" }}
-        trailing={group.is_admin ? <AdminMenu groupId={group.id} /> : undefined}
-        voice
-      />
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col items-start gap-2 px-4">
-          <Badge variant={open ? "open" : "drawn"}>
-            {open ? t("waitingRoom.statusOpen") : t("waitingRoom.statusDrawn")}
-          </Badge>
-          <p className="text-body text-text-2">{info}</p>
-          {group.description ? (
-            <p className="whitespace-pre-wrap text-body text-text">{group.description}</p>
+    <Page>
+      <div className="relative">
+        <HeroPhoto height="tall">
+          {countdown ? (
+            <span className="inline-flex items-center rounded-full bg-white px-4 py-2 text-secondary font-semibold text-text">
+              {countdown}
+            </span>
           ) : null}
-        </div>
+        </HeroPhoto>
+        <NavBar
+          overPhoto
+          back={{ href: "/groups" }}
+          actions={
+            admin ? (
+              <div className="flex items-center gap-2">
+                {open ? (
+                  <IconButton
+                    label={t("waitingRoom.share")}
+                    className="size-11 bg-white"
+                    onClick={() => router.push(inviteHref)}
+                  >
+                    <Share2 aria-hidden className="size-5" />
+                  </IconButton>
+                ) : null}
+                <Link href={`/groups/${group.id}/settings`} aria-label={t("waitingRoom.settings")} className={roundAction}>
+                  <Settings aria-hidden className="size-5" />
+                </Link>
+              </div>
+            ) : undefined
+          }
+        />
+      </div>
+
+      <div className="flex flex-col gap-6 px-4 pt-4">
+        <PageTitle sub={group.description ?? undefined}>{group.name}</PageTitle>
 
         {open && group.draw_cancelled_at ? (
           <DrawCancelledBanner groupId={group.id} cancelledAt={group.draw_cancelled_at} />
         ) : null}
 
-        {drawn ? (
-          <>
-            <DrawStatus groupId={group.id} opened={group.has_opened} />
-            {group.is_admin && group.opened_count !== null ? (
-              <OpenProgress
-                opened={group.opened_count}
-                total={group.members.filter((m) => !m.is_deleted).length}
-              />
-            ) : null}
-          </>
-        ) : null}
+        <div className="flex flex-col gap-1">
+          <p className="flex items-baseline gap-3">
+            <span className="text-display font-bold leading-none tracking-tight">{count}</span>
+            <span className="text-title font-semibold text-text-2">{t("waitingRoom.joined")}</span>
+          </p>
+          <p className="text-body text-text-2">
+            {drawn
+              ? t("waitingRoom.statusDrawn")
+              : needed > 0
+                ? t("waitingRoom.moreNeeded", { count: needed })
+                : t("waitingRoom.readyToDraw")}
+          </p>
+        </div>
 
-        {open && group.is_admin ? (
-          <StartDrawButton groupId={group.id} memberCount={group.members.length} />
-        ) : null}
-
-        {open && group.members.length === 1 ? (
-          <div className="flex flex-col items-start gap-1 px-4">
-            <p className="font-voice text-title text-text">{t("waitingRoom.aloneTitle")}</p>
+        {open && count === 1 ? (
+          <div className="flex flex-col items-start gap-1">
+            <p className="text-body font-semibold text-text">{t("waitingRoom.aloneTitle")}</p>
             <p className="text-body text-text-2">{t("waitingRoom.aloneBody")}</p>
           </div>
         ) : null}
 
-        {group.invite_code ? <InviteShare code={group.invite_code} groupName={group.name} /> : null}
+        <div className="grid grid-cols-2 gap-3">
+          <Tile
+            label={t("waitingRoom.exchangeLabel")}
+            value={group.exchange_date ? formatExchangeDate(group.exchange_date) : t("waitingRoom.noDate")}
+          />
+          <Tile label={t("waitingRoom.budgetLabel")} value={budget ?? t("group.noBudget")} />
+        </div>
+
+        {drawn && admin && group.opened_count !== null ? (
+          <OpenProgress opened={group.opened_count} total={group.members.filter((m) => !m.is_deleted).length} />
+        ) : null}
+
+        {drawn ? (
+          <DrawStatus groupId={group.id} opened={group.has_opened}>
+            {admin ? (
+              <Button variant="ghost" className="text-danger" onClick={() => setCancelling(true)}>
+                {t("draw.cancel")}
+              </Button>
+            ) : null}
+          </DrawStatus>
+        ) : null}
+
+        <RowLink
+          icon={Gift}
+          title={t("waitingRoom.wishlistLabel")}
+          subtitle={wishlistLine || t("waitingRoom.wishlistRowEmpty")}
+          onClick={() => setEditingWishlist(true)}
+        />
 
         <ParticipantList
           members={group.members}
           meId={me?.id}
-          canRemove={group.is_admin && open}
+          canRemove={admin && open}
           onRemove={setRemoving}
         />
+      </div>
 
-        <WishlistCard groupId={group.id} wishlist={group.my_wishlist} />
-
-        {!group.is_admin && open ? (
+      {open && admin ? (
+        <StartDrawButton groupId={group.id} memberCount={count}>
+          <Link href={inviteHref} className={buttonClasses("ghost")}>
+            {t("waitingRoom.shareAgain")}
+          </Link>
+        </StartDrawButton>
+      ) : null}
+      {open && !admin ? (
+        <ActionBar>
           <Button variant="ghost" onClick={() => setLeaving(true)}>
             {t("waitingRoom.leave")}
           </Button>
-        ) : null}
-
-        {group.is_admin && drawn ? (
-          <div className="px-4">
-            <Button variant="ghost" onClick={() => setCancelling(true)}>
-              {t("draw.cancel")}
-            </Button>
-          </div>
-        ) : null}
-      </div>
+        </ActionBar>
+      ) : null}
+      <WishlistCard
+        groupId={group.id}
+        wishlist={group.my_wishlist}
+        open={editingWishlist}
+        onOpenChange={setEditingWishlist}
+      />
       <CancelDrawSheet groupId={group.id} open={cancelling} onOpenChange={setCancelling} />
       <AnimatePresence>
         {switching ? (
@@ -178,7 +243,7 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
             animate={{ opacity: 1, y: 0 }}
             transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 300, damping: 30 }}
           >
-            <p className="font-voice text-title text-text">{t("draw.transition")}</p>
+            <p className="text-title font-semibold text-text">{t("draw.transition")}</p>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -199,6 +264,6 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
           onLeft={() => router.push("/groups")}
         />
       ) : null}
-    </AppShell>
+    </Page>
   );
 }

@@ -61,7 +61,7 @@ export function JoinForm({ code, defaultName, onOutcome }: JoinFormProps) {
 
   return (
     <>
-      <form id="join-form" onSubmit={onSubmit} noValidate className="mt-8 flex flex-col gap-4">
+      <form id="join-form" onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
         <TextField
           label={t("join.displayNameLabel")}
           hint={t("join.displayNameHint")}

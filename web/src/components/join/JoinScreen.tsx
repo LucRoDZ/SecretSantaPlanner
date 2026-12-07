@@ -4,8 +4,12 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { ErrorScreen } from "@/components/errors/ErrorScreen";
 import { AppShell } from "@/components/layout/AppShell";
+import { HeroPhoto } from "@/components/layout/HeroPhoto";
 import { ActionBar } from "@/components/ui/ActionBar";
 import { Button } from "@/components/ui/Button";
+import { NavBar } from "@/components/ui/NavBar";
+import { PageTitle } from "@/components/ui/PageTitle";
+import { Tile } from "@/components/ui/Tile";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { ApiError } from "@/lib/api";
 import { useInvitePreview } from "@/lib/groups";
@@ -69,7 +73,7 @@ export function JoinScreen({ code }: { code: string }) {
   if (!user) {
     body = (
       <>
-        <p className="text-body text-text-2 mt-8">{t("join.visitorLead")}</p>
+        <p className="text-body text-text-2">{t("join.visitorLead")}</p>
         <ActionBar>
           <Link href={authUrl("/register", next)} className={buttonClasses("primary")}>
             {t("join.createAccount")}
@@ -83,7 +87,7 @@ export function JoinScreen({ code }: { code: string }) {
   } else if (isMember) {
     body = (
       <>
-        <p className="text-body mt-8">{t("join.alreadyMember")}</p>
+        <p className="text-body text-text">{t("join.alreadyMember")}</p>
         {group.group_id ? (
           <ActionBar>
             <Link href={`/groups/${group.group_id}`} className={buttonClasses("primary")}>
@@ -94,9 +98,9 @@ export function JoinScreen({ code }: { code: string }) {
       </>
     );
   } else if (isDrawn) {
-    body = <p className="text-body mt-8">{t("join.drawn")}</p>;
+    body = <p className="text-body text-text">{t("join.drawn")}</p>;
   } else if (isFull) {
-    body = <p className="text-body mt-8">{t("join.full", { max: MAX_MEMBERS })}</p>;
+    body = <p className="text-body text-text">{t("join.full", { max: MAX_MEMBERS })}</p>;
   } else {
     body = <JoinForm
         code={code}
@@ -110,15 +114,21 @@ export function JoinScreen({ code }: { code: string }) {
   }
 
   return (
-    <AppShell theme={group.theme}>
-      <main className="pt-16">
-        <h1 className="font-voice text-[34px] leading-[1.1]">{group.group_name}</h1>
-        <p className="text-body text-text-2 mt-3">
-          {t("join.organisedBy", { name: group.admin_pseudo })}
-        </p>
-        <p className="text-secondary text-text-2 mt-1">{count}</p>
-        {body}
+    <div className="min-h-dvh bg-bg pb-[calc(env(safe-area-inset-bottom)+160px)] text-text">
+      <main className="mx-auto w-full max-w-[480px]">
+        <div className="relative">
+          <HeroPhoto height="short" />
+          <NavBar overPhoto back={{ href: "/" }} />
+        </div>
+        <div className="flex flex-col gap-6 px-4 pt-4">
+          <PageTitle sub={t("join.organisedBy", { name: group.admin_pseudo })}>{group.group_name}</PageTitle>
+          <div className="grid grid-cols-2 gap-3">
+            <Tile label={t("join.membersLabel")} value={count} />
+            <Tile label={t("join.organiserLabel")} value={group.admin_pseudo} />
+          </div>
+          {body}
+        </div>
       </main>
-    </AppShell>
+    </div>
   );
 }

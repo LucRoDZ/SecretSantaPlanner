@@ -138,7 +138,10 @@
     "linkCopied": "Link copied. Paste it in your group chat.",
     "shareTitle": "Join {name} on Santa Planner",
     "back": "Back",
-    "copyLink": "Copy link"
+    "copyLink": "Copy link",
+    "daysToGo": "{count} days to go",
+    "daysToGoOne": "1 day to go",
+    "exchangeToday": "Exchange today"
   },
   "groupForm": {
     "nameLabel": "Name",
@@ -185,7 +188,9 @@
     "notFoundTitle": "This link doesn't lead anywhere",
     "notFoundBody": "The organiser may have made a new one. Ask them for the latest link.",
     "networkTitle": "We can't reach the server",
-    "loading": "Opening your invitation"
+    "loading": "Opening your invitation",
+    "membersLabel": "In the group",
+    "organiserLabel": "Organiser"
   },
   "errorPages": {
     "home": "Back to the start",
@@ -197,16 +202,12 @@
     "unexpectedBody": "Something broke on our side. Try again, and if it keeps happening, come back in a few minutes."
   },
   "waitingRoom": {
-    "statusOpen": "Waiting for the draw",
     "statusDrawn": "The draw is done",
-    "exchangeOn": "Gifts on {date}",
     "noDate": "No date yet",
     "participants": "Who's in",
     "aloneTitle": "It's just you for now",
     "aloneBody": "Secret Santa needs at least 3 people. Drop the link in your group chat.",
     "wishlistLabel": "My wishlist",
-    "wishlistEmpty": "Nothing here yet. Add a few things you'd love so your Santa can stop guessing.",
-    "wishlistEdit": "Edit",
     "wishlistSave": "Save",
     "wishlistSaveFailed": "We could not save your wishlist. Check your connection and try again.",
     "removeMember": "Remove {name}",
@@ -222,7 +223,16 @@
     "notFoundBody": "It may have been deleted, or you are not in it anymore.",
     "notFoundBack": "Back to your groups",
     "loadFailed": "We could not load this group. Check your connection and try again.",
-    "loading": "Loading the group"
+    "loading": "Loading the group",
+    "joined": "joined",
+    "moreNeeded": "{count} more needed to draw",
+    "readyToDraw": "Ready to draw",
+    "exchangeLabel": "Exchange",
+    "budgetLabel": "Budget",
+    "share": "Share",
+    "shareAgain": "Share the link again",
+    "wishlistRowEmpty": "Add a few things you'd love",
+    "wishlistFieldLabel": "Things you'd love"
   },
   "groupSettings": {
     "title": "Group settings",
@@ -257,7 +267,6 @@
   },
   "draw": {
     "start": "Start the draw",
-    "needMore": "Names can be drawn from {min} people. Share the link and get the rest of the gang in.",
     "confirmTitle": "Draw the names?",
     "confirmConsequence": "{count} people are in. Nobody can join after this, so make sure everyone has made it.",
     "confirm": "Draw the names",
@@ -265,7 +274,6 @@
     "doneTitle": "Draw done",
     "doneBody": "Everyone has a name to spoil. Open yours whenever you like.",
     "seeAgain": "See my draw again",
-    "progress": "{opened} of {total} have opened their gift",
     "progressLabel": "Gifts opened",
     "allOpened": "Everyone has opened their gift.",
     "cancel": "Cancel the draw",
@@ -275,7 +283,11 @@
     "cancelledBanner": "The draw was cancelled",
     "cancelledBannerHint": "Names will be drawn again when the organiser restarts it.",
     "dismissBanner": "Dismiss",
-    "openGift": "Open my gift"
+    "openGift": "Open my gift",
+    "needMorePeople": "{count} more people needed",
+    "needMorePerson": "1 more person needed",
+    "openedOf": "{opened} of {total} have opened",
+    "progressTileLabel": "Gifts opened"
   },
   "privacy": {
     "title": "Privacy",

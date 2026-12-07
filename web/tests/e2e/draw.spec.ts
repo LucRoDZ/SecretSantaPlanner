@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { en, register, uniquePseudo } from "./helpers";
+import { createGroupViaUi, en, register, uniquePseudo } from "./helpers";
 
 type Player = { page: Page; pseudo: string };
 
@@ -30,16 +30,18 @@ test("section 15: three friends draw names and each opens a gift", async ({ brow
   ];
 
   // A creates the group; B and C join with the link.
-  await a.page.getByLabel(en.groups.newGroup).click();
-  await a.page.getByLabel(en.groupForm.nameLabel).fill("Book club");
-  await a.page.getByRole("button", { name: en.groups.newSubmit }).click();
-  await expect(a.page).toHaveURL(GROUP_URL);
-  const groupId = a.page.url().split("/").pop()!;
+  const groupId = await createGroupViaUi(a.page, "Book club");
   const code = (await (await a.page.request.get(`/api/groups/${groupId}`)).json())
     .invite_code as string;
 
-  // Under 3 people the draw button is disabled.
-  await expect(a.page.getByRole("button", { name: en.draw.start })).toBeDisabled();
+  // The invite screen is where creation ends; the waiting room is one step on.
+  await a.page.goto(`/groups/${groupId}`);
+  await expect(a.page).toHaveURL(GROUP_URL);
+
+  // Under 3 people the draw button is disabled and says how many are missing.
+  await expect(
+    a.page.getByRole("button", { name: en.draw.needMorePeople.replace("{count}", "2") }),
+  ).toBeDisabled();
 
   for (const p of [b, c]) {
     await p.page.goto(`/join/${code}`);
