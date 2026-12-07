@@ -313,7 +313,7 @@
 - D24 : « membre le plus ancien » = plus petit `joined_at`.
 - D25 : CSRF : sans `X-Requested-With`, 403 `CSRF_HEADER_MISSING`.
 - D26 : la base de Metabase du VPS ne lit pas la base de Santa Planner (aucun ajout à `hidden.conf`).
+- D27 : l'API ne fait confiance à `X-Forwarded-For` que depuis son proxy (`FORWARDED_ALLOW_IPS`, `*` en dev où l'API n'écoute que sur 127.0.0.1, réseau `proxy` en prod) ; la limitation par IP de 2.4 doit le vérifier par un test.
+- D28 : erreurs HTTP de FastAPI : 401 → `NOT_AUTHENTICATED`, 403 → `FORBIDDEN` ; `HTTPException(status, {"code", "message"})` garde le code documenté.
 
 ## Problèmes bloquants
-
-STOP: validation requise
