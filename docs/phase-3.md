@@ -10,9 +10,9 @@ Branche `phase-3-groupes` (depuis `master` après fusion de la PR #2). Tâches 3
 | 1 | A Routes groupes | 3.3 | worker | fait | ee568b9 |
 | 1 | B Jointure et membres | 3.4, 3.5 | worker | fait | 6dfedd3, f99e873 |
 | 1 | C Liste et création | 3.7, 3.8 | worker | fait | 6821795, 6216f92 |
-| 2 | D Salle d'attente et réglages | 3.9, 3.10 | worker | à faire | |
-| 2 | E Jointure et erreurs (web) | 3.11 | worker | à faire | |
-| 2 | F RG18 groupes | 3.6 | worker | à faire | |
+| 2 | D Salle d'attente et réglages | 3.9, 3.10 | worker | fait | dcb1ee4, a0a8812 |
+| 2 | E Jointure et erreurs (web) | 3.11 | worker | fait | 232b2db |
+| 2 | F RG18 groupes | 3.6 | worker | fait | d957926 |
 | 3 | G Bout en bout | 3.12 | pilote | à faire | |
 
 ## Contrat (figé pour la phase)
@@ -51,3 +51,4 @@ Pas de `data-testid`. Champs par libellé (`groupForm.*Label`, `join.displayName
 - P3.5 : textes des écrans écrits par chaque worker sous son préfixe (comme en phase 2), le pilote fixe les textes partagés `group.*`.
 - P3.6 : vague 1 : `Description` et `Wishlist` refusaient `null` (500) ; contrainte déplacée sur le `str` interne. `lock_group` recharge la ligne verrouillée (`populate_existing`).
 - P3.7 : `GroupForm` (C) exporte `{initial, lockedFields, submitLabel, onSubmit}`, réutilisé en S13 ; lien vers `/settings` dans la barre de S04.
+- P3.8 : groupe tiré en phase 3 : la salle d'attente montre seulement « The draw is done » et les participants ; S12 vient en 4.8.
