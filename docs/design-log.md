@@ -16,7 +16,7 @@ Le reste (listes, réglages, formulaires) reste sobre et familier, comme Réglag
 
 | Sujet | Décision | Raison |
 | --- | --- | --- |
-| Police d'interface | `-apple-system, "SF Pro Text", system-ui`, repli Public Sans auto-hébergée (`@fontsource/public-sans`, graisses 400 et 600) | Direction Apple (8.4) ; Public Sans évite Inter/Roboto hors Apple |
+| Police d'interface | `-apple-system, BlinkMacSystemFont, "SF Pro Text"`, puis Public Sans (avant tout `system-ui`, sinon Linux et Windows ne la chargent jamais) auto-hébergée (`@fontsource/public-sans`, graisses 400 et 600) | Direction Apple (8.4) ; Public Sans évite Inter/Roboto hors Apple |
 | Police de voix | Young Serif (`@fontsource/young-serif`, 400), repli `"New York", Georgia, serif` | Chaleur manuscrite sans être fantaisie ; une seule occurrence par écran |
 | Tailles | 34/600 grand titre, 22/600 section, 17/400 corps, 15/400 secondaire, 13/400 légende ; interlignage 1,3 | Échelle iOS ; deux graisses au plus |
 | Couleurs | Palette 8.2 telle quelle, rôles nommés (section 4) ; accent par thème (8.3) | Le rouge reste une touche : boutons pleins, interrupteurs, fil de l'étiquette, badge Drawn |
