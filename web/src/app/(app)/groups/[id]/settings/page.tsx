@@ -23,13 +23,14 @@ export default function GroupSettingsPage() {
   const [regenerating, setRegenerating] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
+  // 4xx (not a member, unknown id): the group is "not found"; anything else may be retried.
+  const notFound = error instanceof ApiError && Math.floor(error.status / 100) === 4;
   const notAdmin = group !== undefined && !group.is_admin;
   useEffect(() => {
     if (notAdmin) router.replace(`/groups/${id}`);
   }, [notAdmin, router, id]);
 
   if (!group && error) {
-    const notFound = error instanceof ApiError && error.status >= 400 && error.status < 500;
     return (
       <AppShell>
         <div role="alert" className="flex flex-col items-start gap-4 pt-16">
