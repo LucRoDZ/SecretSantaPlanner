@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Smoke test of a running Santa Planner, local or production.
 #
-# Usage: scripts/smoke.sh <base-url>     e.g. http://localhost:3000 or https://santa.lucaszivan.app
+# Usage: scripts/smoke.sh [--quick] <base-url>   e.g. http://localhost:3000 or https://santa.lucaszivan.app
+#   --quick  skip the login-limit check (deploy.sh uses it: no login attempts used up per deploy)
 #
 # Checks: health, home page, manifest, unknown invite link -> 404, session cookie flags (a throwaway
 # account is created then deleted). Over HTTPS also: security headers, Secure cookie, and that a
@@ -9,7 +10,9 @@
 # attempts for one minute).
 set -euo pipefail
 
-base="${1:?usage: scripts/smoke.sh <base-url>}"
+quick=0
+if [ "${1:-}" = --quick ]; then quick=1; shift; fi
+base="${1:?usage: scripts/smoke.sh [--quick] <base-url>}"
 base="${base%/}"
 https=0
 [[ "$base" == https://* ]] && https=1
@@ -30,6 +33,7 @@ csrf=(-H "X-Requested-With: XMLHttpRequest")
 # status <url> [curl args...]: prints the HTTP status, the body goes to $work/body, headers to $work/headers
 status() {
   local url="$1"; shift
+  : >"$work/body"; : >"$work/headers"
   curl -sS -o "$work/body" -D "$work/headers" -w '%{http_code}' "$@" "$url" || echo 000
 }
 header() { grep -i "^$1:" "$work/headers" | tr -d '\r' | cut -d' ' -f2- | head -1; }
@@ -69,7 +73,7 @@ code="$(status "$base/api/me" -b "$jar" "${csrf[@]}" -X DELETE -H 'Content-Type:
 check "throwaway account deleted (204)" test "$code" = 204
 
 # 5. Forged X-Forwarded-For does not reset the login limit (production only: 5 per minute)
-if [ "$https" -eq 1 ]; then
+if [ "$https" -eq 1 ] && [ "$quick" -eq 0 ]; then
   limited=0
   for i in 1 2 3 4 5 6 7; do
     code="$(status "$base/api/auth/login" "${csrf[@]}" -H 'Content-Type: application/json' \

@@ -87,7 +87,14 @@ dc ps
 
 step "5/6 Smoke test"
 host="$(grep -E '^SANTA_HOST=' "$ENV_FILE" | cut -d= -f2-)"
-if [ -n "$host" ]; then scripts/smoke.sh "https://$host" | tail -1; fi
+# Traefik may still be fetching the certificate of a new host: a few tries before failing.
+if [ -n "$host" ]; then
+  for try in 1 2 3 4 5 6; do
+    if out="$(scripts/smoke.sh --quick "https://$host" 2>&1)"; then echo "${out##*$'\n'}"; break; fi
+    [ "$try" -lt 6 ] || { echo "$out"; die "smoke test failed."; }
+    sleep 10
+  done
+fi
 
 step "6/6 Prune dangling images"
 docker image prune -f >/dev/null
