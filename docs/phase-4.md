@@ -10,7 +10,7 @@ Branche `phase-4-tirage` (depuis `master` après fusion de la PR #3). Tâches 4.
 | 1 | A Tirage API | 4.2, 4.3, 4.4 | worker | fait | 13c5b71, 58b1610, 0c5cc28 |
 | 1 | B Scène cadeau | 4.5, 4.6, 4.7 | worker | fait | 9edba6c, 0b9ef08, afa3dd3 |
 | 1 | C Tirage dans le groupe | 4.8 | worker | fait | 19daefd |
-| 2 | D Bout en bout | 4.9 | pilote | à faire | |
+| 2 | D Bout en bout | 4.9 | pilote | fait | e24f773 |
 
 ## Contrat (figé pour la phase)
 

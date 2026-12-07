@@ -56,7 +56,7 @@
   - Tests : inactif sous 3, bascule sur changement de statut, progression, bannière.
   - Fin : `pnpm vitest run src/components/group` vert.
 
-- [ ] **4.9 Bout en bout complet (critère de la section 15)**
+- [x] **4.9 Bout en bout complet (critère de la section 15)** (e24f773)
   - Fichiers : `web/tests/e2e/draw.spec.ts`.
   - Comportement : trois utilisateurs : inscription, création, jointures par lien, tirage, bascule sans rechargement, ouverture des trois cadeaux, chacun a un bénéficiaire différent et pas lui-même ; puis annulation et nouveau tirage.
   - Fin : `pnpm --dir web exec playwright test draw` vert.
