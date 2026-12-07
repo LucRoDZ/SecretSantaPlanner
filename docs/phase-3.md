@@ -7,9 +7,9 @@ Branche `phase-3-groupes` (depuis `master` après fusion de la PR #2). Tâches 3
 | Vague | Cluster | Tâches | Par | Statut | Commits |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Contrat, accès, codes | 3.1, 3.2 | pilote | fait | ecdc0bc, 2d72523 |
-| 1 | A Routes groupes | 3.3 | worker | à faire | |
-| 1 | B Jointure et membres | 3.4, 3.5 | worker | à faire | |
-| 1 | C Liste et création | 3.7, 3.8 | worker | à faire | |
+| 1 | A Routes groupes | 3.3 | worker | fait | ee568b9 |
+| 1 | B Jointure et membres | 3.4, 3.5 | worker | fait | 6dfedd3, f99e873 |
+| 1 | C Liste et création | 3.7, 3.8 | worker | fait | 6821795, 6216f92 |
 | 2 | D Salle d'attente et réglages | 3.9, 3.10 | worker | à faire | |
 | 2 | E Jointure et erreurs (web) | 3.11 | worker | à faire | |
 | 2 | F RG18 groupes | 3.6 | worker | à faire | |
@@ -49,3 +49,5 @@ Pas de `data-testid`. Champs par libellé (`groupForm.*Label`, `join.displayName
 - P3.3 : `GroupSummary.is_admin`, `Member.is_deleted`, `InvitePreview.is_member` et `group_id` ajoutés au schéma du cahier : S04, l'affichage « Deleted user » et l'état « déjà membre » de S08 en ont besoin.
 - P3.4 : `GroupDetail.opened_count` présent dès la phase 3, toujours `None` jusqu'à la phase 4.
 - P3.5 : textes des écrans écrits par chaque worker sous son préfixe (comme en phase 2), le pilote fixe les textes partagés `group.*`.
+- P3.6 : vague 1 : `Description` et `Wishlist` refusaient `null` (500) ; contrainte déplacée sur le `str` interne. `lock_group` recharge la ligne verrouillée (`populate_existing`).
+- P3.7 : `GroupForm` (C) exporte `{initial, lockedFields, submitLabel, onSubmit}`, réutilisé en S13 ; lien vers `/settings` dans la barre de S04.

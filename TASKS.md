@@ -20,19 +20,19 @@
   - Tests : entropie et alphabet du code, 404 pour un non-membre, 403 pour un membre.
   - Fin : `uv run pytest -q app/tests/test_invites_service.py app/tests/test_access.py` vert.
 
-- [ ] **3.3 Routes R10–R15**
+- [x] **3.3 Routes R10–R15** (ee568b9)
   - Fichiers : `api/app/routers/groups.py`, `api/app/services/groups.py`, `api/app/tests/test_groups.py`.
   - Comportement : création (F10, RG6, RG16, RG19 → `TOO_MANY_GROUPS`) ; liste avec 5 avatars au plus ; détail (`invite_code` pour l'administrateur seulement, idées cadeaux des autres jamais exposées, membres supprimés affichés « Deleted user ») ; modification (F15 : après tirage seuls nom et message, sinon `GROUP_LOCKED`) ; suppression ; régénération du code.
   - Tests : chaque route, chaque droit (non-membre 404, membre 403), validations des champs.
   - Fin : `uv run pytest -q app/tests/test_groups.py` vert.
 
-- [ ] **3.4 Routes R16–R17**
+- [x] **3.4 Routes R16–R17** (6dfedd3)
   - Fichiers : `api/app/routers/invites.py`, `api/app/tests/test_invites.py`.
   - Comportement : aperçu public limité à F12 ; jointure avec nom affiché 2–30 ; refus `ALREADY_MEMBER`, `GROUP_DRAWN` (RG9), `GROUP_FULL` (50, RG7), `INVITE_INVALID` (ancien code régénéré) ; 20 jointures par minute et par IP.
   - Tests : chaque refus, ancien code invalide, limitation.
   - Fin : `uv run pytest -q app/tests/test_invites.py` vert.
 
-- [ ] **3.5 Routes R18–R19**
+- [x] **3.5 Routes R18–R19** (f99e873)
   - Fichiers : `api/app/routers/groups.py` (handlers membres), `api/app/services/members.py`, `api/app/tests/test_members.py`.
   - Comportement : modifier son nom affiché et ses idées (≤ 1 000) ; retirer un membre ou quitter (RG14 : `GROUP_DRAWN`) ; l'administrateur ne peut pas quitter (`ADMIN_CANNOT_LEAVE`).
   - Tests : chaque cas, un membre ne peut pas retirer un autre membre.
@@ -44,13 +44,13 @@
   - Tests : les quatre cas.
   - Fin : `uv run pytest -q app/tests/test_account_deletion.py` vert.
 
-- [ ] **3.7 Mes Secret Santa S04**
+- [x] **3.7 Mes Secret Santa S04** (6821795)
   - Fichiers : `web/src/app/(app)/groups/page.tsx`, `web/src/components/group/{GroupCard,GroupList,EmptyGroups}.tsx` et tests.
   - Comportement : cartes (nom, pile d'avatars, badge, budget, date « Dec 24 »), bouton “+”, état vide illustré, chargement squelette sans animation décorative.
   - Tests : vide, un, plusieurs, chargement.
   - Fin : `pnpm vitest run src/components/group/GroupCard src/components/group/GroupList` vert.
 
-- [ ] **3.8 Création S05**
+- [x] **3.8 Création S05** (6216f92)
   - Fichiers : `web/src/app/(app)/groups/new/page.tsx`, `web/src/components/group/{GroupForm,BudgetField,ThemePicker}.tsx` et tests.
   - Comportement : nom, budget (curseur + champ, 1–1 000 ou vide), date, message 280, thème en 3 pastilles ; erreurs par champ ; redirection vers la salle d'attente.
   - Tests : validations, budget vide, thème choisi envoyé.
