@@ -134,6 +134,10 @@ class InvitePreview(BaseModel):
     member_count: int
     status: GroupStatus
     theme: Theme
+    exchange_date: date | None
+    budget_min: int | None
+    budget_max: int | None
+    currency: Currency
     is_member: bool
     group_id: uuid.UUID | None
 

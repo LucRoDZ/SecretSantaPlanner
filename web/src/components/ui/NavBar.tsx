@@ -11,10 +11,6 @@ export interface NavBarProps {
   /** Optional title, centered in the bar. The page heading is a PageTitle. */
   title?: string;
   actions?: ReactNode;
-  /** @deprecated Old name of `actions`. */
-  trailing?: ReactNode;
-  /** @deprecated No effect: titles share one font. */
-  voice?: boolean;
   /** Transparent bar laid over a HeroPhoto; the chevron sits in a white disc. */
   overPhoto?: boolean;
   className?: string;
@@ -23,8 +19,8 @@ export interface NavBarProps {
 const backClasses =
   "inline-flex size-10 items-center justify-center rounded-full text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-export function NavBar({ back, title, actions, trailing, overPhoto = false, className }: NavBarProps) {
-  const right = actions ?? trailing;
+export function NavBar({ back, title, actions, overPhoto = false, className }: NavBarProps) {
+  const right = actions;
   const chevron = <ChevronLeft aria-hidden className="size-6" />;
   return (
     <header

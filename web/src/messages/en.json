@@ -189,8 +189,9 @@
     "notFoundBody": "The organiser may have made a new one. Ask them for the latest link.",
     "networkTitle": "We can't reach the server",
     "loading": "Opening your invitation",
-    "membersLabel": "In the group",
-    "organiserLabel": "Organiser"
+    "exchangeLabel": "Exchange",
+    "budgetLabel": "Budget",
+    "noDate": "No date yet"
   },
   "errorPages": {
     "home": "Back to the start",

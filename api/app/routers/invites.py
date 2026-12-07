@@ -42,6 +42,10 @@ def preview_invite(
         member_count=len(group.members),
         status=group.status,  # type: ignore[arg-type]
         theme=group.theme,  # type: ignore[arg-type]
+        exchange_date=group.exchange_date,
+        budget_min=group.budget_min,
+        budget_max=group.budget_max,
+        currency=group.currency,  # type: ignore[arg-type]
         is_member=is_member,
         group_id=group.id if is_member else None,
     )

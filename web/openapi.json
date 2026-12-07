@@ -599,6 +599,57 @@
             "title": "Admin Pseudo",
             "type": "string"
           },
+          "budget_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Max"
+          },
+          "budget_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Min"
+          },
+          "currency": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK",
+              "NOK",
+              "DKK",
+              "PLN"
+            ],
+            "title": "Currency",
+            "type": "string"
+          },
+          "exchange_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exchange Date"
+          },
           "group_id": {
             "anyOf": [
               {
@@ -647,6 +698,10 @@
           "member_count",
           "status",
           "theme",
+          "exchange_date",
+          "budget_min",
+          "budget_max",
+          "currency",
           "is_member",
           "group_id"
         ],

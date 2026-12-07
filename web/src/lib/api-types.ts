@@ -578,6 +578,17 @@ export interface components {
         InvitePreview: {
             /** Admin Pseudo */
             admin_pseudo: string;
+            /** Budget Max */
+            budget_max: number | null;
+            /** Budget Min */
+            budget_min: number | null;
+            /**
+             * Currency
+             * @enum {string}
+             */
+            currency: "EUR" | "USD" | "GBP" | "CHF" | "CAD" | "AUD" | "JPY" | "SEK" | "NOK" | "DKK" | "PLN";
+            /** Exchange Date */
+            exchange_date: string | null;
             /** Group Id */
             group_id: string | null;
             /** Group Name */

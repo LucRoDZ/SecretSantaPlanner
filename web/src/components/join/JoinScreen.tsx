@@ -12,8 +12,9 @@ import { PageTitle } from "@/components/ui/PageTitle";
 import { Tile } from "@/components/ui/Tile";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { ApiError } from "@/lib/api";
-import { useInvitePreview } from "@/lib/groups";
+import { formatExchangeDate, useInvitePreview } from "@/lib/groups";
 import { t } from "@/lib/i18n";
+import { formatBudget } from "@/lib/money";
 import { authUrl } from "@/lib/next-param";
 import { useMe } from "@/lib/session";
 import { MAX_MEMBERS } from "@/lib/types";
@@ -123,9 +124,15 @@ export function JoinScreen({ code }: { code: string }) {
         <div className="flex flex-col gap-6 px-4 pt-4">
           <PageTitle sub={t("join.organisedBy", { name: group.admin_pseudo })}>{group.group_name}</PageTitle>
           <div className="grid grid-cols-2 gap-3">
-            <Tile label={t("join.membersLabel")} value={count} />
-            <Tile label={t("join.organiserLabel")} value={group.admin_pseudo} />
+            <Tile
+              label={t("join.exchangeLabel")}
+              value={group.exchange_date ? formatExchangeDate(group.exchange_date) : t("join.noDate")}
+            />
+            <Tile label={t("join.budgetLabel")} value={formatBudget(group) ?? t("group.noBudget")} />
           </div>
+          <p className="text-secondary text-text-2">
+            {count}
+          </p>
           {body}
         </div>
       </main>

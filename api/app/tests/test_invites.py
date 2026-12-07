@@ -17,7 +17,7 @@ def join(client: TestClient, code: str, name: str = "Newcomer") -> Response:
 
 def test_preview_visitor_and_member(client: TestClient, db: Session) -> None:
     admin, member = make_user(db, "boss"), make_user(db)
-    group = make_group(db, admin, [member], theme="pine")
+    group = make_group(db, admin, [member], theme="pine", budget_max=30, currency="USD")
     db.commit()
 
     body = act_as(client, db, None).get(f"/api/invites/{group.invite_code}").json()
@@ -27,6 +27,10 @@ def test_preview_visitor_and_member(client: TestClient, db: Session) -> None:
         "member_count": 2,
         "status": "open",
         "theme": "pine",
+        "exchange_date": None,
+        "budget_min": None,
+        "budget_max": 30,
+        "currency": "USD",
         "is_member": False,
         "group_id": None,
     }
