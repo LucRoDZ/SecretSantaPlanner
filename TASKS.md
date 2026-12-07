@@ -17,15 +17,15 @@
   - Résultat : composants `ui/*` et `layout/*` restylés selon la section 7, nouveaux `Tile`, `RowLink`, `ChipGroup`, `StepProgress`, `PageTitle`, `HeroPhoto` ; accueil S01 refait.
   - Fin : `pnpm vitest run src/components/ui src/components/layout` vert, `pnpm build` vert.
 
-- [ ] **7.3 Comptes, réglages, liste des groupes (cluster B)**
+- [x] **7.3 Comptes, réglages, liste des groupes (cluster B)** (9293880)
   - Résultat : S02, S03, S14, S04, `/privacy`, erreurs, dans la nouvelle direction.
   - Fin : `pnpm vitest run src/components/auth src/components/settings src/components/group/GroupCard src/components/group/GroupList` et `playwright test accounts` verts.
 
-- [ ] **7.4 Création en étapes, écran « prêt », QR code (cluster C)**
+- [x] **7.4 Création en étapes, écran « prêt », QR code (cluster C)** (3d8519e)
   - Résultat : création en 3 étapes (nom et date ; budget : aucun, max, min ou les deux, montants rapides, devise ; création) puis écran « It's ready! » (`/groups/[id]/invite`) avec partage, copie et QR code ; réglages du groupe (S13) avec les mêmes champs.
   - Fin : tests unitaires des étapes et du QR, `playwright test groups` vert.
 
-- [ ] **7.5 Salle d'attente, tirage, révélation, jointure (cluster D)**
+- [x] **7.5 Salle d'attente, tirage, révélation, jointure (cluster D)** (b07764b)
   - Résultat : S06/S06b, S07, S12, S08, S09 à S11 dans la nouvelle direction, sur fond blanc ; rangée « My wishlist ».
   - Fin : `pnpm vitest run src/components/group src/components/reveal src/components/join` et `playwright test draw errors` verts.
 

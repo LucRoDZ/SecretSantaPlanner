@@ -3,7 +3,8 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { apiCreateGroup, apiJoin, apiRegister, en, register, STRONG_PASSWORD, uniquePseudo } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
-const SCHEMES = ["light", "dark"] as const;
+// Light only since phase 7 (D41): the dark scheme is gone.
+const SCHEMES = ["light"] as const;
 
 async function expectNoViolations(page: Page, label: string) {
   for (const scheme of SCHEMES) {
@@ -167,7 +168,9 @@ test("keyboard only: register then create a group, focus always visible", async 
   await page.getByLabel(en.groupForm.nameLabel).focus();
   await focusVisible("group name");
   await page.keyboard.type("Keyboard club");
+  await tabTo(page.getByRole("button", { name: en.create.continue }), "continue");
+  await page.keyboard.press("Enter");
   await tabTo(page.getByRole("button", { name: en.groups.newSubmit }), "create");
   await page.keyboard.press("Space");
-  await expect(page).toHaveURL(/\/groups\/[0-9a-f-]{36}$/);
+  await expect(page).toHaveURL(/\/groups\/[0-9a-f-]{36}\/invite$/);
 });

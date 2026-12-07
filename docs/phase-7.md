@@ -8,9 +8,9 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 | --- | --- | --- | --- | --- | --- |
 | 0 | Contrat | 7.1 | pilote | fait | 92e9b4c |
 | 1 | A Primitives et coquille | 7.2 | worker | fait | d3484f2, fa7050d, b77622f |
-| 2 | B Comptes, réglages, liste | 7.3 | worker | à faire | |
-| 2 | C Création, « prêt », QR | 7.4 | worker | à faire | |
-| 2 | D Salle d'attente, tirage, révélation, jointure | 7.5 | worker | à faire | |
+| 2 | B Comptes, réglages, liste | 7.3 | worker | fait | 9293880 |
+| 2 | C Création, « prêt », QR | 7.4 | worker | fait | 3d8519e |
+| 2 | D Salle d'attente, tirage, révélation, jointure | 7.5 | worker | fait | a3998d5, b07764b, 1e85355 |
 | 3 | Accessibilité, déploiement | 7.6 | pilote | à faire | |
 
 ## Contrat
@@ -50,3 +50,6 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 - P7.2 : vague 1 = primitives seules, pour que B, C, D construisent sur des signatures figées.
 - P7.3 : Outfit gardée ; si l'utilisateur ne l'aime pas sur captures, repli sur la grammaire de l'inventaire (`/opt/inventaire/docs/hig.md` : police du système, titre 34/41 700, corps 17/22, graisses 400/600).
 - P7.4 : fondu de `HeroPhoto` par masque SVG (`.hero-fade`) ; `NavBar` n'affiche plus de h1 : chaque écran porte un seul `PageTitle` ; `trailing`/`voice` obsolètes, à retirer par B, C, D.
+- P7.5 : création en 2 étapes + écran « prêt » (la barre montre 3 segments, le 3e est l'écran « prêt ») ; libellé `groups.newSubmit` « Create the Secret Santa ».
+- P7.6 : composants morts retirés (`GiftTag`, `InviteShare`, `AdminMenu`, props `trailing`/`voice`) ; aperçu public avec date et budget (D42).
+- P7.7 : `a11y.spec` en clair seulement ; parcours clavier adapté aux étapes.
