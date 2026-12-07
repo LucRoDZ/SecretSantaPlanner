@@ -239,5 +239,26 @@
     "error": "We could not open your gift just now. Check your connection and try again.",
     "retry": "Try again",
     "loading": "Wrapping things up…"
+  },
+  "draw": {
+    "start": "Start the draw",
+    "needMore": "Names can be drawn from {min} people. Share the link and get the rest of the gang in.",
+    "confirmTitle": "Draw the names?",
+    "confirmConsequence": "{count} people are in. Nobody can join after this, so make sure everyone has made it.",
+    "confirm": "Draw the names",
+    "transition": "Your draw is ready",
+    "doneTitle": "Draw done",
+    "doneBody": "Everyone has a name to spoil. Open yours whenever you like.",
+    "seeAgain": "See my draw again",
+    "progress": "{opened} of {total} have opened their gift",
+    "progressLabel": "Gifts opened",
+    "allOpened": "Everyone has opened their gift.",
+    "cancel": "Cancel the draw",
+    "cancelTitle": "Cancel the draw?",
+    "cancelConsequence": "The pairs are erased, every gift closes again and the group reopens. You can draw again afterwards.",
+    "cancelConfirm": "Yes, cancel the draw",
+    "cancelledBanner": "The draw was cancelled",
+    "cancelledBannerHint": "Names will be drawn again when the organiser restarts it.",
+    "dismissBanner": "Dismiss"
   }
 }
