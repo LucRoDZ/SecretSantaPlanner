@@ -17,3 +17,10 @@ body {
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
 }
+
+/* Gift tag on the draw card: top corners cut at 45 degrees, rounded bottom. */
+.gift-tag {
+  clip-path: polygon(48px 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%, 0 48px);
+  border-bottom-left-radius: var(--radius-tile);
+  border-bottom-right-radius: var(--radius-tile);
+}

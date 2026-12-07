@@ -29,7 +29,7 @@ export function ActionBar({ children, className }: ActionBarProps) {
   }, []);
   return (
     <div ref={ref} className={cn("fixed inset-x-0 bottom-0 z-30 bg-bg", className)}>
-      <div className="mx-auto flex max-w-[480px] flex-col gap-2 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3">
+      <div className="mx-auto flex max-w-[480px] flex-col gap-2 px-5 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3">
         {children}
       </div>
     </div>

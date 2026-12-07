@@ -18,7 +18,7 @@ describe("DrawCard", () => {
     render(<DrawCard reveal={base} onDone={vi.fn()} />);
     expect(screen.getByRole("heading", { level: 2, name: "Camille" })).toBeInTheDocument();
     expect(screen.getByText(t("reveal.givingTo"))).toBeInTheDocument();
-    expect(screen.getByText("€25 max")).toBeInTheDocument();
+    expect(screen.getByText("Your mission: find Camille something for €25 or less.")).toBeInTheDocument();
     expect(screen.getByText(/A good book/)).toHaveClass("whitespace-pre-line");
     expect(screen.getByRole("img")).toHaveTextContent("C");
   });
@@ -34,10 +34,11 @@ describe("DrawCard", () => {
     expect(screen.getByRole("img")).toHaveAttribute("src", "/a.png");
   });
 
-  it("shows the empty state without ideas and the no-budget label", () => {
+  it("shows the empty state without ideas and the no-budget mission", () => {
     render(<DrawCard reveal={{ ...base, receiver_wishlist: null, budget_max: null }} onDone={vi.fn()} />);
     expect(screen.getByText(t("reveal.noIdeas"))).toBeInTheDocument();
-    expect(screen.getByText(t("group.noBudget"))).toBeInTheDocument();
+    expect(screen.getByText(t("reveal.noIdeasTitle"))).toBeInTheDocument();
+    expect(screen.getByText("Your mission: find Camille something they'll love.")).toBeInTheDocument();
   });
 
   it("names a deleted account", () => {

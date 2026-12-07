@@ -49,9 +49,9 @@ describe("InviteReady", () => {
   it("shows the title, the date, the budget and the number of members", () => {
     setup();
     expect(screen.getByRole("heading", { level: 1, name: t("invite.title") })).toBeInTheDocument();
-    expect(screen.getByText("Fri, Dec 25")).toBeInTheDocument();
+    expect(screen.getByText("Dec 25")).toBeInTheDocument();
     expect(screen.getByText("€10–€30")).toBeInTheDocument();
-    expect(screen.getByText(t("invite.joinedTile")).nextSibling).toHaveTextContent("2");
+    expect(screen.getByText(t("join.participants", { count: 2 }))).toBeInTheDocument();
     expect(screen.getByRole("link", { name: t("invite.seeGroup") })).toHaveAttribute("href", "/groups/g1");
   });
 

@@ -4,7 +4,6 @@ import { Copy, Gift, QrCode as QrIcon, Share2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/layout/AppShell";
-import { HeroPhoto } from "@/components/layout/HeroPhoto";
 import { ActionBar } from "@/components/ui/ActionBar";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
@@ -12,13 +11,13 @@ import { NavBar } from "@/components/ui/NavBar";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { RowLink } from "@/components/ui/RowLink";
 import { Sheet } from "@/components/ui/Sheet";
-import { Tile } from "@/components/ui/Tile";
+import { FactStrip } from "@/components/ui/FactStrip";
 import { useToast } from "@/components/ui/Toast";
 import { inviteUrl } from "@/lib/groups";
+import { formatExchangeDate } from "@/lib/groups";
 import { t } from "@/lib/i18n";
 import { formatBudget } from "@/lib/money";
 import type { GroupDetail } from "@/lib/types";
-import { formatTileDate } from "./budget";
 import { QrCode } from "./QrCode";
 
 export interface InviteReadyProps {
@@ -63,23 +62,24 @@ export function InviteReady({ group }: InviteReadyProps) {
 
   return (
     <AppShell>
-      <div className="relative -mx-4">
-        <HeroPhoto height="tall" />
-        <NavBar overPhoto back={{ href: `/groups/${group.id}` }} />
-      </div>
-      <div className="flex flex-col items-center gap-6">
+      <NavBar back={{ href: `/groups/${group.id}` }} />
+      <div className="mt-4 flex flex-col items-center gap-6">
         <Gift aria-hidden strokeWidth={1.5} className="size-12 text-accent" />
         <PageTitle className="text-center" sub={t("invite.sub")}>
           {t("invite.title")}
         </PageTitle>
-        <div className="grid w-full grid-cols-2 gap-3">
-          <Tile
-            label={t("invite.dateTile")}
-            value={group.exchange_date ? formatTileDate(group.exchange_date) : t("invite.dateNone")}
-          />
-          <Tile label={t("invite.budgetTile")} value={budget ?? t("invite.budgetNone")} />
-          <Tile label={t("invite.joinedTile")} value={joined} className="col-span-2" />
-        </div>
+        <FactStrip
+          facts={[
+            {
+              label: t("invite.dateTile"),
+              value: group.exchange_date ? formatExchangeDate(group.exchange_date) : t("invite.dateNone"),
+            },
+            { label: t("invite.budgetTile"), value: budget ?? t("invite.budgetNone") },
+          ]}
+        />
+        <p className="-mt-3 self-start text-secondary text-text-2">
+          {joined === 1 ? t("join.participantsOne") : t("join.participants", { count: joined })}
+        </p>
         <section className="flex w-full flex-col gap-3">
           <h2 className="text-secondary text-text-2">{t("invite.otherWays")}</h2>
           <RowLink

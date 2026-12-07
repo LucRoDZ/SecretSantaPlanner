@@ -21,21 +21,21 @@ export function GiftScene({ theme, onOpen, open = false, disabled = false }: Gif
   return (
     <div
       data-theme={theme}
-      className="fixed inset-0 z-40 flex flex-col items-center overflow-hidden bg-bg px-4 pb-16 pt-[calc(env(safe-area-inset-top)+72px)] text-text"
+      className="fixed inset-0 z-40 flex flex-col items-center overflow-hidden bg-bg px-5 pb-16 pt-[calc(env(safe-area-inset-top)+72px)] text-text"
     >
       {reduced ? null : <Snow />}
       <div className="relative w-full max-w-[480px]">
         <PageTitle sub={t("reveal.subtitle")}>{t("reveal.title")}</PageTitle>
       </div>
-      <div className="relative flex flex-1 items-center">
+      <div className="relative flex flex-1 items-center py-12">
         <button
           type="button"
           onClick={onOpen}
           disabled={disabled}
           aria-label={t("reveal.tapToOpen")}
-          className="flex flex-col items-center gap-4 rounded-tile p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="flex flex-col items-center gap-6 rounded-tile p-4 transition-transform duration-150 active:scale-[0.97] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          <GiftBox sway={!reduced} open={open} className="w-56" />
+          <GiftBox sway={!reduced} open={open} className="w-72" />
           <span aria-hidden className="text-body font-semibold text-text-2">
             {t("reveal.tapToOpen")}
           </span>
