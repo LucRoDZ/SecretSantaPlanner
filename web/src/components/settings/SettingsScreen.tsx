@@ -37,8 +37,11 @@ export function SettingsScreen() {
             />
             <GroupedListRow
               leading={<LogOut aria-hidden className="size-5 text-text-2" />}
-              label={t("settings.logout")}
-              onClick={() => logout.mutate(undefined, { onSettled: () => router.replace("/") })}
+              label={logout.isPending ? t("settings.loggingOut") : t("settings.logout")}
+              onClick={() => {
+                if (logout.isPending) return;
+                logout.mutate(undefined, { onSettled: () => router.replace("/") });
+              }}
             />
           </GroupedList>
           <p className="px-4 text-caption text-text-2">{t("settings.pseudoLocked")}</p>

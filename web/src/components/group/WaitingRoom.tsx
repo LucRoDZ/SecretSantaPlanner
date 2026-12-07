@@ -38,7 +38,7 @@ function Skeleton() {
 }
 
 export function WaitingRoom({ groupId }: { groupId: string }) {
-  const { data: group, error } = useGroup(groupId, { poll: true });
+  const { data: group, error, refetch, isFetching } = useGroup(groupId, { poll: true });
   const { data: me } = useMe();
   const router = useRouter();
   const [removing, setRemoving] = useState<Member | null>(null);
@@ -72,6 +72,11 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
             {gone ? t("waitingRoom.notFoundTitle") : t("waitingRoom.loadFailed")}
           </h1>
           {gone ? <p className="text-body text-text-2">{t("waitingRoom.notFoundBody")}</p> : null}
+          {gone ? null : (
+            <Button loading={isFetching} onClick={() => void refetch()}>
+              {t("groups.retry")}
+            </Button>
+          )}
           <Link href="/groups" className="inline-flex min-h-11 items-center text-body text-accent underline">
             {t("waitingRoom.notFoundBack")}
           </Link>

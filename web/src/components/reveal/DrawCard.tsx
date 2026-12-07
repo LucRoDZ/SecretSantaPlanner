@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
+import { GiftTag } from "@/components/ui/GiftTag";
 import { t } from "@/lib/i18n";
 import type { Reveal } from "@/lib/types";
 
@@ -31,6 +32,7 @@ export function DrawCard({ reveal, onDone }: DrawCardProps) {
       animate={reduced ? { opacity: 1 } : { rotateY: 0, opacity: 1 }}
       transition={{ duration: reduced ? 0.2 : 0.5, ease: "easeOut" }}
     >
+      <GiftTag size="large">
       <div className="flex flex-col gap-4">
         <Avatar size="L" name={name} src={receiver.is_deleted ? null : receiver.avatar_url} />
         <p className="text-body text-text-2">{t("reveal.givingTo")}</p>
@@ -41,6 +43,7 @@ export function DrawCard({ reveal, onDone }: DrawCardProps) {
           {budget === null ? t("group.noBudget") : t("group.budget", { amount: budget })}
         </p>
       </div>
+      </GiftTag>
       <div className="flex flex-col gap-2">
         <h3 className="text-secondary font-semibold text-text">{t("reveal.ideasLabel")}</h3>
         {ideas ? (

@@ -26,7 +26,8 @@
     "lead": "Create a group, share the link with your friends, and run the draw. Nobody ever draws themselves.",
     "illustrationTag": "To: ?",
     "createAccount": "Create account",
-    "logIn": "Log in"
+    "logIn": "Log in",
+    "privacy": "Privacy"
   },
   "auth": {
     "pseudoLabel": "Username",
@@ -53,7 +54,8 @@
     "cropDescription": "Drag and pinch to fit your face in the circle.",
     "cropZoom": "Zoom",
     "cropConfirm": "Use this photo",
-    "photoPreviewAlt": "Your photo"
+    "photoPreviewAlt": "Your photo",
+    "privacyNote": "No email needed. See what we keep"
   },
   "password": {
     "strengthLabel": "Password strength",
@@ -85,10 +87,11 @@
     "passwordSaved": "Password changed. Your other devices have been logged out.",
     "photoSaved": "Photo updated.",
     "logout": "Log out",
+    "loggingOut": "Logging you out…",
     "dangerSection": "Danger zone",
     "deleteRow": "Delete my account",
     "deleteTitle": "Delete your account?",
-    "deleteConsequence": "Your photo and your groups' gift ideas go with it. If a draw already happened, you'll stay in it as \"Deleted user\" so nobody's gift falls through.",
+    "deleteConsequence": "Your photo, sessions and username go at once. In a group that has already drawn names, your name in that group and your gift ideas stay, shown as \"Deleted user\", so nobody's gift falls through.",
     "deletePasswordLabel": "Your password, to confirm",
     "deleteConfirm": "Delete my account",
     "privacyLink": "How we handle your data",
@@ -133,6 +136,8 @@
     "memberCount": "{count} people",
     "memberCountOne": "Just you so far",
     "invite": "Invite",
+    "tagTitle": "Your group's tag",
+    "tagBody": "Hand it out in your group chat. Anyone with the link can join until the draw.",
     "linkCopied": "Link copied. Paste it in your group chat.",
     "shareTitle": "Join {name} on Santa Planner",
     "back": "Back",
@@ -263,5 +268,23 @@
     "cancelledBannerHint": "Names will be drawn again when the organiser restarts it.",
     "dismissBanner": "Dismiss",
     "openGift": "Open my gift"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "Santa Planner keeps as little about you as it can. Here is all of it.",
+    "collectedTitle": "What we keep",
+    "collectedPseudo": "Your username and a hash of your password. We never see or store the password itself.",
+    "collectedPhoto": "Your profile photo, if you add one. It is cropped, resized and stripped of its metadata (location, camera) before it is saved.",
+    "collectedGroups": "The groups you join, the name you use in each, your gift ideas and the result of each draw.",
+    "noEmail": "No email address, no phone number, no ads, no tracking.",
+    "whoTitle": "Who sees what",
+    "whoBody": "Members of a group see each other's names and photos. Your gift ideas are only shown to the person who draws you. Nobody, organiser included, can see who drew whom.",
+    "howLongTitle": "How long we keep it",
+    "howLongBody": "Until you delete your account, with one exception below. Login sessions expire after 30 days. Backups are kept for 7 days.",
+    "deleteTitle": "Deleting everything",
+    "deleteBody": "Settings, then Delete my account. Your photo and sessions are erased at once and your username is freed. In a group that has already drawn names, your name in that group and your gift ideas stay, shown as \"Deleted user\", so the person who drew you still has their card. They go when the organiser cancels the draw or deletes the group.",
+    "cookieTitle": "Cookies",
+    "cookieBody": "One cookie keeps you logged in. Nothing else is stored in your browser apart from small display preferences.",
+    "back": "Back to the start"
   }
 }

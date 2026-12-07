@@ -29,6 +29,12 @@ export default function HomePage() {
         <Link href="/login" className={buttonClasses("secondary")}>
           {t("home.logIn")}
         </Link>
+        <Link
+          href="/privacy"
+          className="inline-flex min-h-11 items-center justify-center text-secondary text-text-2 underline"
+        >
+          {t("home.privacy")}
+        </Link>
       </ActionBar>
     </main>
   );

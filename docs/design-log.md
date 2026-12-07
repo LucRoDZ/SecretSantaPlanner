@@ -88,3 +88,30 @@ Rayons : `--radius-field: 10px` (`rounded-field`), `--radius-button: 14px` (`rou
 - S01 : grand titre en Young Serif à 40 px / interlignage 1,1 (au lieu de 34 px / 1,3) : c'est le seul titre de l'écran et l'accroche de l'appli ; 1,3 est la règle du texte courant, pas des titres de deux lignes.
 - S01 : « To: ? » de l'illustration en Young Serif : il fait partie du dessin (écriture sur l'étiquette), pas du texte de l'interface ; la règle « une seule voix par écran » vaut pour le texte d'interface. Même exception pour le nom écrit sur l'étiquette de S11.
 - S01 : actions dans l'ActionBar translucide (direction 3 retenue).
+- S06 : l'étiquette d'invitation est réalisée (`GiftTag`, petite) : coins coupés à 12 px par `clip-path`, œillet, fil rouge en SVG. Elle porte le titre « Your group's tag », une phrase et les boutons « Invite » et « Copy link », mais pas l'URL en clair : l'URL n'est lisible que dans les réglages (S13), ce qui évite de la dupliquer dans un toast d'erreur de copie.
+- S11 : la carte du tirage est dans `GiftTag` en grand (ombre `0 8px 24px` posée par `drop-shadow`, car `box-shadow` serait rogné par le `clip-path`). Écart : la carte ne s'affiche pas « retournée » avec un verso ; le retournement existe déjà dans l'animation d'entrée (rotation, fondu si mouvement réduit).
+- S04 : le badge « Drawn » devient une mini-étiquette (pointe à gauche, œillet), le badge « Open » reste une pastille grise : seul « Drawn » est festif.
+- Actions : toute action de l'interface a un chargement (bouton `loading` ou désactivé, anti double envoi), l'erreur de l'API affichée telle quelle (réseau et inconnu : `errors.network` et `errors.generic`), et un retour de réussite (toast, navigation ou changement d'état visible). Réussite sans toast, par choix : retirer un participant, idées cadeaux, tirage lancé ou annulé (la liste, le texte ou le statut change sous les yeux, et un toast ferait doublon).
+
+## 6. Checklist 19.6 par écran
+
+Coché (x) seulement si vérifié dans le code en 5.1 ; vide si non vérifiable hors rendu. Les points 1 (élément dominant) et 10 (ressemblance à une autre appli) sont des jugements visuels : à faire sur captures après déploiement, donc non cochés ici. Points : 1 dominant · 2 interdits 19.2 et slop · 3 pas de grille ni carte dans carte · 4 icônes libellées · 5 voix 19.3 · 6 données réalistes · 7 mouvement · 8 états · 9 journal · 10 ressemblance.
+
+| Écran | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| S01 Accueil | | x | x | x | x | x | | x | x | | Clair et sombre par jetons ; rendu non vérifié. |
+| S02 Inscription | | x | x | x | x | x | | x | x | | Envoi en cours : bouton `loading`, erreurs de champ de l'API. |
+| S03 Connexion | | x | x | x | x | x | | x | x | | 401 : message API ; 429 : `login.tooManyTries`. |
+| S04 Mes Secret Santa | | x | x | x | x | x | | x | x | | Chargement, erreur avec « Try again », vide illustré. Badge « Drawn » en mini-étiquette. |
+| S05 Créer | | x | x | x | x | x | | x | x | | Erreurs de champ, envoi en cours ; erreur serveur en toast. |
+| S06 / S06b Salle d'attente | | x | x | x | x | x | x | x | x | | Squelette, 404, erreur avec « Try again » (ajouté en 5.1), seul, édition des idées. |
+| S07 Confirmation du tirage | | x | x | x | x | x | | x | x | | Via `ConfirmSheet` : chargement, erreur de l'API dans la feuille. |
+| S08 Rejoindre | | x | x | x | x | x | | x | x | | Chargement, lien invalide, erreur réseau avec « Try again », membre, tiré, plein. |
+| S09 Cadeau fermé | | x | x | x | x | x | x | x | x | | Mouvement réduit géré dans `GiftScene` ; clair/sombre non vérifié visuellement. |
+| S10 Ouverture | | x | x | x | x | x | x | x | x | | `GiftOpening` respecte le mouvement réduit ; images clés non vérifiées. |
+| S11 Carte du tirage | | x | x | x | x | x | x | x | x | | Grande étiquette ; avec et sans idées ; fondu si mouvement réduit. |
+| S12 Groupe après tirage | | x | x | x | x | x | x | x | x | | Participant, administrateur, tous ouverts ; erreur de chargement comme S06 ; erreur d'annulation dans la feuille. |
+| S13 Réglages du groupe | | x | x | x | x | x | | x | x | | Squelette, 404, erreur avec « Try again », champs verrouillés après tirage. |
+| S14 Profil et compte | | x | x | x | x | x | | x | x | | Photo, mot de passe, suppression : chargement et erreur ; déconnexion : libellé « Logging you out… » (ajouté en 5.1). |
+| S15 États d'erreur | | x | x | x | x | x | | x | x | | 404, lien invalide, session expirée, réseau : `ErrorScreen`. |
+| S16 Modales | | x | x | x | x | x | | x | x | | Titre, conséquence, boutons ; saisie du nom pour la suppression. |
