@@ -6,7 +6,7 @@ Branche `phase-4-tirage` (depuis `master` après fusion de la PR #3). Tâches 4.
 
 | Vague | Cluster | Tâches | Par | Statut | Commits |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Contrat | 4.1 | pilote | fait | |
+| 0 | Contrat | 4.1 | pilote | fait | 20947f1 |
 | 1 | A Tirage API | 4.2, 4.3, 4.4 | worker | à faire | |
 | 1 | B Scène cadeau | 4.5, 4.6, 4.7 | worker | à faire | |
 | 1 | C Tirage dans le groupe | 4.8 | worker | à faire | |

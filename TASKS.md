@@ -7,7 +7,9 @@
 
 ## Phase 4 : Tirage et révélation (branche `phase-4-tirage`) : 9 tâches
 
-- [ ] **4.1 Contrat tirage (pilote)**
+> Contrat, vagues, avancement : `docs/phase-4.md`.
+
+- [x] **4.1 Contrat tirage (pilote)** (20947f1)
   - Résultat : migration `assignments` (section 11) ; schéma `Reveal` ; `opened_count` dans `GroupDetail` ; signatures R20–R22 ; types et clés `en.json` de S07, S09–S12.
   - Fichiers : `api/alembic/versions/0004_assignments.py`, `api/app/models/assignment.py`, `api/app/schemas/reveal.py`, `api/app/routers/groups.py` (signatures), `web/src/lib/api-types.ts`, `web/src/messages/en.json`.
   - Fin : migration montée/descendue ; `pnpm gen:api` sans dérive.
