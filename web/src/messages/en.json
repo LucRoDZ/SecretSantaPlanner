@@ -18,5 +18,13 @@
     "avatarStackMore": "and {count} more",
     "confirmTypeHint": "Type {value} to confirm",
     "optional": "Optional"
+  },
+  "home": {
+    "titleLine1": "Pick a name.",
+    "titleLine2": "Tell no one.",
+    "lead": "Create a group, share the link with your friends, and run the draw. Nobody ever draws themselves.",
+    "illustrationTag": "To: ?",
+    "createAccount": "Create account",
+    "logIn": "Log in"
   }
 }
