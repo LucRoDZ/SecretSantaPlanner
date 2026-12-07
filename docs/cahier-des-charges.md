@@ -1,8 +1,8 @@
 # Cahier des charges — Secret Santa Planner
 
-> Nom de travail : **Santa Planner** (à remplacer). Version 1.2 du 7 décembre 2026 (ajout de la section 19, garde-fous anti-slop).
-> Ce document sert à deux usages : (1) concevoir les maquettes Figma (sections 4 à 8), (2) piloter le développement avec Claude Code et la skill `pilote` (sections 9 à 17 et 19).
-> Les identifiants `F01`, `RG1`, `S01`, `R01` sont stables : les référencer dans TASKS.md, les maquettes et les tests.
+> Nom de travail : **Santa Planner** (nom retenu, Q6). Version 1.3 du 7 décembre 2026 (pas de maquettes Figma : direction artistique tenue dans `docs/design-log.md` ; hébergement sur le VPS existant derrière Traefik ; décisions D1 à D26 de `TASKS.md` intégrées).
+> Ce document sert à deux usages : (1) définir les écrans et la direction visuelle (sections 4 à 8, détaillées dans `docs/design-log.md`), (2) piloter le développement avec Claude Code et la skill `pilote` (sections 9 à 17 et 19).
+> Les identifiants `F01`, `RG1`, `S01`, `R01` sont stables : les référencer dans TASKS.md, le journal de design et les tests.
 
 ## 0. Résumé en dix lignes
 
@@ -180,11 +180,11 @@ Légende des phases : **MVP** = version 1.0, **V1** = juste après, **V2** = plu
 | F35 | Réutiliser un groupe | Dupliquer le groupe de l'an dernier, éviter de retirer la même paire | V2 |
 | F36 | Invité sans compte | Rejoindre avec un simple prénom, sans mot de passe | V2 |
 
-## 7. Écrans (inventaire pour Figma)
+## 7. Écrans (inventaire)
 
-Format de maquette : mobile 390 × 844 en priorité, déclinaison tablette et bureau (contenu centré, largeur maximale 480 px pour l'interface principale). Chaque écran existe en clair et en sombre. Les états à maquetter sont indiqués.
+Cible d'écran : mobile 390 × 844 en priorité, déclinaison tablette et bureau (contenu centré, largeur maximale 480 px pour l'interface principale). Chaque écran existe en clair et en sombre. Les états à réaliser sont indiqués. Il n'y a pas de maquettes Figma : la référence visuelle est `docs/design-log.md` (décisions) et les captures jointes aux PR.
 
-| ID | Écran | Contenu | États à maquetter |
+| ID | Écran | Contenu | États à réaliser |
 | --- | --- | --- | --- |
 | S01 | Accueil (visiteur) | Logo, accroche « Your group's Secret Santa, sorted. » (provisoire, à réécrire dans la voix de 19.3), boutons “Create account” et “Log in”, illustration dessinée pour l'app (pas d'illustration générique de banque d'images) | Clair, sombre |
 | S02 | Inscription | Pseudo, mot de passe avec œil et jauge de force, confirmation, zone photo ronde “Add a photo” avec recadrage, bouton “Create my account”, lien “Already have an account?” | Vide, rempli, pseudo déjà pris, mot de passe faible, photo en recadrage, envoi en cours |
@@ -204,9 +204,9 @@ Format de maquette : mobile 390 × 844 en priorité, déclinaison tablette et bu
 | S15 | États d'erreur | Lien invalide, groupe introuvable (404), session expirée, erreur réseau | Un écran par cas |
 | S16 | Modales de confirmation | Retirer un participant, quitter, annuler le tirage, supprimer le groupe, régénérer le lien | Une modale par cas, titre + conséquence + boutons |
 
-Composants à créer dans Figma : bouton (primaire, secondaire, danger, fantôme, désactivé, chargement), champ de texte (normal, focus, erreur, désactivé), jauge de mot de passe, carte de groupe, ligne de participant, avatar (taille S, M, L, pile), badge de statut, modale, toast, curseur de budget, pastille de thème, en-tête de page, barre de progression.
+Composants d'interface (dans `web/src/components/ui/`) : bouton (primaire, secondaire, danger, fantôme, désactivé, chargement), champ de texte (normal, focus, erreur, désactivé), jauge de mot de passe, carte de groupe, ligne de participant, avatar (taille S, M, L, pile), badge de statut, modale, toast, curseur de budget, pastille de thème, en-tête de page, barre de progression.
 
-**Langue de l'interface : anglais.** Tous les textes affichés (boutons, erreurs, e-mails éventuels, scène cadeau, métadonnées) sont en anglais ; ce cahier reste en français. Les libellés entre guillemets anglais ci-dessus sont des exemples à réécrire dans la voix de 19.3. Textes (micro-copie) à reprendre dans les maquettes : anglais, adresse directe, ton chaleureux et court. Exemples : “Your Secret Santa is ready”, “Nobody can join after the draw”, “Shh. Keep it secret until the big day.”.
+**Langue de l'interface : anglais.** Tous les textes affichés (boutons, erreurs, e-mails éventuels, scène cadeau, métadonnées) sont en anglais ; ce cahier reste en français. Les libellés entre guillemets anglais ci-dessus sont des exemples à réécrire dans la voix de 19.3. Textes (micro-copie) : anglais, adresse directe, ton chaleureux et court. Exemples : “Your Secret Santa is ready”, “Nobody can join after the draw”, “Shh. Keep it secret until the big day.”.
 
 ## 8. Direction design
 
@@ -247,7 +247,7 @@ Règles d'usage du rouge, pour garder l'esprit « touches » et pas un écran to
 - Jamais en grande surface de texte : le texte reste noir ou blanc.
 - Le danger (suppression, annulation) se distingue du rouge Noël par un libellé explicite et une icône, jamais par la couleur seule, car les deux rouges sont proches.
 
-Vérifier chaque paire texte et fond au contraste AA (4,5 pour le texte courant) : le texte blanc sur #C8102E atteint environ 5,9, valeur à confirmer dans Figma.
+Vérifier chaque paire texte et fond au contraste AA (4,5 pour le texte courant) : le texte blanc sur #C8102E atteint environ 5,9, valeur vérifiée par un test de contraste sur les jetons (phase 5).
 
 ### 8.3 Thèmes de groupe
 
@@ -264,7 +264,7 @@ Le champ `theme` du groupe change seulement la couleur d'accent et la scène cad
 - Interface : police système d'Apple (`-apple-system, "SF Pro", system-ui`), choix délibéré lié à la direction Apple. Hors appareils Apple, repli sur **Public Sans** auto-hébergée (pas Inter, Roboto ni Arial). Taille de base 17 px comme sur iOS, 15 px pour le secondaire, 13 px pour les légendes.
 - Grands titres : 34 px en graisse semi-grasse ; titres de section 22 px.
 - Voix de l'application (nom du groupe en grand, “Your Secret Santa is ready”, nom de la personne tirée, titres des états vides) : serif à caractère, **Young Serif** (repli : « New York » sur Apple). Ce n'est pas du texte courant : un seul usage par écran. Pas de Fraunces ni de Space Grotesk, choisis trop souvent par défaut.
-- Le couple police système plus serif festif doit être confirmé ou remplacé dans Figma à l'étape des cinq directions (section 19.4), avec la raison notée dans le journal de design.
+- Le couple police système plus serif festif est confirmé ou remplacé à l'étape des cinq directions (section 19.4), avec la raison notée dans le journal de design.
 - Interlignage 1,3 pour le texte courant ; pas de texte justifié ; pas plus de deux graisses par écran.
 
 ### 8.5 Formes, profondeur, icônes
@@ -272,7 +272,7 @@ Le champ `theme` du groupe change seulement la couleur d'accent et la scène cad
 - Rayons étagés selon le rôle, pas un rayon unique : 10 px champs, 14 px boutons, 22 px feuilles et grandes surfaces, cercle pour les avatars, pastille complète pour les badges. Coins « continus » (effet squircle).
 - Peu de cartes : participants, réglages et profil sont des listes groupées (lignes séparées par un filet), pas des cartes empilées. Seule la carte de groupe (S04) et la carte du tirage (S11) sont de vraies cartes. Jamais de carte dans une carte.
 - Profondeur par superposition et teinte de surface plutôt que par ombres. Une seule ombre très douce (opacité 8 à 12 %) pour la feuille modale et la carte du tirage.
-- Icônes : jeu de traits fins proche de SF Symbols, toujours accompagnées d'un libellé texte sauf pour les actions universelles (fermer, retour) ; aucun emoji comme icône (Lucide à l'écran, SF Symbols dans Figma si disponible, en veillant à utiliser des équivalents libres de droits dans le code).
+- Icônes : jeu de traits fins proche de SF Symbols, toujours accompagnées d'un libellé texte sauf pour les actions universelles (fermer, retour) ; aucun emoji comme icône (Lucide à l'écran, libre de droits).
 - Avatars en cercle avec fin contour blanc ; pile d'avatars chevauchés dans les cartes de groupe.
 
 ### 8.6 Mouvement
@@ -282,7 +282,7 @@ Le champ `theme` du groupe change seulement la couleur d'accent et la scène cad
 - Passage de la salle d'attente à la scène cadeau : la feuille du groupe se réduit, un voile translucide monte, le cadeau apparaît en ressort.
 - Tout mouvement décoratif est coupé si `prefers-reduced-motion` est actif : fondu simple à la place.
 
-### 8.7 Composants à ajouter pour Figma
+### 8.7 Composants d'interface à réaliser
 
 Barre de navigation translucide avec grand titre, barre d'actions basse, feuille modale avec poignée, liste groupée (ligne, ligne avec chevron, ligne avec interrupteur), contrôle segmenté, interrupteur, champ avec libellé flottant, jauge de mot de passe, curseur de budget, bouton plein rouge (normal, pressé, désactivé, chargement), bouton secondaire gris, bouton danger.
 
@@ -304,7 +304,7 @@ Barre de navigation translucide avec grand titre, barre d'actions basse, feuille
 | Images | Pillow | Validation, recadrage, conversion WebP |
 | Limitation de débit | slowapi | Protection de la connexion et des invitations |
 | Tests | pytest + httpx (API), Vitest + Testing Library (interface), Playwright (bout en bout) | Couverture des trois niveaux |
-| Déploiement | Docker Compose (db, api, web, proxy Caddy) | Un seul domaine, HTTPS automatique |
+| Déploiement | Docker Compose (db, api, web) sur le VPS existant, derrière son Traefik partagé (`santa.lucaszivan.app`) | HTTPS automatique déjà en place, une seule origine (`/api` routé vers l'API par Traefik) |
 
 ### 9.2 Pourquoi Next.js pour un rendu moderne et épuré
 
@@ -329,13 +329,15 @@ L'API publie son schéma OpenAPI (`/api/openapi.json`). L'interface génère ses
 ## 10. Architecture et structure du dépôt
 
 ```
-santa-planner/
+santa-planner/                 (racine du dépôt)
 ├── docs/
 │   ├── cahier-des-charges.md
 │   └── phase-N.md               (tableau d'avancement, tenu par le pilote)
 ├── TASKS.md
 ├── docker-compose.yml
-├── Caddyfile
+├── CLAUDE.md
+├── deploy/                    (compose.yml de production, deploy.sh)
+├── scripts/                   (check-slop.sh, backup.sh, smoke.sh)
 ├── .github/workflows/ci.yml
 ├── api/
 │   ├── pyproject.toml
@@ -394,10 +396,11 @@ CREATE TABLE groups (
   description      varchar(280),
   max_budget_euros integer CHECK (max_budget_euros BETWEEN 1 AND 1000),
   exchange_date    date,
-  theme            varchar(12) NOT NULL DEFAULT 'red',
+  theme            varchar(12) NOT NULL DEFAULT 'red' CHECK (theme IN ('red', 'pine', 'graphite')),
   invite_code      varchar(16) NOT NULL UNIQUE,
   status           group_status NOT NULL DEFAULT 'open',
   drawn_at         timestamptz,
+  draw_cancelled_at timestamptz,                -- dernier tirage annulé (RG15) : message affiché à tous
   created_at       timestamptz NOT NULL DEFAULT now(),
   updated_at       timestamptz NOT NULL DEFAULT now()
 );
@@ -435,7 +438,7 @@ Les contraintes de `assignments` garantissent en base les règles RG11 : un donn
 Préfixe `/api`. JSON sauf l'inscription et l'envoi de photo (multipart). Format d'erreur unique :
 
 ```json
-{ "error": { "code": "PSEUDO_TAKEN", "message": "Ce pseudo est déjà pris." } }
+{ "error": { "code": "PSEUDO_TAKEN", "message": "That username is taken. Try adding a number." } }
 ```
 
 ### 12.1 Routes
@@ -458,7 +461,7 @@ Préfixe `/api`. JSON sauf l'inscription et l'envoi de photo (multipart). Format
 | R16 | `GET /invites/{code}` | Aperçu public | Public | 200 `InvitePreview` ; 404 `INVITE_INVALID` |
 | R17 | `POST /invites/{code}/join` | Rejoindre (nom affiché) | Connecté | 200 `GroupDetail` ; 409 `ALREADY_MEMBER`, `GROUP_DRAWN`, `GROUP_FULL` |
 | R18 | `PATCH /groups/{id}/me` | Modifier mon nom affiché et mes idées cadeaux | Membre | 200 `Member` |
-| R19 | `DELETE /groups/{id}/members/{user_id}` | Retirer un participant, ou quitter si `user_id` est soi-même | Administrateur ou soi-même | 204 ; 409 `GROUP_DRAWN` |
+| R19 | `DELETE /groups/{id}/members/{user_id}` | Retirer un participant, ou quitter si `user_id` est soi-même | Administrateur ou soi-même | 204 ; 409 `GROUP_DRAWN`, `ADMIN_CANNOT_LEAVE` |
 | R20 | `POST /groups/{id}/draw` | Lancer le tirage | Administrateur | 200 `GroupDetail` ; 409 `NOT_ENOUGH_MEMBERS`, `GROUP_DRAWN` |
 | R21 | `POST /groups/{id}/draw/cancel` | Annuler le tirage | Administrateur | 200 `GroupDetail` ; 409 `GROUP_NOT_DRAWN` |
 | R22 | `POST /groups/{id}/reveal` | Ouvrir son cadeau : renvoie la personne tirée et enregistre l'ouverture (idempotent) | Membre | 200 `Reveal` ; 409 `GROUP_NOT_DRAWN` |
@@ -473,11 +476,14 @@ GroupSummary    { id, name, status, theme, max_budget_euros | null, exchange_dat
 GroupDetail     { id, name, description, status, theme, max_budget_euros, exchange_date,
                   invite_code (administrateur seulement), is_admin, members[Member],
                   my_wishlist, drawn_at | null,
-                  opened_count (administrateur seulement, après tirage) }
+                  opened_count (administrateur seulement, après tirage),
+                  draw_cancelled_at | null }
 InvitePreview   { group_name, admin_pseudo, member_count, status, theme }
 Reveal          { receiver: { user_id, display_name, avatar_url | null },
                   receiver_wishlist | null, max_budget_euros | null }
 ```
+
+Codes transverses : `VALIDATION_ERROR` (422), `NOT_AUTHENTICATED` (401), `CSRF_HEADER_MISSING` (403, en-tête `X-Requested-With` absent sur une requête qui modifie), `ADMIN_ONLY` (403, membre non administrateur), `GROUP_NOT_FOUND` (404, RG20), `RATE_LIMITED` (429). Messages en anglais, dans la voix de 19.3.
 
 Règle de sécurité : aucune autre route que R22 ne renvoie un bénéficiaire, et R22 ne renvoie que celui de l'utilisateur appelant. `GroupDetail.members` ne contient jamais les idées cadeaux des autres.
 
@@ -515,7 +521,7 @@ Exécution dans le service `launch_draw(group_id, admin_id)` : transaction, verr
 | Sécurité | Hash Argon2id ; jetons de session de 256 bits ; cookies `HttpOnly Secure SameSite=Lax` ; limitation de débit : 5 connexions par minute par IP, 20 jointures par minute par IP ; vérification d'appartenance sur chaque route de groupe (RG20) ; aucune donnée secrète dans les journaux |
 | Confidentialité | Aucun endpoint ne liste les paires ; l'administrateur n'a aucun accès privilégié aux tirages (RG13) ; code d'invitation de 64 bits minimum |
 | Photos | Validation du contenu réel (pas seulement l'extension), recadrage carré 256 px et miniature 64 px en WebP, métadonnées supprimées, nom de fichier aléatoire, stockage dans un volume hors du code |
-| RGPD | Données collectées : pseudo, hash du mot de passe, photo facultative, groupes et idées cadeaux ; aucune adresse e-mail ; suppression du compte en un geste (RG18) ; mention d'information et politique de confidentialité courte |
+| RGPD | Données collectées : pseudo, hash du mot de passe, photo facultative, groupes et idées cadeaux ; aucune adresse e-mail ; suppression du compte en un geste (RG18) ; mention d'information et politique de confidentialité courte, page publique `/privacy` liée depuis S01, S02 et S14 |
 | Performance | Réponse API sous 200 ms au 95e centile hors envoi de photo ; premier affichage de la salle d'attente sous 2 s sur 4G ; animation à 60 images par seconde |
 | Disponibilité | Sauvegarde quotidienne de la base ; redémarrage automatique des conteneurs |
 | Accessibilité | WCAG 2.1 AA : contrastes, focus visible, cibles de 44 px, étiquettes de champs, navigation clavier complète, `prefers-reduced-motion`, textes alternatifs des avatars |
@@ -564,7 +570,7 @@ Objectif : dépôt, Docker, intégration continue, squelettes API et interface, 
 
 | Cluster | Fichiers | Tâches |
 | --- | --- | --- |
-| A — Infrastructure | `docker-compose.yml`, `Caddyfile`, `.github/workflows/ci.yml`, `.env.example`, `scripts/check-slop.sh` | Services db, api, web, proxy ; intégration continue lançant les commandes de la section 15 et le script anti-slop (19.5) |
+| A — Infrastructure | `docker-compose.yml`, `.github/workflows/ci.yml`, `.env.example`, `scripts/check-slop.sh` | Services db, api, web ; intégration continue lançant les commandes de la section 15 et le script anti-slop (19.5) |
 | B — API | `api/pyproject.toml`, `api/app/main.py`, `api/app/core/*` | FastAPI, configuration, connexion base, format d'erreur, `/api/health` |
 | C — Interface | `web/package.json`, `web/src/app/layout.tsx`, `web/src/styles/*`, `web/src/components/ui/*`, `docs/design-log.md` | Next.js, Tailwind, Radix, jetons de la section 8, polices, `docs/design-log.md`, page d'accueil S01 |
 
@@ -587,7 +593,7 @@ Contrat : migration `groups` et `group_members` ; routes R10 à R19 ; types `Gro
 | --- | --- | --- |
 | A — API groupes | `api/app/models/group.py`, `member.py`, `routers/groups.py`, `routers/invites.py`, `services/invites.py` | Création, modification, jointure, retrait, suppression, aperçu public |
 | B — Interface liste et création | `web/src/app/(app)/groups/page.tsx`, `groups/new/*`, `web/src/components/group/GroupCard*` | Écrans S04 et S05 |
-| C — Interface salle d'attente | `web/src/app/(app)/groups/[id]/*`, `web/src/components/group/Participant*`, `InviteShare*` | Écrans S06, S06b, S13, S16, polling toutes les 5 secondes |
+| C — Interface salle d'attente | `web/src/app/(app)/groups/[id]/*`, `web/src/components/group/Participant*`, `InviteShare*` | Écrans S06, S06b, S13, S16, polling toutes les 5 secondes, carte « My gift ideas » (F26) |
 | D — Interface jointure | `web/src/app/(public)/join/[code]/*` | Écrans S08 et S15 |
 
 ### Phase 4 — Tirage et révélation
@@ -606,13 +612,13 @@ Attention : le cluster C de la phase 3 et le cluster C de la phase 4 touchent le
 
 | Cluster | Fichiers | Tâches |
 | --- | --- | --- |
-| A — Idées cadeaux et réglages | Composants et routes de `PATCH /groups/{id}/me` | F26, états vides, erreurs, toasts |
+| A — États et retours | Composants existants | États vides, erreurs, toasts ; F26 est livrée en phase 3 avec R18 |
 | B — PWA et accessibilité | `web/public/manifest.json`, service worker, audit AA | Installation sur l'écran d'accueil, navigation clavier, contrastes |
 | C — Bout en bout | `web/tests/e2e/*` | Parcours à trois utilisateurs, cas d'erreur |
 
 ### Phase 6 — Déploiement
 
-Serveur (VPS), domaine, HTTPS via Caddy, variables d'environnement, sauvegarde quotidienne de la base, tests de fumée après déploiement.
+VPS existant (`/opt/README.md` du serveur) : code dans `/opt/apps/santa-planner`, stack dans `/opt/forge/stacks/santa-planner`, réseau `proxy` avec alias préfixés `santa-planner-*`, base sur réseau interne, labels Traefik pour `santa.lucaszivan.app`, `deploy/deploy.sh` lancé à la main, sauvegarde quotidienne dans `/opt/backups/santa-planner`, tests de fumée et parcours bout en bout après déploiement. Le pilote déploie lui-même (autorisation de l'utilisateur).
 
 ### Après la version 1.0
 
@@ -620,7 +626,7 @@ F05 (code de récupération), F30 (exclusions), F31 (messagerie anonyme), F32 (n
 
 ## 17. Définition de « terminé »
 
-Une fonctionnalité est terminée quand : ses critères d'acceptation sont remplis, ses tests passent, les commandes de la section 15 sont vertes, l'écran correspond à la maquette Figma (S01 à S16), aucune règle de gestion RG1 à RG20 n'est violée, et la checklist anti-slop de la section 19.6 est cochée pour l'écran.
+Une fonctionnalité est terminée quand : ses critères d'acceptation sont remplis, ses tests passent, les commandes de la section 15 sont vertes, l'écran respecte `docs/design-log.md` et sa capture est jointe à la PR (S01 à S16), aucune règle de gestion RG1 à RG20 n'est violée, et la checklist anti-slop de la section 19.6 est cochée pour l'écran.
 
 La version 1.0 est livrée quand le parcours bout en bout de trois utilisateurs passe sans intervention manuelle sur le serveur de production.
 
@@ -633,14 +639,14 @@ La version 1.0 est livrée quand le parcours bout en bout de trois utilisateurs 
 | Q3 | Temps réel | Polling toutes les 5 secondes, suffisant pour des groupes d'amis | SSE ou WebSocket si le délai gêne |
 | Q4 | Pseudo | Non modifiable au MVP | Autoriser le changement plus tard |
 | Q5 | Administrateur participant | L'administrateur participe toujours (RG6) | Option « J'organise sans participer » en V1 |
-| Q6 | Nom de l'application | « Santa Planner » est provisoire | Choisir le nom avant les maquettes finales |
-| Q7 | Hébergement | VPS avec Docker Compose | Choisir le domaine et le fournisseur de sauvegarde |
+| Q6 | Nom de l'application | « Santa Planner », défini en un seul endroit (`en.json`, manifeste) | Tranché : garder le nom provisoire |
+| Q7 | Hébergement | VPS existant (OVH) avec Docker Compose derrière son Traefik, domaine `santa.lucaszivan.app`, sauvegarde quotidienne locale (`/opt/backups`) plus restic du serveur | Tranché ; sauvegarde hors serveur à prévoir plus tard |
 | Q8 | Limites | 50 participants par groupe, 20 groupes administrés par utilisateur | Ajuster selon l'usage |
 | Q9 | Langue et formats | Interface en anglais uniquement ; code des textes isolé dans `web/src/messages/en.json` pour pouvoir traduire plus tard ; dates au format « Dec 24 », montants en euros par défaut | Choisir la devise (€, $, £) et le format de date si le public n'est pas français |
 
 ## 19. Garde-fous anti-slop
 
-Le « slop » désigne une interface ou une appli produite sans auteur : elle suit la moyenne de ce que les modèles ont vu, sans décision propre. Cette section transforme les signes connus en règles vérifiables, pour le design (Figma), le code et le produit. Elle s'applique à tout ce que les agents `worker` et `reviewer` produisent ou relisent.
+Le « slop » désigne une interface ou une appli produite sans auteur : elle suit la moyenne de ce que les modèles ont vu, sans décision propre. Cette section transforme les signes connus en règles vérifiables, pour le design (journal de design), le code et le produit. Elle s'applique à tout ce que les agents `worker` et `reviewer` produisent ou relisent.
 
 ### 19.1 Principes
 
@@ -648,7 +654,7 @@ Le « slop » désigne une interface ou une appli produite sans auteur : elle su
 2. **Retenue plutôt que décoration** : pas de glow, de verre, d'ombre ou de mouvement qui n'explique rien.
 3. **Décision plutôt que défaut** : chaque choix de police, de couleur, de forme et de mise en page est noté et justifié dans `docs/design-log.md`.
 4. **Hiérarchie plutôt que symétrie** : un élément domine chaque écran ; pas de grille de blocs égaux.
-5. **Contenu réel plutôt que remplissage** : maquettes avec de vrais prénoms, dates et montants plausibles.
+5. **Contenu réel plutôt que remplissage** : écrans et données de démonstration avec de vrais prénoms, dates et montants plausibles.
 6. **Solidité plutôt que vitrine** : une interface qui tient sous un usage réel (erreurs, lenteur, doubles clics).
 7. **Remplacer un défaut par un autre n'est pas une solution** : bannir le violet pour tomber dans le crème et terracotta, ou dans le noir avec une touche vert fluo, reste du slop.
 
@@ -672,15 +678,15 @@ Le « slop » désigne une interface ou une appli produite sans auteur : elle su
 - Chaque message d'erreur dit la cause et l'action : “That username is taken. Try adding a number.” et non “Validation error”.
 - Chaque état vide parle du moment précis : “Nobody's joined yet. Drop the link in your group chat.”
 - Interdits dans les textes : “Welcome to the platform”, “Discover”, “Unlock”, “Seamlessly”, “Effortlessly”, points d'exclamation multiples, emoji dans les titres.
-- Les textes de la section 7 sont des exemples ; les maquettes définitives les réécrivent dans cette voix.
+- Les textes de la section 7 sont des exemples ; l'interface définitive les réécrit dans cette voix.
 
-### 19.4 Méthode de conception dans Figma
+### 19.4 Méthode de conception (sans maquettes)
 
-1. Pour les écrans S01, S04, S06 et S09, produire **cinq directions** de la plus attendue à la plus inattendue.
+1. Pour les écrans S01, S04, S06 et S09, décrire **cinq directions** dans `docs/design-log.md` de la plus attendue à la plus inattendue.
 2. Examiner de près les deux plus probables : elles sont la zone de slop. Les rejeter ou les modifier avec une raison écrite.
 3. Retenir une direction, puis noter dans `docs/design-log.md` : police, couleurs, rayons, rôle du rouge, une chose qui rend l'appli reconnaissable.
 4. Raisonner en **décisions** (« cet écran sert à ouvrir le cadeau, que faut-il retirer ? ») plutôt qu'en style (« rends-le propre et moderne »).
-5. Maquetter avec de vrais contenus (prénoms, photos de test, dates) et vérifier chaque écran à la checklist 19.6.
+5. Réaliser avec de vrais contenus (prénoms, photos de test, dates) et vérifier chaque écran à la checklist 19.6.
 
 ### 19.5 Garde-fous techniques
 
@@ -705,7 +711,7 @@ Anti-slop côté produit et code :
 - [ ] Données de démonstration réalistes (prénoms, dates, montants), sans statistique inventée.
 - [ ] Mouvement : chaque animation explique un changement ; `prefers-reduced-motion` respecté.
 - [ ] États vides, chargement, erreur et réussite présents.
-- [ ] L'écran correspond à la maquette ; tout écart est noté dans `docs/design-log.md`.
+- [ ] L'écran respecte `docs/design-log.md` ; tout écart y est noté avec sa raison.
 - [ ] Si l'écran ressemble à n'importe quelle autre appli, dire laquelle et ce qui change.
 
 ### 19.7 Place dans le processus du pilote
@@ -713,4 +719,4 @@ Anti-slop côté produit et code :
 - Phase 1 : le cluster C crée `docs/design-log.md` ; un cluster ajoute `scripts/check-slop.sh` et l'étape correspondante dans `.github/workflows/ci.yml` (cluster A).
 - Chaque phase d'interface : le contrat inclut la liste des écrans concernés et leur checklist 19.6.
 - L'agent `reviewer` ajoute l'axe « slop » (19.2 et 19.6) à ses axes de relecture ; un écart est bloquant, comme un test rouge.
-- Le point d'arrêt « validation requise » de chaque phase d'interface demande à Lucas de comparer les captures d'écran à la maquette.
+- Le point d'arrêt « validation requise » de chaque phase d'interface demande à Lucas de valider les captures d'écran jointes à la PR.
