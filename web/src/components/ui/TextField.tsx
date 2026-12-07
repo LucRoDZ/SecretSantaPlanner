@@ -25,35 +25,26 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
 
   return (
     <div className={cn("w-full", className)}>
+      <label htmlFor={inputId} className="mb-2 block text-secondary text-text-2">
+        {label}
+      </label>
       <div className="relative">
         <input
           ref={ref}
           id={inputId}
-          // A single space keeps :placeholder-shown usable so the label floats when there is a value.
-          placeholder={placeholder ?? " "}
+          placeholder={placeholder}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            "peer h-14 w-full rounded-field border bg-surface px-4 pt-5 text-body text-text",
-            "placeholder:text-transparent focus:placeholder:text-text-2",
-            "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent",
+            "h-14 w-full rounded-field bg-surface-2 px-4 text-body text-text",
+            "placeholder:text-text-2",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
             "disabled:cursor-not-allowed disabled:opacity-40",
-            error ? "border-danger" : "border-separator",
+            error && "outline-2 outline-danger",
             inputClassName,
           )}
           {...rest}
         />
-        <label
-          htmlFor={inputId}
-          className={cn(
-            "pointer-events-none absolute left-4 origin-left text-text-2 transition-all motion-reduce:transition-none",
-            "top-1.5 text-caption",
-            "peer-placeholder-shown:top-4 peer-placeholder-shown:text-body",
-            "peer-focus:top-1.5 peer-focus:text-caption",
-          )}
-        >
-          {label}
-        </label>
       </div>
       {error ? (
         <p id={errorId} role="alert" className="mt-1 flex items-center gap-1 text-caption text-danger">

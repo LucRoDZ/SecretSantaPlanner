@@ -27,7 +27,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
 
   return (
     <div className={cn("w-full", className)}>
-      <label htmlFor={inputId} className="mb-1 block text-caption text-text-2">
+      <label htmlFor={inputId} className="mb-2 block text-secondary text-text-2">
         {label}
       </label>
       <textarea
@@ -39,10 +39,10 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          "min-h-28 w-full resize-y rounded-field border bg-surface px-4 py-3 text-body text-text",
-          "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent",
+          "min-h-28 w-full resize-y rounded-field bg-surface-2 px-4 py-3 text-body text-text",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           "disabled:cursor-not-allowed disabled:opacity-40",
-          error ? "border-danger" : "border-separator",
+          error && "outline-2 outline-danger",
         )}
         {...rest}
       />

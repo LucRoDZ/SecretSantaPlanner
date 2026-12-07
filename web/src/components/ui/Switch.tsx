@@ -22,8 +22,8 @@ export function Switch({ label, className, id, ...rest }: SwitchProps) {
       <RadixSwitch.Root
         id={switchId}
         className={cn(
-          "relative h-[31px] w-[51px] shrink-0 rounded-full bg-surface-2 transition-colors motion-reduce:transition-none",
-          "data-[state=checked]:bg-accent",
+          "relative h-[31px] w-[51px] shrink-0 rounded-full bg-surface-3 transition-colors motion-reduce:transition-none",
+          "data-[state=checked]:bg-success",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           "disabled:cursor-not-allowed disabled:opacity-40",
         )}
