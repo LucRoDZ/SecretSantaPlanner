@@ -9,6 +9,7 @@
   --color-surface: #ffffff;
   --color-surface-2: #f4f4f6; /* tiles, rows, fields */
   --color-surface-3: #e9e9ed; /* pressed tile, unselected track */
+  --color-track: #c7c7cc; /* empty step of the progress bar */
   --color-text: #111214;
   --color-text-2: #6b6e76;
   --color-separator: #e7e7ea;

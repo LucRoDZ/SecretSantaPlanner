@@ -18,7 +18,7 @@ export function StepProgress({ step, total, className }: StepProgressProps) {
         <span
           key={i}
           data-filled={i < step}
-          className={cn("h-1 flex-1 rounded-full", i < step ? "bg-ink" : "bg-surface-3")}
+          className={cn("h-1.5 flex-1 rounded-full", i < step ? "bg-accent" : "bg-track")}
         />
       ))}
     </div>
