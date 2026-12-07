@@ -60,3 +60,4 @@ Branche `phase-1-fondations`. Tâches 1.1 à 1.10 de `TASKS.md`.
 - P1.9 : Next intègre les rewrites au build : `API_URL` est un argument de build de l'image web.
 - P1.10 : police d'interface : Public Sans placée avant tout `system-ui` (sinon jamais chargée hors Apple).
 - P1.11 : captures de référence des écrans dans `docs/captures/`.
+- P1.12 : revue de clôture : 8 problèmes confirmés, tous corrigés (53b6f00), dont 2 faux négatifs de check-slop (texte JSX multiligne, props de texte).
