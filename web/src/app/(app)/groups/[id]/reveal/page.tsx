@@ -55,10 +55,11 @@ export default function RevealPage() {
 
   if (groupError && !group) {
     return (
-      <AppShell className="pt-16">
+      <AppShell className="flex flex-col items-start gap-4 pt-16">
         <p role="alert" className="text-body text-text">
-          {t("errors.generic")}
+          {t("waitingRoom.loadFailed")}
         </p>
+        <Button onClick={() => void refetch()}>{t("reveal.retry")}</Button>
       </AppShell>
     );
   }

@@ -3,6 +3,7 @@
 import { Copy, Share2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { GiftTag } from "@/components/ui/GiftTag";
 import { useToast } from "@/components/ui/Toast";
 import { inviteUrl } from "@/lib/groups";
 import { t } from "@/lib/i18n";
@@ -44,7 +45,10 @@ export function InviteShare({ code, groupName }: InviteShareProps) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <GiftTag>
+      <div className="flex flex-col gap-2">
+        <h2 className="font-voice text-title text-text">{t("group.tagTitle")}</h2>
+        <p className="text-secondary text-text-2">{t("group.tagBody")}</p>
       <Button onClick={share}>
         <Share2 aria-hidden className="size-5" />
         {t("group.invite")}
@@ -55,6 +59,7 @@ export function InviteShare({ code, groupName }: InviteShareProps) {
           {t("group.copyLink")}
         </Button>
       ) : null}
-    </div>
+      </div>
+    </GiftTag>
   );
 }

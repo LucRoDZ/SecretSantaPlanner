@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/Toast";
 import { t } from "@/lib/i18n";
@@ -118,6 +119,15 @@ describe("WaitingRoom", () => {
       "href",
       "/groups",
     );
+  });
+
+  it("offers a retry when the group cannot be loaded", async () => {
+    fetchMock.mockImplementationOnce(() => reply(403, { error: { code: "FORBIDDEN", message: "Nope." } }));
+    fetchMock.mockImplementation(() => reply(200, group));
+    setup();
+    expect(await screen.findByText(t("waitingRoom.loadFailed"))).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: t("groups.retry") }));
+    expect(await screen.findByText("Louise")).toBeInTheDocument();
   });
 
   it("lets the organiser start the draw only with enough people", async () => {

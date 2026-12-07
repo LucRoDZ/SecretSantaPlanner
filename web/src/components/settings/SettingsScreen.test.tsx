@@ -116,6 +116,18 @@ describe("SettingsScreen", () => {
     expect(fetchMock.mock.calls[0][0]).toBe("/api/auth/logout");
   });
 
+  it("shows that logging out is in progress and sends it once", async () => {
+    let finish: (r: Response) => void = () => {};
+    fetchMock.mockReturnValue(new Promise<Response>((resolve) => (finish = resolve)));
+    setup();
+    await userEvent.click(screen.getByRole("button", { name: t("settings.logout") }));
+    const row = await screen.findByRole("button", { name: t("settings.loggingOut") });
+    await userEvent.click(row);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    finish(new Response(null, { status: 204 }));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith("/"));
+  });
+
   it("deletes the account: wrong password, then success", async () => {
     setup();
     await userEvent.click(screen.getByRole("button", { name: t("settings.deleteRow") }));
