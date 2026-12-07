@@ -1,0 +1,9 @@
+{
+  "common": {
+    "appName": "Santa Planner"
+  },
+  "errors": {
+    "network": "You seem to be offline. Check your connection and try again.",
+    "generic": "That did not work, and the fault is ours. Give it another try in a moment."
+  }
+}
