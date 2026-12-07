@@ -62,3 +62,15 @@ def admin_cannot_leave() -> AppError:
 
 def member_not_found() -> AppError:
     return AppError(404, "MEMBER_NOT_FOUND", "That person isn't in this Secret Santa anymore.")
+
+
+def not_enough_members() -> AppError:
+    return AppError(
+        409, "NOT_ENOUGH_MEMBERS", "A draw needs at least 3 people. Share the link to get more in."
+    )
+
+
+def group_not_drawn() -> AppError:
+    return AppError(
+        409, "GROUP_NOT_DRAWN", "There's no draw yet. Wait for the organiser to start it."
+    )

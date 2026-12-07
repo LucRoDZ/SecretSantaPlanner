@@ -47,6 +47,7 @@ const group: GroupDetail = {
   draw_cancelled_at: null,
   drawn_at: null,
   opened_count: null,
+  has_opened: false,
   members: [
     { user_id: "u1", display_name: "Camille", avatar_url: null, is_admin: true, is_deleted: false, has_wishlist: false },
     { user_id: "u2", display_name: "Louise", avatar_url: null, is_admin: false, is_deleted: false, has_wishlist: false },

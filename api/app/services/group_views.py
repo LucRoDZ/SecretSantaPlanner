@@ -68,6 +68,11 @@ def group_detail(db: Session, group: Group, user: User) -> GroupDetail:
         members=[member_out(group, m) for m in group.members],
         my_wishlist=mine.wishlist if mine else None,
         drawn_at=group.drawn_at,
-        opened_count=None,  # phase 4 (4.1/4.4): admin only, once drawn
+        opened_count=(
+            sum(1 for m in group.members if m.opened_at is not None)
+            if is_admin and group.status == "drawn"
+            else None
+        ),
+        has_opened=mine is not None and mine.opened_at is not None,
         draw_cancelled_at=group.draw_cancelled_at,
     )
