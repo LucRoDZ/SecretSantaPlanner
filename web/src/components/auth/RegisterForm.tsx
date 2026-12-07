@@ -161,6 +161,11 @@ export function RegisterForm() {
             {t("register.logInLink")}
           </Link>
         </p>
+        <p className="text-center text-caption text-text-2">
+          <Link href="/privacy" className="inline-flex min-h-11 items-center underline">
+            {t("register.privacyNote")}
+          </Link>
+        </p>
       </form>
       <ActionBar>
         <Button type="submit" form="register-form" loading={mutation.isPending || mutation.isSuccess}>

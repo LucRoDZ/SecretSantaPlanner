@@ -26,7 +26,8 @@
     "lead": "Create a group, share the link with your friends, and run the draw. Nobody ever draws themselves.",
     "illustrationTag": "To: ?",
     "createAccount": "Create account",
-    "logIn": "Log in"
+    "logIn": "Log in",
+    "privacy": "Privacy"
   },
   "auth": {
     "pseudoLabel": "Username",
@@ -53,7 +54,8 @@
     "cropDescription": "Drag and pinch to fit your face in the circle.",
     "cropZoom": "Zoom",
     "cropConfirm": "Use this photo",
-    "photoPreviewAlt": "Your photo"
+    "photoPreviewAlt": "Your photo",
+    "privacyNote": "No email needed. See what we keep"
   },
   "password": {
     "strengthLabel": "Password strength",
@@ -263,5 +265,23 @@
     "cancelledBannerHint": "Names will be drawn again when the organiser restarts it.",
     "dismissBanner": "Dismiss",
     "openGift": "Open my gift"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "Santa Planner keeps as little about you as it can. Here is all of it.",
+    "collectedTitle": "What we keep",
+    "collectedPseudo": "Your username and a hash of your password. We never see or store the password itself.",
+    "collectedPhoto": "Your profile photo, if you add one. It is cropped, resized and stripped of its metadata (location, camera) before it is saved.",
+    "collectedGroups": "The groups you join, the name you use in each, your gift ideas and the result of each draw.",
+    "noEmail": "No email address, no phone number, no ads, no tracking.",
+    "whoTitle": "Who sees what",
+    "whoBody": "Members of a group see each other's names and photos. Your gift ideas are only shown to the person who draws you. Nobody, organiser included, can see who drew whom.",
+    "howLongTitle": "How long we keep it",
+    "howLongBody": "Until you delete your account. Login sessions expire after 30 days. Backups are kept for 7 days.",
+    "deleteTitle": "Deleting everything",
+    "deleteBody": "Settings, then Delete my account. Your photo and sessions are erased at once and your username is freed. In a group that has already drawn names you stay as \"Deleted user\" so the draw still works for the others.",
+    "cookieTitle": "Cookies",
+    "cookieBody": "One cookie keeps you logged in. Nothing else is stored in your browser apart from small display preferences.",
+    "back": "Back to the start"
   }
 }
