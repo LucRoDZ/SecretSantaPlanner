@@ -39,7 +39,7 @@ export function SettingsScreen() {
       </div>
       <div className="mt-8 flex flex-col gap-2">
         <Button
-          variant="ghost"
+          variant="secondary"
           onClick={() => {
             if (logout.isPending) return;
             logout.mutate(undefined, { onSettled: () => router.replace("/") });
@@ -50,7 +50,7 @@ export function SettingsScreen() {
         <button
           type="button"
           onClick={() => setDeleteOpen(true)}
-          className="inline-flex min-h-11 items-center justify-center text-secondary text-danger underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-12 items-center justify-center text-body font-semibold text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {t("settings.deleteRow")}
         </button>

@@ -30,7 +30,7 @@ export function NavBar({ back, title, actions, overPhoto = false, className }: N
         className,
       )}
     >
-      <div className="relative mx-auto flex h-14 max-w-[480px] items-center justify-between px-4">
+      <div className="relative mx-auto flex h-14 max-w-[480px] items-center justify-between px-5">
         <div className="flex min-w-10 items-center">
           {back && "href" in back ? (
             <Link

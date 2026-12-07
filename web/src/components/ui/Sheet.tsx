@@ -41,7 +41,7 @@ export function Sheet({ open, onOpenChange, title, description, children, classN
               >
                 <motion.div
                   className={cn(
-                    "pointer-events-auto relative w-full max-w-[480px] rounded-t-sheet bg-surface px-4 pb-[calc(env(safe-area-inset-bottom)+16px)] pt-2 text-text focus:outline-none",
+                    "pointer-events-auto relative w-full max-w-[480px] rounded-t-sheet bg-surface px-5 pb-[calc(env(safe-area-inset-bottom)+16px)] pt-2 text-text focus:outline-none",
                     className,
                   )}
                   initial={reduce ? { opacity: 0 } : { y: "100%" }}

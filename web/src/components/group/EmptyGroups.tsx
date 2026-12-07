@@ -6,7 +6,7 @@ import { t } from "@/lib/i18n";
 export function EmptyGroups() {
   return (
     <div className="flex flex-col gap-4 pt-2">
-      <div className="-mx-4">
+      <div className="-mx-5">
         <HeroPhoto height="short" />
       </div>
       <h2 className="text-title font-semibold text-text">{t("groups.emptyTitle")}</h2>

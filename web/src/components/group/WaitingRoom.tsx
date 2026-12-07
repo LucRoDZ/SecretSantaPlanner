@@ -12,8 +12,8 @@ import { buttonClasses } from "@/components/ui/buttonClasses";
 import { IconButton } from "@/components/ui/IconButton";
 import { NavBar } from "@/components/ui/NavBar";
 import { PageTitle } from "@/components/ui/PageTitle";
+import { FactStrip } from "@/components/ui/FactStrip";
 import { RowLink } from "@/components/ui/RowLink";
-import { Tile } from "@/components/ui/Tile";
 import { ApiError } from "@/lib/api";
 import { formatExchangeDate, useGroup } from "@/lib/groups";
 import { t } from "@/lib/i18n";
@@ -86,7 +86,7 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
     return (
       <Page>
         <NavBar back={{ href: "/groups" }} />
-        <div role="alert" className="flex flex-col items-start gap-4 px-4 pt-8">
+        <div role="alert" className="flex flex-col items-start gap-4 px-5 pt-8">
           <PageTitle>{gone ? t("waitingRoom.notFoundTitle") : t("waitingRoom.loadFailed")}</PageTitle>
           {gone ? <p className="text-body text-text-2">{t("waitingRoom.notFoundBody")}</p> : null}
           {gone ? null : (
@@ -147,26 +147,29 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
         />
       </div>
 
-      <div className="flex flex-col gap-6 px-4 pt-4">
+      <div className="flex flex-col gap-7 px-5 pt-5">
         <PageTitle sub={group.description ?? undefined}>{group.name}</PageTitle>
 
         {open && group.draw_cancelled_at ? (
           <DrawCancelledBanner groupId={group.id} cancelledAt={group.draw_cancelled_at} />
         ) : null}
 
-        <div className="flex flex-col gap-1">
+        <section aria-label={t("waitingRoom.statusLabel")} className="flex flex-col gap-2">
           <p className="flex items-baseline gap-3">
             <span className="font-voice text-display font-bold leading-none tracking-tight">{count}</span>
-            <span className="text-title font-semibold text-text-2">{t("waitingRoom.joined")}</span>
+            <span className="font-voice text-title font-semibold text-text-2">{t("waitingRoom.joined")}</span>
           </p>
-          <p className="text-body text-text-2">
+          <p className="text-body font-semibold text-text">
             {drawn
               ? t("waitingRoom.statusDrawn")
               : needed > 0
                 ? t("waitingRoom.moreNeeded", { count: needed })
                 : t("waitingRoom.readyToDraw")}
           </p>
-        </div>
+          {drawn && admin && group.opened_count !== null ? (
+            <OpenProgress opened={group.opened_count} total={group.members.filter((m) => !m.is_deleted).length} />
+          ) : null}
+        </section>
 
         {open && count === 1 ? (
           <div className="flex flex-col items-start gap-1">
@@ -175,17 +178,15 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
           </div>
         ) : null}
 
-        <div className="grid grid-cols-2 gap-3">
-          <Tile
-            label={t("waitingRoom.exchangeLabel")}
-            value={group.exchange_date ? formatExchangeDate(group.exchange_date) : t("waitingRoom.noDate")}
-          />
-          <Tile label={t("waitingRoom.budgetLabel")} value={budget ?? t("group.noBudget")} />
-        </div>
-
-        {drawn && admin && group.opened_count !== null ? (
-          <OpenProgress opened={group.opened_count} total={group.members.filter((m) => !m.is_deleted).length} />
-        ) : null}
+        <FactStrip
+          facts={[
+            {
+              label: t("waitingRoom.exchangeLabel"),
+              value: group.exchange_date ? formatExchangeDate(group.exchange_date) : t("waitingRoom.noDate"),
+            },
+            { label: t("waitingRoom.budgetLabel"), value: budget ?? t("group.noBudget") },
+          ]}
+        />
 
         {drawn ? (
           <DrawStatus groupId={group.id} opened={group.has_opened}>

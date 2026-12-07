@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col">
       <HeroPhoto height="tall" />
-      <div className="px-4">
+      <div className="px-5">
         <Logo />
         <PageTitle
           className="mt-3"
@@ -24,7 +24,7 @@ export default function HomePage() {
           <span className="block">{t("home.titleLine2")}</span>
         </PageTitle>
       </div>
-      <div className="mt-auto flex flex-col gap-2 px-4 pb-[calc(env(safe-area-inset-bottom)+16px)] pt-8">
+      <div className="mt-auto flex flex-col gap-2 px-5 pb-[calc(env(safe-area-inset-bottom)+16px)] pt-8">
         <Link href="/register" className={buttonClasses("primary")}>
           {t("home.createAccount")}
         </Link>

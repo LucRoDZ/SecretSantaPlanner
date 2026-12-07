@@ -12,7 +12,7 @@ export function AppShell({ children, theme, className }: AppShellProps) {
     <div data-theme={theme} className="min-h-dvh bg-bg text-text">
       <div
         className={cn(
-          "mx-auto w-full max-w-[480px] px-4 pb-[calc(var(--action-bar-h,env(safe-area-inset-bottom))+24px)]",
+          "mx-auto w-full max-w-[480px] px-5 pb-[calc(var(--action-bar-h,env(safe-area-inset-bottom))+24px)]",
           className,
         )}
       >

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BudgetField } from "@/components/group/BudgetField";
 import { AppShell } from "@/components/layout/AppShell";
-import { HeroPhoto } from "@/components/layout/HeroPhoto";
 import { ActionBar } from "@/components/ui/ActionBar";
 import { Button } from "@/components/ui/Button";
 import { NavBar } from "@/components/ui/NavBar";
@@ -105,11 +104,9 @@ export function CreateWizard({ onSubmit }: CreateWizardProps) {
   if (step === 1) {
     return (
       <AppShell>
-        <div className="relative -mx-4">
-          <HeroPhoto height="short" />
-          <NavBar overPhoto back={{ href: "/groups" }} />
-        </div>
-        <StepProgress step={1} total={3} className="my-4" />
+        <NavBar back={{ href: "/groups" }} />
+        <StepProgress step={1} total={3} />
+        <div className="mt-6" />
         <form id="create-step-1" onSubmit={next} noValidate className="flex flex-col gap-6">
           <PageTitle>{t("create.title")}</PageTitle>
           <TextField

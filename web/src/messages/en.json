@@ -31,7 +31,7 @@
   },
   "auth": {
     "pseudoLabel": "Username",
-    "pseudoHint": "3 to 20 letters, numbers, dots, dashes or underscores. It's how your friends find you.",
+    "pseudoHint": "3 to 20 letters, numbers, dots, dashes or underscores.",
     "passwordLabel": "Password",
     "passwordConfirmLabel": "Password, once more",
     "pseudoInvalid": "Use 3 to 20 letters, numbers, dots, dashes or underscores.",
@@ -47,7 +47,7 @@
     "photoAdd": "Add a photo",
     "photoChange": "Change photo",
     "photoRemove": "Remove photo",
-    "photoHint": "Optional. Your friends will see it when they draw you.",
+    "photoHint": "Optional. Shown to whoever draws you.",
     "photoInvalid": "That file isn't a photo we can use. Try a JPEG, PNG or WebP under 5 MB.",
     "cropTitle": "Frame your photo",
     "cropDescription": "Drag and pinch to fit your face in the circle.",
@@ -100,7 +100,7 @@
     "newGroup": "New Secret Santa",
     "settings": "Settings",
     "emptyTitle": "No Secret Santa yet",
-    "emptyLead": "Start one, drop the link in your group chat, and let the draw do the sneaky part.",
+    "emptyLead": "Start one and drop the link in your group chat. The draw does the sneaky part.",
     "loadingList": "Loading your groups",
     "loadError": "We could not load your groups. Check your connection and try again.",
     "retry": "Try again",
@@ -166,7 +166,7 @@
     "openGroup": "Open the group",
     "drawn": "The draw has already happened, so this group is closed. Ask the organiser if anything looks off.",
     "full": "This group is full: it already has {max} people. Ask the organiser to make room.",
-    "notFoundTitle": "This link doesn't lead anywhere",
+    "notFoundTitle": "This invite link isn't active",
     "notFoundBody": "The organiser may have made a new one. Ask them for the latest link.",
     "networkTitle": "We can't reach the server",
     "loading": "Opening your invitation",
@@ -184,6 +184,7 @@
     "unexpectedBody": "Something broke on our side. Try again, and if it keeps happening, come back in a few minutes."
   },
   "waitingRoom": {
+    "statusLabel": "Group status",
     "statusDrawn": "The draw is done",
     "noDate": "No date yet",
     "participants": "Who's in",
@@ -237,15 +238,19 @@
     "subtitle": "One name, just for you. Make sure nobody is reading over your shoulder.",
     "tapToOpen": "Tap to open",
     "givingTo": "You're giving a gift to…",
-    "budgetLabel": "Budget",
     "ideasLabel": "Their wishlist",
-    "noIdeas": "Their wishlist is empty. Ask around, or go with your gut.",
+    "noIdeas": "Ask around casually, or go with your gut.",
     "gotIt": "Got it",
     "error": "We could not open your gift just now. Check your connection and try again.",
     "retry": "Try again",
     "loading": "Wrapping things up…",
     "close": "Not now, back to the group",
-    "cancelled": "The organiser just cancelled the draw. Head back to the group."
+    "cancelled": "The organiser just cancelled the draw. Head back to the group.",
+    "noIdeasTitle": "No wishlist yet",
+    "missionMax": "Your mission: find {name} something for {amount} or less.",
+    "missionMin": "Your mission: find {name} something worth at least {amount}.",
+    "missionBoth": "Your mission: find {name} something between {min} and {max}.",
+    "missionNone": "Your mission: find {name} something they'll love."
   },
   "draw": {
     "start": "Start the draw",
@@ -268,8 +273,7 @@
     "openGift": "Open my gift",
     "needMorePeople": "{count} more people needed",
     "needMorePerson": "1 more person needed",
-    "openedOf": "{opened} of {total} have opened",
-    "progressTileLabel": "Gifts opened"
+    "openedOf": "{opened} of {total} have opened"
   },
   "privacy": {
     "title": "Privacy",
@@ -287,7 +291,11 @@
     "deleteBody": "Settings, then Delete my account. Your photo and sessions are erased at once and your username is freed. In a group that has already drawn names, your name in that group and your wishlist stay, shown as \"Deleted user\", so the person who drew you still has their card. They go when the organiser cancels the draw or deletes the group.",
     "cookieTitle": "Cookies",
     "cookieBody": "One cookie keeps you logged in. Nothing else is stored in your browser apart from small display preferences.",
-    "back": "Back to the start"
+    "back": "Back to the start",
+    "shortTitle": "In short",
+    "short1": "No email, no ads, no tracking.",
+    "short2": "Your wishlist only goes to the person who draws you.",
+    "short3": "Delete your account in one tap from your profile."
   },
   "create": {
     "continue": "Continue",
@@ -300,11 +308,10 @@
   "invite": {
     "title": "It's ready!",
     "sub": "Send the link to your group, everyone joins in seconds.",
-    "dateTile": "Exchange date",
+    "dateTile": "Exchange",
     "dateNone": "Not set",
     "budgetTile": "Budget",
     "budgetNone": "No budget",
-    "joinedTile": "Joined",
     "otherWays": "Other ways to invite",
     "qrTitle": "QR code to scan",
     "qrSub": "You're in the same room",

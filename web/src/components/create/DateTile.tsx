@@ -1,5 +1,6 @@
 "use client";
 
+import { X } from "lucide-react";
 import { useId } from "react";
 import { t } from "@/lib/i18n";
 import { formatTileDate } from "./budget";
@@ -32,16 +33,17 @@ export function DateTile({ value, onChange, disabled, error }: DateTileProps) {
           onChange={(e) => onChange(e.target.value)}
           className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
         />
+        {value && !disabled ? (
+          <button
+            type="button"
+            onClick={() => onChange("")}
+            aria-label={t("groupForm.dateClear")}
+            className="absolute right-2 top-1/2 z-10 inline-flex size-11 -translate-y-1/2 items-center justify-center text-text-2 focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <X aria-hidden className="size-5" />
+          </button>
+        ) : null}
       </div>
-      {value && !disabled ? (
-        <button
-          type="button"
-          onClick={() => onChange("")}
-          className="inline-flex min-h-11 items-center self-start px-2 text-secondary text-text-2 underline focus-visible:outline-2 focus-visible:outline-accent"
-        >
-          {t("groupForm.dateClear")}
-        </button>
-      ) : null}
       {error ? (
         <p id={errorId} role="alert" className="text-caption text-danger">
           {error}

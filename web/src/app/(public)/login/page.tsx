@@ -13,7 +13,7 @@ export default function LoginPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col pb-48">
       <NavBar back={{ href: "/" }} />
-      <div className="px-4">
+      <div className="px-5">
         <PageTitle className="mb-6">{t("login.title")}</PageTitle>
         <Suspense>
           <LoginForm />

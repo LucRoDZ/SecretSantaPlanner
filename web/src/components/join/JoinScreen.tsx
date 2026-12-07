@@ -9,7 +9,7 @@ import { ActionBar } from "@/components/ui/ActionBar";
 import { Button } from "@/components/ui/Button";
 import { NavBar } from "@/components/ui/NavBar";
 import { PageTitle } from "@/components/ui/PageTitle";
-import { Tile } from "@/components/ui/Tile";
+import { FactStrip } from "@/components/ui/FactStrip";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { ApiError } from "@/lib/api";
 import { formatExchangeDate, useInvitePreview } from "@/lib/groups";
@@ -33,7 +33,7 @@ export function JoinScreen({ code }: { code: string }) {
           title={t("join.notFoundTitle")}
           body={t("join.notFoundBody")}
           action={
-            <Link href="/" className={buttonClasses("secondary")}>
+            <Link href="/" className={buttonClasses("primary")}>
               {t("errorPages.home")}
             </Link>
           }
@@ -121,18 +121,20 @@ export function JoinScreen({ code }: { code: string }) {
           <HeroPhoto height="short" />
           <NavBar overPhoto back={{ href: "/" }} />
         </div>
-        <div className="flex flex-col gap-6 px-4 pt-4">
+        <div className="flex flex-col gap-7 px-5 pt-5">
           <PageTitle sub={t("join.organisedBy", { name: group.admin_pseudo })}>{group.group_name}</PageTitle>
-          <div className="grid grid-cols-2 gap-3">
-            <Tile
-              label={t("join.exchangeLabel")}
-              value={group.exchange_date ? formatExchangeDate(group.exchange_date) : t("join.noDate")}
+          <div className="flex flex-col gap-2">
+            <FactStrip
+              facts={[
+                {
+                  label: t("join.exchangeLabel"),
+                  value: group.exchange_date ? formatExchangeDate(group.exchange_date) : t("join.noDate"),
+                },
+                { label: t("join.budgetLabel"), value: formatBudget(group) ?? t("group.noBudget") },
+              ]}
             />
-            <Tile label={t("join.budgetLabel")} value={formatBudget(group) ?? t("group.noBudget")} />
+            <p className="text-secondary text-text-2">{count}</p>
           </div>
-          <p className="text-secondary text-text-2">
-            {count}
-          </p>
           {body}
         </div>
       </main>

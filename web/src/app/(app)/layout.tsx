@@ -22,7 +22,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
   if (isError && !me) {
     return (
-      <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col justify-center gap-4 px-4">
+      <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col justify-center gap-4 px-5">
         <p role="alert" className="text-body">
           {t("session.loadFailed")}
         </p>

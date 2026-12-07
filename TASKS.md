@@ -55,6 +55,7 @@ Phases 1 à 7 archivées dans `docs/archive/`.
 - D41 : refonte phase 7 : interface claire uniquement, Outfit, photo Pexels libre ; le choix du thème disparaît de l'interface (colonne conservée).
 - D42 : l'aperçu public du lien (F12) montre aussi la date d'échange et le budget, comme l'invitation de la référence ; rien d'autre.
 - D43 : retouches après essai sur téléphone : icônes sans fond coloré, contenu jamais caché sous la barre d'actions (hauteur mesurée), progression plus visible, phrase « Nobody ever draws themselves » retirée de l'accueil.
+- D44 : phase 9 d'après l'avis d'un graphiste : statut en tête de l'écran du groupe, date et budget dans une bande unique (`FactStrip`), révélation en étiquette avec « mission », photo limitée à l'accueil, la liste et le groupe, textes resserrés, cibles de 44 px, marges de 20 px.
 
 ## Problèmes bloquants
 
