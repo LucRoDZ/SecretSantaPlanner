@@ -104,5 +104,26 @@
   "session": {
     "loadFailed": "We couldn't check whether you're logged in. Your connection or our server may be down.",
     "retry": "Try again"
+  },
+  "group": {
+    "status": {
+      "open": "Open",
+      "drawn": "Drawn"
+    },
+    "themes": {
+      "red": "Christmas red",
+      "pine": "Pine",
+      "graphite": "Graphite"
+    },
+    "adminBadge": "Organiser",
+    "you": "You",
+    "budget": "Up to €{amount}",
+    "noBudget": "No budget",
+    "memberCount": "{count} people",
+    "memberCountOne": "Just you so far",
+    "invite": "Invite",
+    "linkCopied": "Link copied. Paste it in your group chat.",
+    "shareTitle": "Join {name} on Santa Planner",
+    "back": "Back"
   }
 }

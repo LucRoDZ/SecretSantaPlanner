@@ -116,26 +116,39 @@ def _not_authenticated() -> AppError:
     return AppError(401, "NOT_AUTHENTICATED", "Log in to keep going.")
 
 
-def current_user(request: Request, db: Annotated[Session, Depends(get_db)]) -> User:
-    """User of the session cookie. Expired session: deleted. Missing, unknown, expired or
-    deleted user: AppError(401, "NOT_AUTHENTICATED")."""
+def _session_user(request: Request, db: Session) -> User | None:
     token = request.cookies.get(SESSION_COOKIE)
     if not token:
-        raise _not_authenticated()
+        return None
     session = db.scalar(select(UserSession).where(UserSession.token_hash == hash_token(token)))
     if session is None:
-        raise _not_authenticated()
+        return None
     if session.expires_at <= datetime.now(UTC):
         db.delete(session)
         db.commit()
-        raise _not_authenticated()
+        return None
     user = db.get(User, session.user_id)
     if user is None or user.deleted_at is not None:
+        return None
+    return user
+
+
+def current_user(request: Request, db: Annotated[Session, Depends(get_db)]) -> User:
+    """User of the session cookie. Expired session: deleted. Missing, unknown, expired or
+    deleted user: AppError(401, "NOT_AUTHENTICATED")."""
+    user = _session_user(request, db)
+    if user is None:
         raise _not_authenticated()
     return user
 
 
+def optional_user(request: Request, db: Annotated[Session, Depends(get_db)]) -> User | None:
+    """Like current_user, but None instead of 401 (public routes that adapt to a visitor)."""
+    return _session_user(request, db)
+
+
 CurrentUser = Annotated[User, Depends(current_user)]
+OptionalUser = Annotated[User | None, Depends(optional_user)]
 
 
 def require_csrf(request: Request) -> None:
