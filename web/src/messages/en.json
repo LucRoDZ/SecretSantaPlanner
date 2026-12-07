@@ -152,5 +152,34 @@
     "descriptionInvalid": "Keep the message under 280 characters.",
     "themeLabel": "Theme",
     "lockedHint": "The draw is done. Only the name and the message can change now."
+  },
+  "join": {
+    "organisedBy": "Organised by {name}",
+    "participants": "{count} people in",
+    "participantsOne": "1 person in",
+    "visitorLead": "You need an account to get in. It takes a minute.",
+    "createAccount": "Create account",
+    "logIn": "Log in",
+    "displayNameLabel": "Display name in this group",
+    "displayNameHint": "This is the name your friends will see.",
+    "displayNameInvalid": "Pick a name between 2 and 30 characters.",
+    "submit": "Join group",
+    "alreadyMember": "You're already in this group.",
+    "openGroup": "Open the group",
+    "drawn": "The draw has already happened, so this group is closed. Ask the organiser if anything looks off.",
+    "full": "This group is full: it already has {max} people. Ask the organiser to make room.",
+    "notFoundTitle": "This link doesn't lead anywhere",
+    "notFoundBody": "The organiser may have made a new one. Ask them for the latest link.",
+    "networkTitle": "We can't reach the server",
+    "loading": "Opening your invitation"
+  },
+  "errorPages": {
+    "home": "Back to the start",
+    "myGroups": "Go to my groups",
+    "retry": "Try again",
+    "notFoundTitle": "That page isn't here",
+    "notFoundBody": "The address may be mistyped, or the group no longer exists.",
+    "unexpectedTitle": "That one's on us",
+    "unexpectedBody": "Something broke on our side. Try again, and if it keeps happening, come back in a few minutes."
   }
 }

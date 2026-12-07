@@ -1,0 +1,116 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type ReactNode } from "react";
+import { ErrorScreen } from "@/components/errors/ErrorScreen";
+import { AppShell } from "@/components/layout/AppShell";
+import { ActionBar } from "@/components/ui/ActionBar";
+import { Button } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/buttonClasses";
+import { ApiError } from "@/lib/api";
+import { useInvitePreview } from "@/lib/groups";
+import { t } from "@/lib/i18n";
+import { authUrl } from "@/lib/next-param";
+import { useMe } from "@/lib/session";
+import { MAX_MEMBERS } from "@/lib/types";
+import { JoinForm, type JoinOutcome } from "./JoinForm";
+
+export function JoinScreen({ code }: { code: string }) {
+  const preview = useInvitePreview(code);
+  const me = useMe();
+  const [outcome, setOutcome] = useState<JoinOutcome | null>(null);
+
+  if (preview.isError) {
+    const invalid = preview.error instanceof ApiError && preview.error.status === 404;
+    if (invalid) {
+      return (
+        <ErrorScreen
+          title={t("join.notFoundTitle")}
+          body={t("join.notFoundBody")}
+          action={
+            <Link href="/" className={buttonClasses("secondary")}>
+              {t("errorPages.home")}
+            </Link>
+          }
+        />
+      );
+    }
+    return (
+      <ErrorScreen
+        title={t("join.networkTitle")}
+        body={t("errors.network")}
+        action={<Button onClick={() => void preview.refetch()}>{t("errorPages.retry")}</Button>}
+      />
+    );
+  }
+
+  if (!preview.data || me.isPending) {
+    return (
+      <AppShell>
+        <p role="status" className="text-body text-text-2 pt-20">
+          {t("join.loading")}
+        </p>
+      </AppShell>
+    );
+  }
+
+  const group = preview.data;
+  const user = me.data ?? null;
+  const next = `/join/${code}`;
+  const isMember = group.is_member || outcome === "member";
+  const isDrawn = group.status === "drawn" || outcome === "drawn";
+  const isFull = group.member_count >= MAX_MEMBERS || outcome === "full";
+  const count =
+    group.member_count === 1
+      ? t("join.participantsOne")
+      : t("join.participants", { count: group.member_count });
+
+  let body: ReactNode;
+  if (!user) {
+    body = (
+      <>
+        <p className="text-body text-text-2 mt-8">{t("join.visitorLead")}</p>
+        <ActionBar>
+          <Link href={authUrl("/register", next)} className={buttonClasses("primary")}>
+            {t("join.createAccount")}
+          </Link>
+          <Link href={authUrl("/login", next)} className={buttonClasses("secondary")}>
+            {t("join.logIn")}
+          </Link>
+        </ActionBar>
+      </>
+    );
+  } else if (isMember) {
+    body = (
+      <>
+        <p className="text-body mt-8">{t("join.alreadyMember")}</p>
+        {group.group_id ? (
+          <ActionBar>
+            <Link href={`/groups/${group.group_id}`} className={buttonClasses("primary")}>
+              {t("join.openGroup")}
+            </Link>
+          </ActionBar>
+        ) : null}
+      </>
+    );
+  } else if (isDrawn) {
+    body = <p className="text-body mt-8">{t("join.drawn")}</p>;
+  } else if (isFull) {
+    body = <p className="text-body mt-8">{t("join.full", { max: MAX_MEMBERS })}</p>;
+  } else {
+    body = <JoinForm code={code} defaultName={user.pseudo} onOutcome={setOutcome} />;
+  }
+
+  return (
+    <AppShell theme={group.theme}>
+      <main className="pt-16">
+        <h1 className="font-voice text-[34px] leading-[1.1]">{group.group_name}</h1>
+        <p className="text-body text-text-2 mt-3">
+          {t("join.organisedBy", { name: group.admin_pseudo })}
+        </p>
+        <p className="text-secondary text-text-2 mt-1">{count}</p>
+        {body}
+      </main>
+    </AppShell>
+  );
+}
