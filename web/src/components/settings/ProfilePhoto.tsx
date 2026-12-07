@@ -3,7 +3,7 @@
 import { Camera } from "lucide-react";
 import { useRef, useState } from "react";
 import { Avatar } from "@/components/ui/Avatar";
-import { buttonClasses } from "@/components/ui/buttonClasses";
+import { RowLink } from "@/components/ui/RowLink";
 import { useToast } from "@/components/ui/Toast";
 import { ApiError, api } from "@/lib/api";
 import { t } from "@/lib/i18n";
@@ -42,11 +42,11 @@ export function ProfilePhoto({ user }: { user: User }) {
   }
 
   return (
-    <section
-      aria-label={t("settings.photoSection")}
-      className="flex flex-col items-center gap-3 py-4"
-    >
-      <Avatar name={user.pseudo} src={user.avatar_url} size="L" />
+    <section aria-label={t("settings.photoSection")} className="flex flex-col gap-3">
+      <div className="flex flex-col items-center gap-2 py-4">
+        <Avatar name={user.pseudo} src={user.avatar_url} size="L" />
+        <p className="text-title font-semibold text-text">{user.pseudo}</p>
+      </div>
       <input
         ref={input}
         type="file"
@@ -56,16 +56,13 @@ export function ProfilePhoto({ user }: { user: User }) {
         tabIndex={-1}
         onChange={(e) => void onFile(e.target.files?.[0])}
       />
-      <button
-        type="button"
-        disabled={busy}
-        aria-busy={busy || undefined}
-        onClick={() => input.current?.click()}
-        className={buttonClasses("secondary", "w-auto")}
-      >
-        <Camera aria-hidden className="size-5" />
-        {busy ? t("ui.loading") : t("settings.changePhoto")}
-      </button>
+      <RowLink
+        icon={Camera}
+        title={busy ? t("ui.loading") : t("settings.changePhoto")}
+        onClick={() => {
+          if (!busy) input.current?.click();
+        }}
+      />
       {error ? (
         <p role="alert" className="text-secondary text-danger">
           {error}

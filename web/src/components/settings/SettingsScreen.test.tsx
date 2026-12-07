@@ -68,7 +68,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("SettingsScreen", () => {
   it("shows the pseudo and the avatar", () => {
     setup();
-    expect(screen.getByText("alice", { selector: "span.shrink-0" })).toBeInTheDocument();
+    expect(screen.getByText("alice")).toBeInTheDocument();
     expect(
       screen.getByRole("img", { name: t("ui.avatarAlt", { name: "alice" }) }),
     ).toBeInTheDocument();

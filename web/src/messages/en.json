@@ -43,7 +43,6 @@
     "title": "Create your account",
     "lead": "A username, a password, and a photo if you like. No email, no spam.",
     "submit": "Create my account",
-    "haveAccount": "Already have an account?",
     "logInLink": "Log in",
     "photoAdd": "Add a photo",
     "photoChange": "Change photo",
@@ -66,9 +65,8 @@
     "strength4": "Very strong."
   },
   "login": {
-    "title": "Log in to your Secret Santas",
+    "title": "Welcome back",
     "submit": "Log in",
-    "noAccount": "New here?",
     "createAccountLink": "Create account",
     "tooManyTries": "Too many tries in a row. Wait a minute, then try again.",
     "sessionExpired": "You've been logged out. Log in again to pick up where you left off."
@@ -101,12 +99,11 @@
     "passwordRequired": "Enter your current password."
   },
   "groups": {
-    "title": "My Secret Santas",
+    "title": "Your Secret Santas",
     "newGroup": "New Secret Santa",
     "settings": "Settings",
     "emptyTitle": "No Secret Santa yet",
     "emptyLead": "Start one, drop the link in your group chat, and let the draw do the sneaky part.",
-    "emptyIllustration": "A gift box with a ribbon, waiting for a name",
     "loadingList": "Loading your groups",
     "loadError": "We could not load your groups. Check your connection and try again.",
     "retry": "Try again",

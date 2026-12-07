@@ -13,7 +13,7 @@ export default function NotFound() {
           <Link href="/groups" className={buttonClasses("primary")}>
             {t("errorPages.myGroups")}
           </Link>
-          <Link href="/" className={buttonClasses("secondary")}>
+          <Link href="/" className={buttonClasses("ghost")}>
             {t("errorPages.home")}
           </Link>
         </>

@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { buttonClasses } from "@/components/ui/buttonClasses";
 import { ActionBar } from "@/components/ui/ActionBar";
 import { Button } from "@/components/ui/Button";
 import { PasswordField } from "@/components/ui/PasswordField";
@@ -152,16 +153,7 @@ export function RegisterForm() {
             {formError}
           </p>
         ) : null}
-        <p className="text-center text-secondary text-text-2">
-          {t("register.haveAccount")}{" "}
-          <Link
-            href={authUrl("/login", next)}
-            className="inline-flex min-h-11 items-center font-semibold text-accent"
-          >
-            {t("register.logInLink")}
-          </Link>
-        </p>
-        <p className="text-center text-caption text-text-2">
+        <p className="text-left text-caption text-text-2">
           <Link href="/privacy" className="inline-flex min-h-11 items-center underline">
             {t("register.privacyNote")}
           </Link>
@@ -171,6 +163,9 @@ export function RegisterForm() {
         <Button type="submit" form="register-form" loading={mutation.isPending || mutation.isSuccess}>
           {t("register.submit")}
         </Button>
+        <Link href={authUrl("/login", next)} className={buttonClasses("ghost")}>
+          {t("register.logInLink")}
+        </Link>
       </ActionBar>
     </>
   );
