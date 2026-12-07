@@ -13,7 +13,7 @@
   - Résultat : migration 0005 (`budget_min`, `budget_max`, `currency`), schémas et types, `lib/money.ts`, jetons blancs et Outfit, photo d'en-tête, textes « Wishlist ».
   - Fin : API et web verts, `pnpm gen:api` sans dérive.
 
-- [ ] **7.2 Primitives et coquille (cluster A)**
+- [x] **7.2 Primitives et coquille (cluster A)** (d3484f2)
   - Résultat : composants `ui/*` et `layout/*` restylés selon la section 7, nouveaux `Tile`, `RowLink`, `ChipGroup`, `StepProgress`, `PageTitle`, `HeroPhoto` ; accueil S01 refait.
   - Fin : `pnpm vitest run src/components/ui src/components/layout` vert, `pnpm build` vert.
 

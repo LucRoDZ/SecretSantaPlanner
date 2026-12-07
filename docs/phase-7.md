@@ -7,7 +7,7 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 | Vague | Cluster | Tâches | Qui | Statut | Commits |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Contrat | 7.1 | pilote | fait | 92e9b4c |
-| 1 | A Primitives et coquille | 7.2 | worker | à faire | |
+| 1 | A Primitives et coquille | 7.2 | worker | fait | d3484f2, fa7050d, b77622f |
 | 2 | B Comptes, réglages, liste | 7.3 | worker | à faire | |
 | 2 | C Création, « prêt », QR | 7.4 | worker | à faire | |
 | 2 | D Salle d'attente, tirage, révélation, jointure | 7.5 | worker | à faire | |
@@ -49,3 +49,4 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 - P7.1 : une seule photo pour tous les en-têtes ; masque de fondu vers le blanc (pas de dégradé de couleur, la règle anti-slop reste).
 - P7.2 : vague 1 = primitives seules, pour que B, C, D construisent sur des signatures figées.
 - P7.3 : Outfit gardée ; si l'utilisateur ne l'aime pas sur captures, repli sur la grammaire de l'inventaire (`/opt/inventaire/docs/hig.md` : police du système, titre 34/41 700, corps 17/22, graisses 400/600).
+- P7.4 : fondu de `HeroPhoto` par masque SVG (`.hero-fade`) ; `NavBar` n'affiche plus de h1 : chaque écran porte un seul `PageTitle` ; `trailing`/`voice` obsolètes, à retirer par B, C, D.
