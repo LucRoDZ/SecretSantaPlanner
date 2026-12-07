@@ -29,7 +29,7 @@
 
   /* P7.9: Outfit only for what is read at a glance (screen titles, big numbers, the drawn name);
      everything else is the system font with the scale of /opt/inventaire/docs/hig.md. */
-  --font-ui: system-ui, -apple-system, "SF Pro Text", Roboto, "Segoe UI", sans-serif;
+  --font-ui: system-ui, -apple-system, "SF Pro Text", sans-serif; /* system-ui is Roboto on Android */
   --font-voice: "Outfit Variable", system-ui, -apple-system, sans-serif;
 
   --text-display: 64px;

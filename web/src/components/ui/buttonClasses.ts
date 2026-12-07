@@ -5,7 +5,7 @@ export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 
 const base =
   "inline-flex h-[60px] w-full items-center justify-center gap-2 rounded-button px-5 " +
-  "text-[18px] font-semibold transition-colors select-none " +
+  "text-body font-semibold transition-colors select-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
   "disabled:cursor-not-allowed disabled:opacity-40";
 
