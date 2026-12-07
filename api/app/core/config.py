@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     environment: Literal["dev", "test", "prod"] = "dev"
     # Spec F02: 5 per minute per IP. Only the local/e2e compose raises it (many logins per run).
     login_rate_limit: str = "5/minute"
+    # Spec R17: 20 joins per minute per IP. Same local/e2e override as the login limit.
+    join_rate_limit: str = "20/minute"
 
 
 settings = Settings()

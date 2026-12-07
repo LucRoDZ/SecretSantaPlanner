@@ -86,6 +86,122 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Groups
+         * @description R10 (F19): the caller's groups, most recently created first.
+         */
+        get: operations["list_groups_api_groups_get"];
+        put?: never;
+        /**
+         * Create Group
+         * @description R11 (F10, RG6, RG19): the creator is admin and first member (display name = pseudo).
+         *     409 TOO_MANY_GROUPS when the caller already administers 20 groups.
+         */
+        post: operations["create_group_api_groups_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{group_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Group
+         * @description R12: 404 GROUP_NOT_FOUND for a non-member (RG20).
+         */
+        get: operations["get_group_api_groups__group_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Group
+         * @description R14 (F18): admin, any status. Members cascade.
+         */
+        delete: operations["delete_group_api_groups__group_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Group
+         * @description R13 (F15): admin. Once drawn, only name and description: any other field sent
+         *     -> 409 GROUP_LOCKED.
+         */
+        patch: operations["update_group_api_groups__group_id__patch"];
+        trace?: never;
+    };
+    "/api/groups/{group_id}/invite/regenerate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Regenerate Invite
+         * @description R15 (RG8): admin. The previous code stops working at once.
+         */
+        post: operations["regenerate_invite_api_groups__group_id__invite_regenerate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{group_id}/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Update Me
+         * @description R18 (F26): the caller's display name and wishlist, in any status. 404 for a non-member.
+         */
+        patch: operations["update_me_api_groups__group_id__me_patch"];
+        trace?: never;
+    };
+    "/api/groups/{group_id}/members/{user_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove Member
+         * @description R19 (F16, F17, RG14): the admin removes a member, or a member leaves (user_id = self).
+         *     404 non-member; 403 ADMIN_ONLY when a member targets someone else; 404 MEMBER_NOT_FOUND;
+         *     409 GROUP_DRAWN; 409 ADMIN_CANNOT_LEAVE (the admin targets themselves).
+         */
+        delete: operations["remove_member_api_groups__group_id__members__user_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -97,6 +213,48 @@ export interface paths {
         get: operations["health_api_health_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invites/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Preview Invite
+         * @description R16 (F12): public. 404 INVITE_INVALID for an unknown (or regenerated) code. A drawn group
+         *     still answers 200 with status "drawn" (S08 shows RG9's message).
+         */
+        get: operations["preview_invite_api_invites__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invites/{code}/join": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Join Group
+         * @description R17 (F13, RG7, RG9): 404 INVITE_INVALID; 409 ALREADY_MEMBER, GROUP_DRAWN, GROUP_FULL
+         *     (checked in that order, under a row lock on the group). 429 after JOIN_RATE per IP.
+         */
+        post: operations["join_group_api_invites__code__join_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -190,10 +348,168 @@ export interface components {
             /** Pseudo */
             pseudo: string;
         };
+        /**
+         * GroupCreate
+         * @description R11 body (F10).
+         */
+        GroupCreate: {
+            /** Description */
+            description?: string | null;
+            /** Exchange Date */
+            exchange_date?: string | null;
+            /** Max Budget Euros */
+            max_budget_euros?: number | null;
+            /** Name */
+            name: string;
+            /**
+             * Theme
+             * @default red
+             * @enum {string}
+             */
+            theme: "red" | "pine" | "graphite";
+        };
+        /**
+         * GroupDetail
+         * @description R11, R12, R13, R17. members ordered by joined_at.
+         *     invite_code: admin only (None for others). my_wishlist: the caller's own wishlist.
+         *     opened_count: admin only, once drawn (filled in phase 4; None until then).
+         */
+        GroupDetail: {
+            /** Description */
+            description: string | null;
+            /** Draw Cancelled At */
+            draw_cancelled_at: string | null;
+            /** Drawn At */
+            drawn_at: string | null;
+            /** Exchange Date */
+            exchange_date: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Invite Code */
+            invite_code: string | null;
+            /** Is Admin */
+            is_admin: boolean;
+            /** Max Budget Euros */
+            max_budget_euros: number | null;
+            /** Members */
+            members: components["schemas"]["Member"][];
+            /** My Wishlist */
+            my_wishlist: string | null;
+            /** Name */
+            name: string;
+            /** Opened Count */
+            opened_count: number | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "drawn";
+            /**
+             * Theme
+             * @enum {string}
+             */
+            theme: "red" | "pine" | "graphite";
+        };
+        /**
+         * GroupSummary
+         * @description R10 item (F19). member_preview_avatars: the first 5 members by joined_at.
+         */
+        GroupSummary: {
+            /** Exchange Date */
+            exchange_date: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Admin */
+            is_admin: boolean;
+            /** Max Budget Euros */
+            max_budget_euros: number | null;
+            /** Member Count */
+            member_count: number;
+            /** Member Preview Avatars */
+            member_preview_avatars: components["schemas"]["MemberPreview"][];
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "drawn";
+            /**
+             * Theme
+             * @enum {string}
+             */
+            theme: "red" | "pine" | "graphite";
+        };
+        /**
+         * GroupUpdate
+         * @description R13 body (F15). Only the fields sent are changed (model_fields_set); sending null clears
+         *     description, max_budget_euros or exchange_date. name and theme cannot be null.
+         */
+        GroupUpdate: {
+            /** Description */
+            description?: string | null;
+            /** Exchange Date */
+            exchange_date?: string | null;
+            /** Max Budget Euros */
+            max_budget_euros?: number | null;
+            /** Name */
+            name?: string | null;
+            /** Theme */
+            theme?: ("red" | "pine" | "graphite") | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /**
+         * InviteCodeOut
+         * @description R15 response.
+         */
+        InviteCodeOut: {
+            /** Invite Code */
+            invite_code: string;
+        };
+        /**
+         * InvitePreview
+         * @description R16 response (F12): nothing more than this. is_member and group_id only make sense for a
+         *     logged-in caller: group_id is set only when the caller is already a member (S08 link).
+         */
+        InvitePreview: {
+            /** Admin Pseudo */
+            admin_pseudo: string;
+            /** Group Id */
+            group_id: string | null;
+            /** Group Name */
+            group_name: string;
+            /** Is Member */
+            is_member: boolean;
+            /** Member Count */
+            member_count: number;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "drawn";
+            /**
+             * Theme
+             * @enum {string}
+             */
+            theme: "red" | "pine" | "graphite";
+        };
+        /**
+         * JoinIn
+         * @description R17 body (F13).
+         */
+        JoinIn: {
+            /** Display Name */
+            display_name: string;
         };
         /** LoginIn */
         LoginIn: {
@@ -201,6 +517,45 @@ export interface components {
             password: string;
             /** Pseudo */
             pseudo: string;
+        };
+        /**
+         * Member
+         * @description Never carries the wishlist itself (RG17), only whether there is one.
+         *     is_deleted: the account was deleted (RG18); the web shows "Deleted user".
+         */
+        Member: {
+            /** Avatar Url */
+            avatar_url: string | null;
+            /** Display Name */
+            display_name: string;
+            /** Has Wishlist */
+            has_wishlist: boolean;
+            /** Is Admin */
+            is_admin: boolean;
+            /** Is Deleted */
+            is_deleted: boolean;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
+        };
+        /** MemberPreview */
+        MemberPreview: {
+            /** Avatar Url */
+            avatar_url: string | null;
+            /** Display Name */
+            display_name: string;
+        };
+        /**
+         * MemberUpdate
+         * @description R18 body. Only the fields sent are changed; wishlist null or blank clears it.
+         */
+        MemberUpdate: {
+            /** Display Name */
+            display_name?: string | null;
+            /** Wishlist */
+            wishlist?: string | null;
         };
         /** PasswordChangeIn */
         PasswordChangeIn: {
@@ -350,6 +705,250 @@ export interface operations {
             };
         };
     };
+    list_groups_api_groups_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupSummary"][];
+                };
+            };
+        };
+    };
+    create_group_api_groups_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_group_api_groups__group_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_group_api_groups__group_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_group_api_groups__group_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GroupUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    regenerate_invite_api_groups__group_id__invite_regenerate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InviteCodeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_me_api_groups__group_id__me_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Member"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_member_api_groups__group_id__members__user_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_health_get: {
         parameters: {
             query?: never;
@@ -366,6 +965,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+        };
+    };
+    preview_invite_api_invites__code__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvitePreview"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    join_group_api_invites__code__join_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JoinIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

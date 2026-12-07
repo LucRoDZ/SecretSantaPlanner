@@ -31,6 +31,7 @@ services:
       FORWARDED_ALLOW_IPS: 172.30.57.10
       # End-to-end runs log in many times from one machine; production keeps the spec's 5/minute.
       LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-100/minute}
+      JOIN_RATE_LIMIT: ${JOIN_RATE_LIMIT:-100/minute}
     volumes:
       - avatars:/data/avatars
     ports:
