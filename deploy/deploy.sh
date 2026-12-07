@@ -5,8 +5,8 @@
 #   deploy/deploy.sh <ref>         same, on a given commit or tag (detached HEAD)
 #   deploy/deploy.sh --no-backup   skip the backup
 #
-# If the new version is not healthy in time, the previous commit is rebuilt and restarted, and
-# the script fails. A version that added a migration cannot be rolled back this way: restore the
+# If the new version does not build, is not healthy in time, or fails the smoke test, the previous
+# commit is rebuilt and restarted, and the script fails. A version that added a migration cannot be rolled back this way: restore the
 # backup taken at step 2 (scripts/restore-db.sh, see /opt/README.md).
 set -euo pipefail
 
@@ -46,10 +46,22 @@ healthy() {
   done
 }
 
+# Chained with &&: inside `if` or `||`, bash ignores set -e, so a failed build must stop here.
 release() {
-  dc build
-  dc up -d --remove-orphans
-  healthy
+  dc build && dc up -d --remove-orphans && healthy
+}
+
+# smoke: the quick smoke test over HTTPS; Traefik may still be fetching a new host's certificate.
+smoke() {
+  local host out try
+  host="$(grep -E '^SANTA_HOST=' "$ENV_FILE" | cut -d= -f2-)"
+  [ -n "$host" ] || return 0
+  for try in 1 2 3 4 5 6; do
+    if out="$(scripts/smoke.sh --quick "https://$host" 2>&1)"; then echo "${out##*$'\n'}"; return 0; fi
+    [ "$try" -lt 6 ] && sleep 10
+  done
+  echo "$out"
+  return 1
 }
 
 step "1/6 Environment"
@@ -63,7 +75,10 @@ step "3/6 Code"
 previous="$(git rev-parse HEAD)"
 if [ -n "$ref" ]; then
   git fetch --quiet origin
-  git checkout --quiet --detach "$ref"
+  # A branch name means its remote tip, never a stale local branch.
+  target="$(git rev-parse --verify -q "origin/$ref^{commit}" || git rev-parse --verify "$ref^{commit}")" \
+    || die "unknown ref: $ref"
+  git checkout --quiet --detach "$target"
 elif git symbolic-ref -q HEAD >/dev/null; then
   git pull --ff-only --quiet
 else
@@ -72,28 +87,24 @@ fi
 echo "$(git rev-parse --short "$previous") -> $(git rev-parse --short HEAD)"
 
 step "4/6 Build and start (healthchecks: ${HEALTH_TIMEOUT} s max)"
+failed=""
 if ! release; then
+  failed="build or healthchecks"
   dc ps -a
   dc logs --tail=40
+else
+  dc ps
+  step "5/6 Smoke test"
+  smoke || failed="smoke test"
+fi
+if [ -n "$failed" ]; then
   if [ "$(git rev-parse HEAD)" != "$previous" ]; then
-    step "Rollback to $(git rev-parse --short "$previous")"
+    step "Rollback to $(git rev-parse --short "$previous") ($failed failed)"
     git checkout --quiet --detach "$previous"
     release || die "the previous version is not healthy either: see the logs above."
-    die "new version unhealthy; rolled back to $(git rev-parse --short "$previous") (detached HEAD)."
+    die "$failed failed; rolled back to $(git rev-parse --short "$previous") (detached HEAD)."
   fi
-  die "services are not healthy."
-fi
-dc ps
-
-step "5/6 Smoke test"
-host="$(grep -E '^SANTA_HOST=' "$ENV_FILE" | cut -d= -f2-)"
-# Traefik may still be fetching the certificate of a new host: a few tries before failing.
-if [ -n "$host" ]; then
-  for try in 1 2 3 4 5 6; do
-    if out="$(scripts/smoke.sh --quick "https://$host" 2>&1)"; then echo "${out##*$'\n'}"; break; fi
-    [ "$try" -lt 6 ] || { echo "$out"; die "smoke test failed."; }
-    sleep 10
-  done
+  die "$failed failed."
 fi
 
 step "6/6 Prune dangling images"

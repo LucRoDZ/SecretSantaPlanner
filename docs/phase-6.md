@@ -28,3 +28,4 @@ Branche `phase-6-deploiement`. Cible : https://santa.lucaszivan.app sur le VPS, 
 - P6.5 : le serveur suit la branche `phase-6-deploiement` jusqu'à la fusion, puis `master` (`git checkout master && deploy/deploy.sh`).
 - P6.6 : comptes de test de la validation supprimés en SQL (production vide à l'ouverture : tout ce qui datait d'avant le 7 décembre 13:20 UTC exclu).
 - P6.7 : stack et carte Homepage ajoutées dans `/opt/forge` sans commit dans le dépôt `forge` (dépôt d'un autre projet) ; à committer par l'utilisateur s'il le souhaite.
+- P6.8 : revue de clôture : 3 problèmes de `deploy.sh` corrigés (échec du build ignoré dans `release`, ref de branche résolue sur la branche locale périmée, échec du smoke sans retour arrière).
