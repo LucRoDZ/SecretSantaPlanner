@@ -26,6 +26,13 @@ def _ensure_test_database() -> None:
     admin.dispose()
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _test_settings(tmp_path_factory: pytest.TempPathFactory) -> None:
+    # TestClient talks plain http: a Secure cookie would never be sent back.
+    settings.cookie_secure = False
+    settings.avatar_dir = str(tmp_path_factory.mktemp("avatars"))
+
+
 @pytest.fixture(scope="session")
 def engine() -> Iterator[Engine]:
     _ensure_test_database()

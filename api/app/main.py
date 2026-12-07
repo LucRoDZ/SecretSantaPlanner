@@ -3,10 +3,12 @@ import re
 import time
 import uuid
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from slowapi.middleware import SlowAPIMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
@@ -17,6 +19,8 @@ from app.core.db import get_db
 from app.core.errors import internal_error_response, register_error_handlers
 from app.core.logging import setup_logging
 from app.core.ratelimit import limiter
+from app.routers import auth, me
+from app.services.avatars import MEDIA_PREFIX
 
 setup_logging(settings.log_level)
 access_log = logging.getLogger("app.access")
@@ -62,3 +66,11 @@ def health(db: Annotated[Session, Depends(get_db)]) -> JSONResponse:
     except OperationalError:
         return JSONResponse(status_code=503, content={"status": "degraded", "db": "down"})
     return JSONResponse(content={"status": "ok", "db": "ok"})
+
+
+app.include_router(auth.router)
+app.include_router(me.router)
+
+# Avatars: random file names, served read-only from the volume (D8).
+Path(settings.avatar_dir).mkdir(parents=True, exist_ok=True)
+app.mount(MEDIA_PREFIX, StaticFiles(directory=settings.avatar_dir), name="avatars")
