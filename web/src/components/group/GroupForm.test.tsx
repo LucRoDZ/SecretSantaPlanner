@@ -31,6 +31,15 @@ function setup(props: Partial<Parameters<typeof GroupForm>[0]> = {}) {
 const submitButton = () => screen.getByRole("button", { name: "Create" });
 
 describe("GroupForm", () => {
+  it("can be sent again after a successful save (settings page stays open)", async () => {
+    const { onSubmit, user } = setup({ initial: { name: "Cousins" } });
+    await user.click(submitButton());
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(submitButton()).toBeEnabled());
+    await user.click(submitButton());
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
+  });
+
   it("rejects a name that is too short", async () => {
     const { onSubmit, user } = setup();
     await user.type(screen.getByLabelText("Group name"), "A");

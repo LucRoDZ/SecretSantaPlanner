@@ -98,7 +98,15 @@ export function JoinScreen({ code }: { code: string }) {
   } else if (isFull) {
     body = <p className="text-body mt-8">{t("join.full", { max: MAX_MEMBERS })}</p>;
   } else {
-    body = <JoinForm code={code} defaultName={user.pseudo} onOutcome={setOutcome} />;
+    body = <JoinForm
+        code={code}
+        defaultName={user.pseudo}
+        onOutcome={(next) => {
+          setOutcome(next);
+          // ALREADY_MEMBER (joined in another tab): reload the preview to get group_id for the link.
+          void preview.refetch();
+        }}
+      />;
   }
 
   return (

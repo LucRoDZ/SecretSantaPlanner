@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { DeleteGroupSheet } from "@/components/group/DeleteGroupSheet";
@@ -9,6 +10,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { NavBar } from "@/components/ui/NavBar";
 import { useToast } from "@/components/ui/Toast";
+import { ApiError } from "@/lib/api";
 import { inviteUrl, useGroup, useUpdateGroup } from "@/lib/groups";
 import { t } from "@/lib/i18n";
 
@@ -16,7 +18,7 @@ export default function GroupSettingsPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { toast } = useToast();
-  const { data: group } = useGroup(id);
+  const { data: group, error, refetch } = useGroup(id);
   const update = useUpdateGroup(id);
   const [regenerating, setRegenerating] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -25,6 +27,27 @@ export default function GroupSettingsPage() {
   useEffect(() => {
     if (notAdmin) router.replace(`/groups/${id}`);
   }, [notAdmin, router, id]);
+
+  if (!group && error) {
+    const notFound = error instanceof ApiError && error.status >= 400 && error.status < 500;
+    return (
+      <AppShell>
+        <div role="alert" className="flex flex-col items-start gap-4 pt-16">
+          <h1 className="font-voice text-large-title text-text">
+            {notFound ? t("waitingRoom.notFoundTitle") : t("waitingRoom.loadFailed")}
+          </h1>
+          {notFound ? <p className="text-body text-text-2">{t("waitingRoom.notFoundBody")}</p> : null}
+          {notFound ? (
+            <Link href="/groups" className="text-body font-semibold text-accent">
+              {t("waitingRoom.notFoundBack")}
+            </Link>
+          ) : (
+            <Button onClick={() => void refetch()}>{t("groups.retry")}</Button>
+          )}
+        </div>
+      </AppShell>
+    );
+  }
 
   if (!group || !group.is_admin) {
     return (
@@ -52,7 +75,13 @@ export default function GroupSettingsPage() {
           lockedFields={group.status === "drawn"}
           submitLabel={t("groupSettings.submit")}
           onSubmit={async (values) => {
-            await update.mutateAsync(values);
+            // After the draw only name and description may change (F15): sending the other
+            // fields, even unchanged, gets 409 GROUP_LOCKED.
+            await update.mutateAsync(
+              group.status === "drawn"
+                ? { name: values.name, description: values.description }
+                : values,
+            );
             toast({ title: t("groupSettings.saved") });
           }}
         />

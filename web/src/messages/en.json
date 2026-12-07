@@ -135,7 +135,8 @@
     "invite": "Invite",
     "linkCopied": "Link copied. Paste it in your group chat.",
     "shareTitle": "Join {name} on Santa Planner",
-    "back": "Back"
+    "back": "Back",
+    "copyLink": "Copy link"
   },
   "groupForm": {
     "nameLabel": "Group name",

@@ -84,8 +84,6 @@ export function GroupForm({ initial, lockedFields = false, submitLabel, onSubmit
         theme: values.theme,
       });
     } catch (error) {
-      sending.current = false;
-      setBusy(false);
       if (error instanceof ApiError) {
         const known = (error.fields ?? []).filter((f): f is { field: Field; message: string } =>
           (FIELDS as readonly string[]).includes(f.field),
@@ -98,6 +96,9 @@ export function GroupForm({ initial, lockedFields = false, submitLabel, onSubmit
         return;
       }
       toast({ title: t("errors.generic"), tone: "error" });
+    } finally {
+      sending.current = false;
+      setBusy(false);
     }
   });
 

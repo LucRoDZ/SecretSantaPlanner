@@ -40,4 +40,13 @@ describe("InviteShare", () => {
     expect(writeText).toHaveBeenCalledWith(inviteUrl("abc123"));
     await waitFor(() => expect(screen.getByText(t("group.linkCopied"))).toBeInTheDocument());
   });
+
+  it("keeps a copy button next to the share sheet (F11)", async () => {
+    Object.defineProperty(navigator, "share", { value: vi.fn(), configurable: true });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    setup();
+    await userEvent.click(await screen.findByRole("button", { name: t("group.copyLink") }));
+    expect(writeText).toHaveBeenCalledWith(inviteUrl("abc123"));
+  });
 });

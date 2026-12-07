@@ -52,3 +52,4 @@ Pas de `data-testid`. Champs par libellé (`groupForm.*Label`, `join.displayName
 - P3.6 : vague 1 : `Description` et `Wishlist` refusaient `null` (500) ; contrainte déplacée sur le `str` interne. `lock_group` recharge la ligne verrouillée (`populate_existing`).
 - P3.7 : `GroupForm` (C) exporte `{initial, lockedFields, submitLabel, onSubmit}`, réutilisé en S13 ; lien vers `/settings` dans la barre de S04.
 - P3.8 : groupe tiré en phase 3 : la salle d'attente montre seulement « The draw is done » et les participants ; S12 vient en 4.8.
+- P3.9 : revue de clôture : 6 problèmes corrigés (S13 après tirage n'envoie que nom et message ; formulaire réutilisable après un succès ; erreur de chargement des réglages ; lien « déjà membre » rechargé ; bouton « Copy link » à côté du partage (F11) ; RG19 sous verrou de la ligne utilisateur).

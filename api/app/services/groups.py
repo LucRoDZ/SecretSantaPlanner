@@ -27,6 +27,8 @@ def list_user_groups(db: Session, user: User) -> list[Group]:
 
 
 def create_group(db: Session, user: User, body: GroupCreate) -> Group:
+    # Lock the user's row so two concurrent creations cannot both pass the RG19 count.
+    db.execute(select(User.id).where(User.id == user.id).with_for_update())
     administered = db.scalar(
         select(func.count()).select_from(Group).where(Group.admin_id == user.id)
     )
