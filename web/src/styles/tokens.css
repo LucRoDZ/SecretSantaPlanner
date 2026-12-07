@@ -8,7 +8,7 @@
   --color-surface: #ffffff;
   --color-surface-2: #e5e5ea;
   --color-text: #1c1c1e;
-  --color-text-2: #6c6c70;
+  --color-text-2: #636366;
   --color-separator: #d1d1d6;
   --color-accent: #c8102e;
   --color-accent-pressed: color-mix(in srgb, var(--color-accent) 85%, black);
