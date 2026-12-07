@@ -6,7 +6,7 @@ Branche `phase-3-groupes` (depuis `master` après fusion de la PR #2). Tâches 3
 
 | Vague | Cluster | Tâches | Par | Statut | Commits |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Contrat, accès, codes | 3.1, 3.2 | pilote | en cours | |
+| 0 | Contrat, accès, codes | 3.1, 3.2 | pilote | fait | ecdc0bc, 2d72523 |
 | 1 | A Routes groupes | 3.3 | worker | à faire | |
 | 1 | B Jointure et membres | 3.4, 3.5 | worker | à faire | |
 | 1 | C Liste et création | 3.7, 3.8 | worker | à faire | |

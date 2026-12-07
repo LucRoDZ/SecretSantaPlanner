@@ -7,12 +7,14 @@
 
 ## Phase 3 : Groupes et invitations (branche `phase-3-groupes`) : 12 tâches
 
-- [ ] **3.1 Contrat groupes (pilote)**
+> Contrat, vagues, avancement : `docs/phase-3.md`.
+
+- [x] **3.1 Contrat groupes (pilote)** (ecdc0bc)
   - Résultat : migration `groups` (avec `draw_cancelled_at`, contrainte de thème) et `group_members` ; schémas `GroupSummary`, `GroupDetail` (avec `draw_cancelled_at`), `InvitePreview`, `Member`, `MemberUpdate` ; signatures R10–R19 ; codes d'erreur ; types web régénérés ; clés `en.json` des écrans S04–S08, S13, S15, S16.
   - Fichiers : `api/alembic/versions/0003_groups.py`, `api/app/models/{group,member}.py`, `api/app/schemas/{group,member}.py`, `api/app/routers/{groups,invites}.py` (signatures), `web/src/lib/api-types.ts`, `web/src/messages/en.json`.
   - Fin : migration montée/descendue ; `pnpm gen:api` sans dérive.
 
-- [ ] **3.2 Codes d'invitation et contrôle d'accès**
+- [x] **3.2 Codes d'invitation et contrôle d'accès** (2d72523)
   - Fichiers : `api/app/services/invites.py`, `api/app/services/access.py`, tests.
   - Comportement : code `secrets.token_urlsafe(9)` (12 caractères, 72 bits) avec nouvel essai en cas de collision ; `get_group_as_member` et `get_group_as_admin` → 404 `GROUP_NOT_FOUND` si l'utilisateur n'est pas membre (RG20), 403 `ADMIN_ONLY` pour un membre non administrateur.
   - Tests : entropie et alphabet du code, 404 pour un non-membre, 403 pour un membre.
