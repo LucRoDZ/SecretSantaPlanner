@@ -87,5 +87,3 @@
 - D38 : le service worker ne met en cache que la page hors ligne et les icônes, en réseau d'abord ; `/api/*` et les pages ne passent jamais par le cache.
 
 ## Problèmes bloquants
-
-STOP: validation requise
