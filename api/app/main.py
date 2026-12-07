@@ -19,6 +19,7 @@ from app.core.db import get_db
 from app.core.errors import internal_error_response, register_error_handlers
 from app.core.logging import setup_logging
 from app.core.ratelimit import limiter
+from app.core.security import require_csrf
 from app.routers import auth, me
 from app.services.avatars import MEDIA_PREFIX
 
@@ -26,7 +27,12 @@ setup_logging(settings.log_level)
 access_log = logging.getLogger("app.access")
 _SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
-app = FastAPI(title="Secret Santa Planner", openapi_url="/api/openapi.json", docs_url="/api/docs")
+app = FastAPI(
+    title="Secret Santa Planner",
+    openapi_url="/api/openapi.json",
+    docs_url="/api/docs",
+    dependencies=[Depends(require_csrf)],
+)
 app.state.limiter = limiter
 register_error_handlers(app)
 # Added first so it sits inside request_context: its 429s get logged and carry X-Request-ID.
