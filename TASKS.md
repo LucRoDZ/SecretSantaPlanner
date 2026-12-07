@@ -22,11 +22,11 @@
   - Comportement : `/api/health`, S01 en 200, lien invalide en 404, en-têtes de sécurité, cookie `Secure HttpOnly SameSite=Lax`.
   - Fin : `scripts/smoke.sh http://localhost:3000` vert en local.
 
-- [ ] **6.4 Installation sur le VPS (pilote)**
+- [x] **6.4 Installation sur le VPS (pilote)** (512d826)
   - Comportement : selon `/opt/README.md` : clone dans `/opt/apps/santa-planner`, stack `/opt/forge/stacks/santa-planner` avec `.env` en 600 (secrets générés sur le serveur), `docker compose up -d --build`, cron `/etc/cron.d/backup-santa-planner` à 02:50, carte Homepage, section ajoutée à `/opt/README.md`. Vérification préalable que rien d'autre n'est recréé (`docker ps` avant/après).
   - Fin : `curl -s https://santa.lucaszivan.app/api/health` renvoie `"ok"`.
 
-- [ ] **6.5 Validation en production**
+- [x] **6.5 Validation en production** (512d826)
   - Comportement : `scripts/smoke.sh https://santa.lucaszivan.app`, puis `draw.spec.ts` contre la production avec `E2E_BASE_URL` (comptes de test supprimés à la fin), une sauvegarde lancée à la main et restaurée dans une base jetable.
   - Fin : les trois commandes passent ; résultat noté dans la PR.
 
@@ -40,9 +40,9 @@
 
 
 ### Phase 6
-- [ ] Application en ligne en HTTPS sur santa.lucaszivan.app (6.4, `smoke.sh`)
-- [ ] Parcours trois utilisateurs en production sans intervention manuelle (6.5)
-- [ ] Sauvegarde quotidienne active et restauration testée (6.5)
+- [x] Application en ligne en HTTPS sur santa.lucaszivan.app (6.4, `smoke.sh`)
+- [x] Parcours trois utilisateurs en production sans intervention manuelle (6.5)
+- [x] Sauvegarde quotidienne active et restauration testée (6.5)
 - [ ] API sous 200 ms au 95e centile (à valider par l'utilisateur sur l'usage réel)
 
 ## Décisions prises
