@@ -1,0 +1,65 @@
+import { deflateSync } from "node:zlib";
+import { expect, type Page } from "@playwright/test";
+import en from "../../src/messages/en.json";
+
+export { en };
+
+/** A strong password that zxcvbn scores 4. */
+export const STRONG_PASSWORD = "lantern-otter-mosaic-41";
+
+/** Unique, valid pseudo (3-20 chars) per test run. */
+export function uniquePseudo(prefix: string): string {
+  return `${prefix}${Date.now().toString(36)}${Math.floor(Math.random() * 1e3)}`.slice(0, 20);
+}
+
+/** A real PNG (solid red square) built in memory, so tests need no fixture file. */
+export function pngSquare(size = 64): Buffer {
+  const crcTable = Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const crc = (buf: Buffer) => {
+    let c = 0xffffffff;
+    for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  };
+  const chunk = (type: string, data: Buffer) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type, "ascii"), data]);
+    const sum = Buffer.alloc(4);
+    sum.writeUInt32BE(crc(body));
+    return Buffer.concat([len, body, sum]);
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(size, 0);
+  header.writeUInt32BE(size, 4);
+  header[8] = 8; // bit depth
+  header[9] = 2; // RGB
+  const row = Buffer.concat([Buffer.from([0]), Buffer.alloc(size * 3, Buffer.from([200, 16, 46]))]);
+  const pixels = Buffer.concat(Array.from({ length: size }, () => row));
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk("IHDR", header),
+    chunk("IDAT", deflateSync(pixels)),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
+export async function register(page: Page, pseudo: string, password = STRONG_PASSWORD) {
+  await page.goto("/register");
+  await page.getByLabel(en.auth.pseudoLabel).fill(pseudo);
+  await page.getByLabel(en.auth.passwordLabel, { exact: true }).fill(password);
+  await page.getByLabel(en.auth.passwordConfirmLabel).fill(password);
+  await page.getByRole("button", { name: en.register.submit }).click();
+  await expect(page).toHaveURL(/\/groups$/);
+}
+
+/** Fills the login form; opens /login first unless the page is already on it (keeps ?next=). */
+export async function logIn(page: Page, pseudo: string, password = STRONG_PASSWORD) {
+  if (!new URL(page.url(), "http://x").pathname.startsWith("/login")) await page.goto("/login");
+  await page.getByLabel(en.auth.pseudoLabel).fill(pseudo);
+  await page.getByLabel(en.auth.passwordLabel, { exact: true }).fill(password);
+  await page.getByRole("button", { name: en.login.submit }).click();
+}
