@@ -46,7 +46,7 @@ function AmountStepper({ label, amount, currency, size, disabled, onChange }: St
   const round = cn(
     "inline-flex shrink-0 items-center justify-center rounded-full bg-surface-2 text-text transition-colors active:bg-surface-3",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-40",
-    big ? "size-12" : "size-10",
+    big ? "size-12" : "size-11",
   );
   return (
     <div className="flex items-center justify-center gap-3">

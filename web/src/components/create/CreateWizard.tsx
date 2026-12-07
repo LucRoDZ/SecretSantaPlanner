@@ -70,6 +70,9 @@ export function CreateWizard({ onSubmit }: CreateWizardProps) {
         ...budgetPayload(budget),
       });
     } catch (error) {
+      // Only a failure re-enables the button: after a success the page is navigating away.
+      sending.current = false;
+      setBusy(false);
       if (error instanceof ApiError) {
         const fields = error.code === "VALIDATION_ERROR" ? (error.fields ?? []) : [];
         const known = fields.filter((f) => f.field in STEP_OF_FIELD);
@@ -90,9 +93,6 @@ export function CreateWizard({ onSubmit }: CreateWizardProps) {
         return;
       }
       toast({ title: t("create.createError"), tone: "error" });
-    } finally {
-      sending.current = false;
-      setBusy(false);
     }
   }
 

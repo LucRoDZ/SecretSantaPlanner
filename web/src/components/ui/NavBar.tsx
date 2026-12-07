@@ -17,7 +17,7 @@ export interface NavBarProps {
 }
 
 const backClasses =
-  "inline-flex size-10 items-center justify-center rounded-full text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex size-11 items-center justify-center rounded-full text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function NavBar({ back, title, actions, overPhoto = false, className }: NavBarProps) {
   const right = actions;
