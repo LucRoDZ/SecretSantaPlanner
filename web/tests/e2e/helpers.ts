@@ -1,5 +1,5 @@
 import { deflateSync } from "node:zlib";
-import { expect, type Page } from "@playwright/test";
+import { expect, type APIRequestContext, type Page, type PlaywrightWorkerArgs } from "@playwright/test";
 import en from "../../src/messages/en.json";
 
 export { en };
@@ -62,4 +62,47 @@ export async function logIn(page: Page, pseudo: string, password = STRONG_PASSWO
   await page.getByLabel(en.auth.pseudoLabel).fill(pseudo);
   await page.getByLabel(en.auth.passwordLabel, { exact: true }).fill(password);
   await page.getByRole("button", { name: en.login.submit }).click();
+}
+
+/** A random private IP, so a test gets its own rate-limit bucket through X-Forwarded-For. */
+export function randomIp(): string {
+  const n = () => 1 + Math.floor(Math.random() * 253);
+  return `10.${n()}.${n()}.${n()}`;
+}
+
+/** An API client with its own IP and cookie jar; sends the CSRF header the API requires. */
+export function apiClient(
+  playwright: PlaywrightWorkerArgs["playwright"],
+  baseURL: string,
+  ip = randomIp(),
+): Promise<APIRequestContext> {
+  return playwright.request.newContext({
+    baseURL,
+    extraHTTPHeaders: { "X-Forwarded-For": ip, "X-Requested-With": "fetch" },
+  });
+}
+
+/** Registers an account through the API; the returned client is logged in. */
+export async function apiRegister(
+  playwright: PlaywrightWorkerArgs["playwright"],
+  baseURL: string,
+  pseudo: string,
+  password = STRONG_PASSWORD,
+): Promise<APIRequestContext> {
+  const client = await apiClient(playwright, baseURL);
+  const res = await client.post("/api/auth/register", { multipart: { pseudo, password } });
+  expect(res.status()).toBe(201);
+  return client;
+}
+
+/** Creates a group through the API and returns its id and invite code. */
+export async function apiCreateGroup(client: APIRequestContext, name = "Test group") {
+  const res = await client.post("/api/groups", { data: { name } });
+  expect(res.status()).toBe(201);
+  const body = await res.json();
+  return { id: body.id as string, code: body.invite_code as string };
+}
+
+export async function apiJoin(client: APIRequestContext, code: string, displayName: string) {
+  return client.post(`/api/invites/${code}/join`, { data: { display_name: displayName } });
 }
