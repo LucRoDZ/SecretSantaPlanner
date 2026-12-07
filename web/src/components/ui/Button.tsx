@@ -33,7 +33,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           <span className="sr-only">{t("ui.loading")}</span>
         </>
       ) : null}
-      <span className={cn(loading && "opacity-70")}>{children}</span>
+      <span className={cn("inline-flex items-center gap-2", loading && "opacity-70")}>{children}</span>
     </button>
   );
 });
