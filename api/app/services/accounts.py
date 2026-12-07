@@ -15,8 +15,9 @@ from app.core.security import (
     revoke_other_sessions,
     verify_password,
 )
-from app.models import User, UserSession
+from app.models import GroupMember, User, UserSession
 from app.models.user import PSEUDO_PATTERN
+from app.services.access import lock_group
 from app.services.avatars import delete_avatar, save_avatar
 
 _DUMMY_HASH = hash_password("not-a-real-password")
@@ -105,10 +106,47 @@ def change_password(
     revoke_other_sessions(db, user, keep_token)
 
 
+def _leave_groups(db: Session, user: User) -> None:
+    """RG18: open group, the membership goes; drawn group, it stays (shown as deleted).
+    An administrator hands over to the oldest active member, else the group is deleted."""
+    group_ids = db.scalars(select(GroupMember.group_id).where(GroupMember.user_id == user.id)).all()
+    for group_id in group_ids:
+        group = lock_group(db, group_id)
+        if group is None:
+            continue
+        if group.status == "open":
+            db.execute(
+                delete(GroupMember).where(
+                    GroupMember.group_id == group.id, GroupMember.user_id == user.id
+                )
+            )
+            db.flush()
+            db.expire(group, ["members"])
+        if group.admin_id != user.id:
+            continue
+        heir = db.scalar(
+            select(GroupMember.user_id)
+            .join(User, User.id == GroupMember.user_id)
+            .where(
+                GroupMember.group_id == group.id,
+                GroupMember.user_id != user.id,
+                User.deleted_at.is_(None),
+            )
+            .order_by(GroupMember.joined_at)
+            .limit(1)
+        )
+        if heir is None:
+            db.delete(group)
+        else:
+            group.admin_id = heir
+        db.flush()
+
+
 def delete_account(db: Session, user: User, password: str) -> None:
     if not verify_password(user.password_hash, password):
         raise _wrong_password()
     old_avatar = user.avatar_path
+    _leave_groups(db, user)
     db.execute(delete(UserSession).where(UserSession.user_id == user.id))
     user.pseudo = DELETED_PREFIX + secrets.token_hex(4)
     user.password_hash = hash_password(secrets.token_urlsafe(32))
