@@ -7,6 +7,8 @@
 
 ## Phase 5 : Finitions (branche `phase-5-finitions`) : 6 tâches
 
+> Contrat, vagues, avancement : `docs/phase-5.md`.
+
 - [ ] **5.1 États et retours sur chaque action**
   - Fichiers : composants existants concernés, `docs/design-log.md` (checklist 19.6 par écran).
   - Comportement : chaque mutation a chargement, erreur précise (voix 19.3) et réussite (toast) ; aucun “Something went wrong”.
@@ -24,7 +26,7 @@
   - Comportement : axe sur chaque écran en clair et en sombre, navigation clavier complète des parcours, focus visible, contraste des jetons vérifié par un test unitaire.
   - Fin : `pnpm --dir web exec playwright test a11y` sans violation.
 
-- [ ] **5.4 Confidentialité (RGPD)**
+- [x] **5.4 Confidentialité (RGPD)** (5403639)
   - Fichiers : `web/src/app/(public)/privacy/page.tsx`, lien depuis S01, S02 et S14.
   - Comportement : données collectées, durée, suppression en un geste, aucune adresse e-mail.
   - Fin : `pnpm vitest run` vert et page accessible sans compte.
