@@ -48,3 +48,4 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 
 - P7.1 : une seule photo pour tous les en-têtes ; masque de fondu vers le blanc (pas de dégradé de couleur, la règle anti-slop reste).
 - P7.2 : vague 1 = primitives seules, pour que B, C, D construisent sur des signatures figées.
+- P7.3 : Outfit gardée ; si l'utilisateur ne l'aime pas sur captures, repli sur la grammaire de l'inventaire (`/opt/inventaire/docs/hig.md` : police du système, titre 34/41 700, corps 17/22, graisses 400/600).
