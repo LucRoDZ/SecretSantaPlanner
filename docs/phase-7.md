@@ -11,7 +11,7 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 | 2 | B Comptes, réglages, liste | 7.3 | worker | fait | 9293880 |
 | 2 | C Création, « prêt », QR | 7.4 | worker | fait | 3d8519e |
 | 2 | D Salle d'attente, tirage, révélation, jointure | 7.5 | worker | fait | a3998d5, b07764b, 1e85355 |
-| 3 | Accessibilité, déploiement | 7.6 | pilote | à faire | |
+| 3 | Accessibilité, déploiement | 7.6 | pilote | accessibilité faite ; déploiement après fusion | |
 
 ## Contrat
 
@@ -53,3 +53,4 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 - P7.5 : création en 2 étapes + écran « prêt » (la barre montre 3 segments, le 3e est l'écran « prêt ») ; libellé `groups.newSubmit` « Create the Secret Santa ».
 - P7.6 : composants morts retirés (`GiftTag`, `InviteShare`, `AdminMenu`, props `trailing`/`voice`) ; aperçu public avec date et budget (D42).
 - P7.7 : `a11y.spec` en clair seulement ; parcours clavier adapté aux étapes.
+- P7.8 : revue de clôture : 6 problèmes corrigés (double création pendant la navigation, cibles de 40 px, focus invisible du champ date, focus perdu à l'étape 2, « max »/« min » en dur, thème appliqué sur la révélation) ; code mort et 15 clés inutilisées retirés ; exception du champ date retirée du test clavier.
