@@ -103,6 +103,16 @@ export async function apiCreateGroup(client: APIRequestContext, name = "Test gro
   return { id: body.id as string, code: body.invite_code as string };
 }
 
+/** Creates a group through the creation steps (no budget) and returns its id from the "ready" URL. */
+export async function createGroupViaUi(page: Page, name: string): Promise<string> {
+  await page.goto("/groups/new");
+  await page.getByLabel(en.groupForm.nameLabel).fill(name);
+  await page.getByRole("button", { name: en.create.continue }).click();
+  await page.getByRole("button", { name: en.groups.newSubmit }).click();
+  await expect(page).toHaveURL(/\/groups\/[0-9a-f-]{36}\/invite$/);
+  return page.url().split("/").slice(-2)[0];
+}
+
 export async function apiJoin(client: APIRequestContext, code: string, displayName: string) {
   return client.post(`/api/invites/${code}/join`, { data: { display_name: displayName } });
 }

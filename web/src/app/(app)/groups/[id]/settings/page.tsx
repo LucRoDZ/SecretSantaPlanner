@@ -1,5 +1,6 @@
 "use client";
 
+import { Link2, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,6 +10,8 @@ import { RegenerateLinkSheet } from "@/components/group/RegenerateLinkSheet";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
 import { NavBar } from "@/components/ui/NavBar";
+import { PageTitle } from "@/components/ui/PageTitle";
+import { RowLink } from "@/components/ui/RowLink";
 import { useToast } from "@/components/ui/Toast";
 import { ApiError } from "@/lib/api";
 import { inviteUrl, useGroup, useUpdateGroup } from "@/lib/groups";
@@ -34,7 +37,7 @@ export default function GroupSettingsPage() {
     return (
       <AppShell>
         <div role="alert" className="flex flex-col items-start gap-4 pt-16">
-          <h1 className="font-voice text-large-title text-text">
+          <h1 className="text-large-title font-bold tracking-tight text-text">
             {notFound ? t("waitingRoom.notFoundTitle") : t("waitingRoom.loadFailed")}
           </h1>
           {notFound ? <p className="text-body text-text-2">{t("waitingRoom.notFoundBody")}</p> : null}
@@ -62,9 +65,10 @@ export default function GroupSettingsPage() {
   }
 
   return (
-    <AppShell theme={group.theme}>
-      <NavBar title={t("groupSettings.title")} back={{ href: `/groups/${id}` }} voice />
+    <AppShell>
+      <NavBar back={{ href: `/groups/${id}` }} />
       <div className="flex flex-col gap-8 pt-2">
+        <PageTitle>{t("groupSettings.title")}</PageTitle>
         <GroupForm
           initial={{
             name: group.name,
@@ -90,22 +94,22 @@ export default function GroupSettingsPage() {
         />
 
         {group.invite_code ? (
-          <section className="flex flex-col gap-3 px-4">
-            <h2 className="text-caption text-text-2">{t("groupSettings.inviteSection")}</h2>
-            <p className="break-all rounded-field bg-surface px-4 py-3 text-body text-text">
+          <section className="flex flex-col gap-3">
+            <h2 className="text-secondary text-text-2">{t("groupSettings.inviteSection")}</h2>
+            <p className="break-all rounded-field bg-surface-2 px-4 py-3 text-body text-text">
               {inviteUrl(group.invite_code)}
             </p>
-            <Button variant="secondary" onClick={() => setRegenerating(true)}>
-              {t("groupSettings.regenerate")}
-            </Button>
+            <RowLink
+              icon={Link2}
+              title={t("groupSettings.regenerate")}
+              onClick={() => setRegenerating(true)}
+            />
           </section>
         ) : null}
 
-        <section className="flex flex-col gap-3 px-4">
-          <h2 className="text-caption text-text-2">{t("groupSettings.dangerSection")}</h2>
-          <Button variant="danger" onClick={() => setDeleting(true)}>
-            {t("groupSettings.delete")}
-          </Button>
+        <section className="flex flex-col gap-3">
+          <h2 className="text-secondary text-text-2">{t("groupSettings.dangerSection")}</h2>
+          <RowLink icon={Trash2} title={t("groupSettings.delete")} onClick={() => setDeleting(true)} />
         </section>
       </div>
 
