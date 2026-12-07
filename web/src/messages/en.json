@@ -52,7 +52,8 @@
     "cropTitle": "Frame your photo",
     "cropDescription": "Drag and pinch to fit your face in the circle.",
     "cropZoom": "Zoom",
-    "cropConfirm": "Use this photo"
+    "cropConfirm": "Use this photo",
+    "photoPreviewAlt": "Your photo"
   },
   "password": {
     "strengthLabel": "Password strength",
