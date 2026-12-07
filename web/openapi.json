@@ -69,13 +69,13 @@
           "description": {
             "anyOf": [
               {
+                "maxLength": 280,
                 "type": "string"
               },
               {
                 "type": "null"
               }
             ],
-            "maxLength": 280,
             "title": "Description"
           },
           "exchange_date": {
@@ -365,13 +365,13 @@
           "description": {
             "anyOf": [
               {
+                "maxLength": 280,
                 "type": "string"
               },
               {
                 "type": "null"
               }
             ],
-            "maxLength": 280,
             "title": "Description"
           },
           "exchange_date": {
@@ -647,13 +647,13 @@
           "wishlist": {
             "anyOf": [
               {
+                "maxLength": 1000,
                 "type": "string"
               },
               {
                 "type": "null"
               }
             ],
-            "maxLength": 1000,
             "title": "Wishlist"
           }
         },
