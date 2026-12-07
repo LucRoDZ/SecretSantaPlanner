@@ -3,13 +3,11 @@ import { AvatarStack } from "@/components/ui/AvatarStack";
 import { Badge } from "@/components/ui/Badge";
 import { formatExchangeDate } from "@/lib/groups";
 import { t } from "@/lib/i18n";
+import { formatBudget } from "@/lib/money";
 import type { GroupSummary } from "@/lib/types";
 
 export function GroupCard({ group }: { group: GroupSummary }) {
-  const budget =
-    group.max_budget_euros === null
-      ? t("group.noBudget")
-      : t("group.budget", { amount: group.max_budget_euros });
+  const budget = formatBudget(group) ?? t("group.noBudget");
   return (
     <Link
       href={`/groups/${group.id}`}

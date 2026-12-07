@@ -66,28 +66,30 @@ describe("GroupForm", () => {
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
     expect(onSubmit).toHaveBeenCalledWith({
       name: "Cousins",
-      max_budget_euros: null,
+      budget_max: null,
       exchange_date: null,
       description: null,
       theme: "pine",
+      budget_min: null,
+      currency: "EUR",
     });
   });
 
   it("keeps slider and number field in sync and sends the amount and date", async () => {
-    const { onSubmit, user } = setup({ initial: { name: "Cousins", max_budget_euros: 20 } });
+    const { onSubmit, user } = setup({ initial: { name: "Cousins", budget_max: 20 } });
     fireEvent.change(screen.getByRole("slider"), { target: { value: "45" } });
     expect(screen.getByLabelText("Amount in euros")).toHaveValue(45);
     fireEvent.change(screen.getByLabelText("Exchange date"), { target: { value: "2026-12-24" } });
     await user.click(submitButton());
     await waitFor(() => expect(onSubmit).toHaveBeenCalled());
     expect(onSubmit.mock.calls[0][0]).toMatchObject({
-      max_budget_euros: 45,
+      budget_max: 45,
       exchange_date: "2026-12-24",
     });
   });
 
   it("the no-budget switch clears and restores the amount", async () => {
-    const { user } = setup({ initial: { name: "Cousins", max_budget_euros: 30 } });
+    const { user } = setup({ initial: { name: "Cousins", budget_max: 30 } });
     await user.click(screen.getByRole("switch", { name: "No budget" }));
     expect(screen.getByLabelText("Amount in euros")).toHaveValue(null);
     await user.click(screen.getByRole("switch", { name: "No budget" }));
@@ -95,7 +97,7 @@ describe("GroupForm", () => {
   });
 
   it("locks everything but name and message", () => {
-    setup({ lockedFields: true, initial: { name: "Cousins", max_budget_euros: 20 } });
+    setup({ lockedFields: true, initial: { name: "Cousins", budget_max: 20 } });
     expect(screen.getByLabelText("Group name")).toBeEnabled();
     expect(screen.getByLabelText("Message to the group")).toBeEnabled();
     expect(screen.getByLabelText("Amount in euros")).toBeDisabled();

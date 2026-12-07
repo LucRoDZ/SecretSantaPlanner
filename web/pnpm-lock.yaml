@@ -8,10 +8,7 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/public-sans':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/young-serif':
+      '@fontsource-variable/outfit':
         specifier: ^5.3.1
         version: 5.3.1
       '@hookform/resolvers':
@@ -210,11 +207,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource/public-sans@5.3.1':
-    resolution: {integrity: sha512-6aLgm0nsA6Te51Ej7WEa0GSKavf2o60g6pL+xCgywbbIu8uGCkCfC2VKeekFcBJQ8EWl2KGYdciQmYzKAHiJ7Q==}
-
-  '@fontsource/young-serif@5.3.1':
-    resolution: {integrity: sha512-Iw7FslB3GCn4MhW0+TeJR+MlI00xdo7lBE4lv9zhya+n7FHlSXNGyQ1R/fSflA2SgJt1q7tJbxqlL3R/lkrxwA==}
+  '@fontsource-variable/outfit@5.3.1':
+    resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
 
   '@hookform/resolvers@7.0.12':
     resolution: {integrity: sha512-2sEml326+/Ha5OuiqXQOfpTxIAx2Y+FDhvgoI9cbiNjb6aWqBkj0KWnhP0DHuj5VoG/WXtNabWjykknfLCIy5Q==}
@@ -3090,9 +3084,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fontsource/public-sans@5.3.1': {}
-
-  '@fontsource/young-serif@5.3.1': {}
+  '@fontsource-variable/outfit@5.3.1': {}
 
   '@hookform/resolvers@7.0.12(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
     dependencies:

@@ -66,6 +66,50 @@
       "GroupCreate": {
         "description": "R11 body (F10).",
         "properties": {
+          "budget_max": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Max"
+          },
+          "budget_min": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Min"
+          },
+          "currency": {
+            "default": "EUR",
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK",
+              "NOK",
+              "DKK",
+              "PLN"
+            ],
+            "title": "Currency",
+            "type": "string"
+          },
           "description": {
             "anyOf": [
               {
@@ -89,19 +133,6 @@
               }
             ],
             "title": "Exchange Date"
-          },
-          "max_budget_euros": {
-            "anyOf": [
-              {
-                "maximum": 1000.0,
-                "minimum": 1.0,
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Max Budget Euros"
           },
           "name": {
             "maxLength": 60,
@@ -129,6 +160,45 @@
       "GroupDetail": {
         "description": "R11, R12, R13, R17. members ordered by joined_at.\ninvite_code: admin only (None for others). my_wishlist: the caller's own wishlist.\nopened_count: admin only, once drawn (members with opened_at set), else None.\nhas_opened: the caller has opened their gift (R22 called once since the last draw).",
         "properties": {
+          "budget_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Max"
+          },
+          "budget_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Min"
+          },
+          "currency": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK",
+              "NOK",
+              "DKK",
+              "PLN"
+            ],
+            "title": "Currency",
+            "type": "string"
+          },
           "description": {
             "anyOf": [
               {
@@ -200,17 +270,6 @@
             "title": "Is Admin",
             "type": "boolean"
           },
-          "max_budget_euros": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Max Budget Euros"
-          },
           "members": {
             "items": {
               "$ref": "#/components/schemas/Member"
@@ -268,7 +327,9 @@
           "description",
           "status",
           "theme",
-          "max_budget_euros",
+          "budget_min",
+          "budget_max",
+          "currency",
           "exchange_date",
           "invite_code",
           "is_admin",
@@ -285,6 +346,45 @@
       "GroupSummary": {
         "description": "R10 item (F19). member_preview_avatars: the first 5 members by joined_at.",
         "properties": {
+          "budget_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Max"
+          },
+          "budget_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Min"
+          },
+          "currency": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK",
+              "NOK",
+              "DKK",
+              "PLN"
+            ],
+            "title": "Currency",
+            "type": "string"
+          },
           "exchange_date": {
             "anyOf": [
               {
@@ -305,17 +405,6 @@
           "is_admin": {
             "title": "Is Admin",
             "type": "boolean"
-          },
-          "max_budget_euros": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Max Budget Euros"
           },
           "member_count": {
             "title": "Member Count",
@@ -355,7 +444,9 @@
           "name",
           "status",
           "theme",
-          "max_budget_euros",
+          "budget_min",
+          "budget_max",
+          "currency",
           "exchange_date",
           "member_count",
           "member_preview_avatars",
@@ -365,8 +456,58 @@
         "type": "object"
       },
       "GroupUpdate": {
-        "description": "R13 body (F15). Only the fields sent are changed (model_fields_set); sending null clears\ndescription, max_budget_euros or exchange_date. name and theme cannot be null.",
+        "description": "R13 body (F15). Only the fields sent are changed (model_fields_set); sending null clears\ndescription, budget_min, budget_max or exchange_date. name, theme and currency cannot be null.\nbudget_min <= budget_max is checked on the merged values (422 on budget_min).",
         "properties": {
+          "budget_max": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Max"
+          },
+          "budget_min": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Min"
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "enum": [
+                  "EUR",
+                  "USD",
+                  "GBP",
+                  "CHF",
+                  "CAD",
+                  "AUD",
+                  "JPY",
+                  "SEK",
+                  "NOK",
+                  "DKK",
+                  "PLN"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currency"
+          },
           "description": {
             "anyOf": [
               {
@@ -390,19 +531,6 @@
               }
             ],
             "title": "Exchange Date"
-          },
-          "max_budget_euros": {
-            "anyOf": [
-              {
-                "maximum": 1000.0,
-                "minimum": 1.0,
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Max Budget Euros"
           },
           "name": {
             "anyOf": [
@@ -688,7 +816,7 @@
       "Reveal": {
         "description": "R22 response: only the caller's own receiver (RG12, RG17).",
         "properties": {
-          "max_budget_euros": {
+          "budget_max": {
             "anyOf": [
               {
                 "type": "integer"
@@ -697,7 +825,35 @@
                 "type": "null"
               }
             ],
-            "title": "Max Budget Euros"
+            "title": "Budget Max"
+          },
+          "budget_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budget Min"
+          },
+          "currency": {
+            "enum": [
+              "EUR",
+              "USD",
+              "GBP",
+              "CHF",
+              "CAD",
+              "AUD",
+              "JPY",
+              "SEK",
+              "NOK",
+              "DKK",
+              "PLN"
+            ],
+            "title": "Currency",
+            "type": "string"
           },
           "receiver": {
             "$ref": "#/components/schemas/RevealReceiver"
@@ -717,7 +873,9 @@
         "required": [
           "receiver",
           "receiver_wishlist",
-          "max_budget_euros"
+          "budget_min",
+          "budget_max",
+          "currency"
         ],
         "title": "Reveal",
         "type": "object"

@@ -49,9 +49,7 @@ def test_preview_avatars_limited_to_five(db: Session, client: TestClient) -> Non
 def test_create_group(db: Session, client: TestClient) -> None:
     user = make_user(db, "camille")
     act_as(client, db, user)
-    res = client.post(
-        "/api/groups", json={"name": "  Friends  ", "max_budget_euros": 30}, headers=CSRF
-    )
+    res = client.post("/api/groups", json={"name": "  Friends  ", "budget_max": 30}, headers=CSRF)
     assert res.status_code == 201
     body = res.json()
     assert body["name"] == "Friends"
@@ -77,8 +75,8 @@ def test_create_validation(db: Session, client: TestClient) -> None:
     for payload in (
         {"name": "a"},
         {"name": "a" * 61},
-        {"name": "ok", "max_budget_euros": 0},
-        {"name": "ok", "max_budget_euros": 1001},
+        {"name": "ok", "budget_max": 0},
+        {"name": "ok", "budget_max": 100001},
         {"name": "ok", "theme": "neon"},
         {"name": "ok", "description": "x" * 281},
     ):
@@ -152,13 +150,13 @@ def test_update_group(db: Session, client: TestClient) -> None:
     admin, _, _, group = _setup(db)
     act_as(client, db, admin)
     url = f"/api/groups/{group.id}"
-    res = client.patch(url, json={"max_budget_euros": 25, "theme": "pine"}, headers=CSRF)
+    res = client.patch(url, json={"budget_max": 25, "theme": "pine"}, headers=CSRF)
     assert res.status_code == 200
-    assert res.json()["max_budget_euros"] == 25
+    assert res.json()["budget_max"] == 25
     assert res.json()["theme"] == "pine"
     assert res.json()["name"] == "Office party"
-    res = client.patch(url, json={"max_budget_euros": None}, headers=CSRF)
-    assert res.json()["max_budget_euros"] is None
+    res = client.patch(url, json={"budget_max": None}, headers=CSRF)
+    assert res.json()["budget_max"] is None
     assert res.json()["theme"] == "pine"
 
 
@@ -171,8 +169,8 @@ def test_update_validation(db: Session, client: TestClient) -> None:
         {"name": None},
         {"theme": None},
         {"theme": "neon"},
-        {"max_budget_euros": 0},
-        {"max_budget_euros": 1001},
+        {"budget_max": 0},
+        {"budget_max": 100001},
         {"description": "x" * 281},
     ):
         res = client.patch(url, json=payload, headers=CSRF)
@@ -182,7 +180,7 @@ def test_update_validation(db: Session, client: TestClient) -> None:
 
 def test_update_drawn_group(db: Session, client: TestClient) -> None:
     admin = make_user(db)
-    group = make_group(db, admin, [make_user(db)], status="drawn", max_budget_euros=20)
+    group = make_group(db, admin, [make_user(db)], status="drawn", budget_max=20)
     db.commit()
     act_as(client, db, admin)
     url = f"/api/groups/{group.id}"
@@ -190,7 +188,7 @@ def test_update_drawn_group(db: Session, client: TestClient) -> None:
     assert res.status_code == 200
     assert res.json()["name"] == "Renamed"
     assert res.json()["description"] == "Bring snacks"
-    res = client.patch(url, json={"max_budget_euros": 50}, headers=CSRF)
+    res = client.patch(url, json={"budget_max": 50}, headers=CSRF)
     assert res.status_code == 409
     assert res.json()["error"]["code"] == "GROUP_LOCKED"
     res = client.patch(url, json={"name": "Again", "theme": "pine"}, headers=CSRF)
@@ -221,3 +219,43 @@ def test_regenerate_invite(db: Session, client: TestClient) -> None:
     assert fresh is not None
     assert fresh.invite_code == new
     assert db.scalar(select(Group).where(Group.invite_code == old)) is None
+
+
+def test_budget_range_and_currency(client: TestClient, db: Session) -> None:
+    user = make_user(db)
+    act_as(client, db, user)
+    res = client.post(
+        "/api/groups",
+        json={"name": "Yen", "budget_min": 2000, "budget_max": 5000, "currency": "JPY"},
+        headers=CSRF,
+    )
+    assert res.status_code == 201
+    body = res.json()
+    assert (body["budget_min"], body["budget_max"], body["currency"]) == (2000, 5000, "JPY")
+
+    url = f"/api/groups/{body['id']}"
+    res = client.patch(url, json={"budget_min": 6000}, headers=CSRF)
+    assert res.status_code == 422
+    assert res.json()["error"]["fields"][0]["field"] == "budget_min"
+    res = client.patch(url, json={"currency": None}, headers=CSRF)
+    assert res.status_code == 422
+    res = client.patch(url, json={"budget_max": None, "currency": "USD"}, headers=CSRF)
+    assert res.status_code == 200
+    assert (res.json()["budget_max"], res.json()["currency"]) == (None, "USD")
+
+
+def test_budget_min_above_max_and_unknown_currency_refused(client: TestClient, db: Session) -> None:
+    act_as(client, db, make_user(db))
+    for body in (
+        {"name": "ok", "budget_min": 50, "budget_max": 10},
+        {"name": "ok", "currency": "XYZ"},
+    ):
+        assert client.post("/api/groups", json=body, headers=CSRF).status_code == 422
+
+
+def test_currency_locked_after_draw(client: TestClient, db: Session) -> None:
+    admin = make_user(db)
+    group = make_group(db, admin, [make_user(db), make_user(db)], status="drawn")
+    act_as(client, db, admin)
+    res = client.patch(f"/api/groups/{group.id}", json={"currency": "USD"}, headers=CSRF)
+    assert res.status_code == 409

@@ -5,9 +5,42 @@
 > Phase terminée : `STOP: validation requise` seul sur la dernière ligne. Tout terminé : `ALL DONE` seul sur la dernière ligne.
 > Référentiel : `docs/cahier-des-charges.md` (IDs F, RG, S, R stables). Branche de base : `master`.
 
+## Phase 7 : Refonte (branche `phase-7-refonte`) : 6 tâches
+
+> Demande de l'utilisateur du 7 décembre 2026 (captures d'une app de référence). Contrat, vagues, avancement : `docs/phase-7.md`. Direction : `docs/design-log.md` section 7.
+
+- [ ] **7.1 Contrat (pilote)**
+  - Résultat : migration 0005 (`budget_min`, `budget_max`, `currency`), schémas et types, `lib/money.ts`, jetons blancs et Outfit, photo d'en-tête, textes « Wishlist ».
+  - Fin : API et web verts, `pnpm gen:api` sans dérive.
+
+- [ ] **7.2 Primitives et coquille (cluster A)**
+  - Résultat : composants `ui/*` et `layout/*` restylés selon la section 7, nouveaux `Tile`, `RowLink`, `ChipGroup`, `StepProgress`, `PageTitle`, `HeroPhoto` ; accueil S01 refait.
+  - Fin : `pnpm vitest run src/components/ui src/components/layout` vert, `pnpm build` vert.
+
+- [ ] **7.3 Comptes, réglages, liste des groupes (cluster B)**
+  - Résultat : S02, S03, S14, S04, `/privacy`, erreurs, dans la nouvelle direction.
+  - Fin : `pnpm vitest run src/components/auth src/components/settings src/components/group/GroupCard src/components/group/GroupList` et `playwright test accounts` verts.
+
+- [ ] **7.4 Création en étapes, écran « prêt », QR code (cluster C)**
+  - Résultat : création en 3 étapes (nom et date ; budget : aucun, max, min ou les deux, montants rapides, devise ; création) puis écran « It's ready! » (`/groups/[id]/invite`) avec partage, copie et QR code ; réglages du groupe (S13) avec les mêmes champs.
+  - Fin : tests unitaires des étapes et du QR, `playwright test groups` vert.
+
+- [ ] **7.5 Salle d'attente, tirage, révélation, jointure (cluster D)**
+  - Résultat : S06/S06b, S07, S12, S08, S09 à S11 dans la nouvelle direction, sur fond blanc ; rangée « My wishlist ».
+  - Fin : `pnpm vitest run src/components/group src/components/reveal src/components/join` et `playwright test draw errors` verts.
+
+- [ ] **7.6 Accessibilité et déploiement (pilote)**
+  - Résultat : `a11y.spec` (clair seulement) vert, suite complète, revue, mise en production par `deploy/deploy.sh`.
+  - Fin : `scripts/smoke.sh https://santa.lucaszivan.app` vert ; captures à valider par l'utilisateur.
+
 ## Critères de fin de phase
 
-Toutes les phases sont archivées dans `docs/archive/`.
+Phases 1 à 6 archivées dans `docs/archive/`.
+
+### Phase 7
+- [ ] Fond blanc partout, plus de mode sombre (`contrast.test`, `a11y.spec`)
+- [ ] Création en étapes, budget min/max, devise, QR code (7.4)
+- [ ] Rendu fidèle à la direction de la section 7 (à valider par l'utilisateur sur captures)
 
 ## Décisions prises
 - D1 : branche de base `master` (pas `main`).
@@ -50,7 +83,7 @@ Toutes les phases sont archivées dans `docs/archive/`.
 - D37 : la page du groupe ne bascule vers `/reveal` que sur un passage open → drawn observé ; sinon bouton « Open my gift » (pas de boucle avec Retour).
 - D38 : le service worker ne met en cache que la page hors ligne et les icônes, en réseau d'abord ; `/api/*` et les pages ne passent jamais par le cache.
 - D39 : production sur le VPS (`/opt/apps/santa-planner`, stack `/opt/forge/stacks/santa-planner`), mise à jour par `deploy/deploy.sh` ; l'API ne croit `X-Forwarded-For` que du réseau `proxy`.
+- D40 : budget en unités entières de la devise du groupe, 1 à 100 000, min ≤ max ; devises EUR, USD, GBP, CHF, CAD, AUD, JPY, SEK, NOK, DKK, PLN ; `max_budget_euros` renommé `budget_max`.
+- D41 : refonte phase 7 : interface claire uniquement, Outfit, photo Pexels libre ; le choix du thème disparaît de l'interface (colonne conservée).
 
 ## Problèmes bloquants
-
-ALL DONE

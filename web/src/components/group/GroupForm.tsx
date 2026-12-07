@@ -15,7 +15,7 @@ import type { GroupCreate } from "@/lib/types";
 import { BUDGET_MAX, BUDGET_MIN, BudgetField } from "./BudgetField";
 import { ThemePicker } from "./ThemePicker";
 
-const FIELDS = ["name", "max_budget_euros", "exchange_date", "description", "theme"] as const;
+const FIELDS = ["name", "budget_max", "exchange_date", "description", "theme"] as const;
 type Field = (typeof FIELDS)[number];
 
 function buildSchema() {
@@ -25,7 +25,7 @@ function buildSchema() {
       .trim()
       .min(2, t("groupForm.nameInvalid"))
       .max(60, t("groupForm.nameInvalid")),
-    max_budget_euros: z
+    budget_max: z
       .number(t("groupForm.budgetInvalid"))
       .int(t("groupForm.budgetInvalid"))
       .min(BUDGET_MIN, t("groupForm.budgetInvalid"))
@@ -64,7 +64,7 @@ export function GroupForm({ initial, lockedFields = false, submitLabel, onSubmit
     resolver: zodResolver(schema),
     defaultValues: {
       name: initial?.name ?? "",
-      max_budget_euros: initial?.max_budget_euros === undefined ? null : initial.max_budget_euros,
+      budget_max: initial?.budget_max === undefined ? null : initial.budget_max,
       exchange_date: initial?.exchange_date ?? "",
       description: initial?.description ?? "",
       theme: initial?.theme ?? "red",
@@ -78,10 +78,13 @@ export function GroupForm({ initial, lockedFields = false, submitLabel, onSubmit
     try {
       await onSubmit({
         name: values.name,
-        max_budget_euros: values.max_budget_euros,
+        budget_max: values.budget_max,
         exchange_date: values.exchange_date === "" ? null : values.exchange_date,
         description: values.description.trim() === "" ? null : values.description.trim(),
         theme: values.theme,
+        // Phase 7 contract: kept as given until the stepper (cluster B) edits them.
+        budget_min: initial?.budget_min ?? null,
+        currency: initial?.currency ?? "EUR",
       });
     } catch (error) {
       if (error instanceof ApiError) {
@@ -114,13 +117,13 @@ export function GroupForm({ initial, lockedFields = false, submitLabel, onSubmit
         />
         <Controller
           control={control}
-          name="max_budget_euros"
+          name="budget_max"
           render={({ field }) => (
             <BudgetField
               value={field.value}
               onChange={field.onChange}
               disabled={lockedFields}
-              error={errors.max_budget_euros?.message}
+              error={errors.budget_max?.message}
             />
           )}
         />

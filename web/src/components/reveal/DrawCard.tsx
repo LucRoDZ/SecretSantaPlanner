@@ -6,6 +6,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { GiftTag } from "@/components/ui/GiftTag";
 import { t } from "@/lib/i18n";
+import { formatBudget } from "@/lib/money";
 import type { Reveal } from "@/lib/types";
 
 export interface DrawCardProps {
@@ -16,7 +17,8 @@ export interface DrawCardProps {
 /** S11: the receiver, their budget and gift ideas. The card turns over unless motion is reduced. */
 export function DrawCard({ reveal, onDone }: DrawCardProps) {
   const reduced = useReducedMotion() ?? false;
-  const { receiver, receiver_wishlist: wishlist, max_budget_euros: budget } = reveal;
+  const { receiver, receiver_wishlist: wishlist } = reveal;
+  const budget = formatBudget(reveal);
   const name = receiver.is_deleted ? t("common.deletedUser") : receiver.display_name;
   const ideas = wishlist?.trim() ? wishlist : null;
   // The gift button that had focus is gone: move focus to the name so it is announced.
@@ -40,7 +42,7 @@ export function DrawCard({ reveal, onDone }: DrawCardProps) {
           {name}
         </h2>
         <p className="text-body font-semibold text-accent">
-          {budget === null ? t("group.noBudget") : t("group.budget", { amount: budget })}
+          {budget === null ? t("group.noBudget") : budget}
         </p>
       </div>
       </GiftTag>

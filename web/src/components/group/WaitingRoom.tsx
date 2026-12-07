@@ -11,6 +11,7 @@ import { NavBar } from "@/components/ui/NavBar";
 import { ApiError } from "@/lib/api";
 import { formatExchangeDate, useGroup } from "@/lib/groups";
 import { t } from "@/lib/i18n";
+import { formatBudget } from "@/lib/money";
 import { useMe } from "@/lib/session";
 import type { Member } from "@/lib/types";
 import { AdminMenu } from "./AdminMenu";
@@ -89,9 +90,7 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
   const open = group.status === "open";
   const drawn = group.status === "drawn";
   const info = [
-    group.max_budget_euros !== null
-      ? t("group.budget", { amount: group.max_budget_euros })
-      : t("group.noBudget"),
+    formatBudget(group) ?? t("group.noBudget"),
     group.exchange_date
       ? t("waitingRoom.exchangeOn", { date: formatExchangeDate(group.exchange_date) })
       : t("waitingRoom.noDate"),

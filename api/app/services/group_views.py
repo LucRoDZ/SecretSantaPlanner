@@ -36,7 +36,9 @@ def group_summary(group: Group, user: User) -> GroupSummary:
         name=group.name,
         status=group.status,  # type: ignore[arg-type]
         theme=group.theme,  # type: ignore[arg-type]
-        max_budget_euros=group.max_budget_euros,
+        budget_min=group.budget_min,
+        budget_max=group.budget_max,
+        currency=group.currency,  # type: ignore[arg-type]
         exchange_date=group.exchange_date,
         member_count=len(group.members),
         member_preview_avatars=[
@@ -61,7 +63,9 @@ def group_detail(db: Session, group: Group, user: User) -> GroupDetail:
         description=group.description,
         status=group.status,  # type: ignore[arg-type]
         theme=group.theme,  # type: ignore[arg-type]
-        max_budget_euros=group.max_budget_euros,
+        budget_min=group.budget_min,
+        budget_max=group.budget_max,
+        currency=group.currency,  # type: ignore[arg-type]
         exchange_date=group.exchange_date,
         invite_code=group.invite_code if is_admin else None,
         is_admin=is_admin,

@@ -69,7 +69,9 @@ export default function GroupSettingsPage() {
           initial={{
             name: group.name,
             description: group.description,
-            max_budget_euros: group.max_budget_euros,
+            budget_min: group.budget_min,
+            budget_max: group.budget_max,
+            currency: group.currency,
             exchange_date: group.exchange_date,
             theme: group.theme,
           }}
