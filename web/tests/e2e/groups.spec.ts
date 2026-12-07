@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { en, logIn, register, STRONG_PASSWORD, uniquePseudo } from "./helpers";
+import { createGroupViaUi, en, logIn, register, STRONG_PASSWORD, uniquePseudo } from "./helpers";
 
 async function newUser(browser: Browser, prefix: string) {
   const page = await (await browser.newContext()).newPage();
@@ -28,13 +28,12 @@ function participants(page: Page) {
 }
 
 test("groups: create, invite, join, leave, remove, regenerate, privacy", async ({ browser }) => {
-  // A creates a group and lands in its waiting room as organiser.
+  // A creates a group through the steps, lands on the "ready" screen, then in the waiting room.
   const a = await newUser(browser, "ga");
-  await a.page.getByLabel(en.groups.newGroup).click();
-  await a.page.getByLabel(en.groupForm.nameLabel).fill("Flat 4B");
-  await a.page.getByRole("button", { name: en.groups.newSubmit }).click();
-  await expect(a.page).toHaveURL(/\/groups\/[0-9a-f-]{36}$/);
-  const groupId = a.page.url().split("/").pop()!;
+  const groupId = await createGroupViaUi(a.page, "Flat 4B");
+  await expect(a.page.getByRole("heading", { name: en.invite.title })).toBeVisible();
+  await a.page.getByRole("link", { name: en.invite.seeGroup }).click();
+  await expect(a.page).toHaveURL(new RegExp(`/groups/${groupId}$`));
   await expect(a.page.getByRole("heading", { name: "Flat 4B" })).toBeVisible();
   const code = await inviteCode(a.page, groupId);
 
