@@ -85,3 +85,6 @@ Rayons : `--radius-field: 10px` (`rounded-field`), `--radius-button: 14px` (`rou
 (Une ligne par écart ou décision, au fil des phases.)
 
 - Tous écrans, sombre : texte des boutons pleins en noir sur l'accent (#FF453A, #3DDC84, #AEAEB2), car le blanc n'atteint pas 4,5 (environ 3,6 sur #FF453A). Écart assumé avec l'usage iOS, au profit de l'AA (cahier, principe 5).
+- S01 : grand titre en Young Serif à 40 px / interlignage 1,1 (au lieu de 34 px / 1,3) : c'est le seul titre de l'écran et l'accroche de l'appli ; 1,3 est la règle du texte courant, pas des titres de deux lignes.
+- S01 : « To: ? » de l'illustration en Young Serif : il fait partie du dessin (écriture sur l'étiquette), pas du texte de l'interface ; la règle « une seule voix par écran » vaut pour le texte d'interface. Même exception pour le nom écrit sur l'étiquette de S11.
+- S01 : actions dans l'ActionBar translucide (direction 3 retenue).

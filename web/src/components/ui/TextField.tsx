@@ -8,10 +8,12 @@ export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
   hint?: string;
+  /** Extra classes for the input itself (e.g. room for a trailing button). */
+  inputClassName?: string;
 }
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
-  { label, error, hint, className, id, placeholder, ...rest },
+  { label, error, hint, className, inputClassName, id, placeholder, ...rest },
   ref,
 ) {
   const autoId = useId();
@@ -37,6 +39,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
             "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent",
             "disabled:cursor-not-allowed disabled:opacity-40",
             error ? "border-danger" : "border-separator",
+            inputClassName,
           )}
           {...rest}
         />

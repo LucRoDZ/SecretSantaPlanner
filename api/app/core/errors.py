@@ -31,7 +31,10 @@ def error_body(
 def internal_error_response() -> JSONResponse:
     return JSONResponse(
         status_code=500,
-        content=error_body("INTERNAL_ERROR", "Something went wrong on our side. Try again soon."),
+        content=error_body(
+            "INTERNAL_ERROR",
+            "That did not work, and the fault is ours. Give it another try in a moment.",
+        ),
     )
 
 
@@ -62,7 +65,10 @@ async def _http_error(_: Request, exc: Exception) -> JSONResponse:
     elif exc.status_code == 405:
         code, message = "METHOD_NOT_ALLOWED", "That action isn't available here."
     else:
-        code, message = "HTTP_ERROR", "That request didn't work."
+        code, message = (
+            "HTTP_ERROR",
+            f"The server refused this request (HTTP {exc.status_code}). Check it and try again.",
+        )
     return JSONResponse(
         status_code=exc.status_code, content=error_body(code, message), headers=exc.headers
     )

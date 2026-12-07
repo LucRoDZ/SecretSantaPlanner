@@ -16,7 +16,12 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
     return (
       <div className="w-full">
         <div className="relative">
-          <TextField ref={ref} {...rest} type={visible ? "text" : "password"} />
+          <TextField
+            ref={ref}
+            {...rest}
+            inputClassName="pr-12"
+            type={visible ? "text" : "password"}
+          />
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}

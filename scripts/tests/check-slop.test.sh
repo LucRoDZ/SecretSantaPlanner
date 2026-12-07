@@ -46,6 +46,9 @@ expect_fail content web/src/app/page.ts:1:
 expect_fail emoji web/src/components/A.tsx:1:
 expect_fail jsx-text web/src/components/A.tsx:2:
 expect_fail attr-text web/src/components/A.tsx:2:
+expect_fail jsx-multiline web/src/components/A.tsx:3:
+expect_fail jsx-literal web/src/components/A.tsx:2:
+expect_fail attr-prop web/src/components/A.tsx:2:
 
 # Clean fixture must pass.
 mkdir -p "$TMP/clean"

@@ -40,7 +40,12 @@ scan() {
     targets+=("$f")
   done
   if [[ ${#targets[@]} -eq 0 ]]; then return 0; fi
-  local hit file rest line text
+  report_hits "$rule" < <(grep -HnP -e "$re" -- "${targets[@]}" || true)
+}
+
+# report_hits <rule>: reads "file:line:text" hits on stdin and prints the allowed-filtered ones.
+report_hits() {
+  local rule="$1" hit file rest line text
   while IFS= read -r hit; do
     file="${hit%%:*}"
     rest="${hit#*:}"
@@ -50,7 +55,7 @@ scan() {
     text="$(echo "$text" | sed -E 's/^[[:space:]]+//' | cut -c1-100)"
     echo "$file:$line: $rule : $text"
     FOUND=1
-  done < <(grep -HnP -e "$re" -- "${targets[@]}" || true)
+  done
 }
 
 # 1. Gradient text.
@@ -93,9 +98,33 @@ rule_jsx_text() {
   scan jsx-text '(?<![=\-])>\s*(?=[^<>{}]*[A-Za-z])[^<>{}\s][^<>{}]*[^<>{}\s]\s*<' '\.tsx$' ""
 }
 
-# 8b. Hard-coded text in accessibility and UI attributes.
+# 8b. Hard-coded text in accessibility attributes and in the text props of our primitives,
+#     written as "..." / '...' or as {"..."} / {'...'}.
 rule_attr_text() {
-  scan attr-text "\\b(aria-label|placeholder|title|alt)=(\"[^\"]*[A-Za-z][^\"]*\"|'[^']*[A-Za-z][^']*')" '\.tsx$' ""
+  scan attr-text "\\b(aria-label|placeholder|title|alt|label|confirmLabel|consequence|description)=(\"[^\"]*[A-Za-z][^\"]*\"|'[^']*[A-Za-z][^']*'|\\{\\s*([\"'])[^\"']*[A-Za-z][^\"']*\\3\\s*\\})" '\.tsx$' ""
+}
+
+# 8c. String literals rendered as JSX children: >{"Delete group"}<.
+rule_jsx_literal() {
+  scan jsx-literal "(?<![=\\w])\\{\\s*([\"'\x60])[^\"'\x60]*[A-Za-z][^\"'\x60]*\\1\\s*\\}" '\.tsx$' ""
+}
+
+# 8d. JSX text alone on its line (Prettier puts it there when the tag has props):
+#     a line of plain words right after a line that ends an opening tag.
+rule_jsx_text_multiline() {
+  local f files=()
+  for f in "${FILES[@]}"; do [[ "$f" =~ \.tsx$ ]] && files+=("$f"); done
+  if [[ ${#files[@]} -eq 0 ]]; then return 0; fi
+  report_hits jsx-text < <(perl -ne '
+    if (/\S/) {
+      if (defined $prev && $prev =~ /(?<![=\-])>\s*$/ && $prev !~ /^\s*(\/\/|\*)/
+          && /^\s*[A-Za-z][^<>{}=;()\[\]`"]*$/ && /[A-Za-z]{2}/) {
+        print "$ARGV:$.:$_";
+      }
+      $prev = $_;
+    }
+    if (eof) { close ARGV; undef $prev; }
+  ' -- "${files[@]}")
 }
 
 collect_files
@@ -108,6 +137,8 @@ if [[ ${#FILES[@]} -gt 0 ]]; then
   rule_content
   rule_emoji
   rule_jsx_text
+  rule_jsx_text_multiline
+  rule_jsx_literal
   rule_attr_text
 fi
 

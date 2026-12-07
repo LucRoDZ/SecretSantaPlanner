@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeIllustration } from "@/components/brand/HomeIllustration";
 import { Logo } from "@/components/brand/Logo";
+import { ActionBar } from "@/components/ui/ActionBar";
 import { buttonClasses } from "@/components/ui/buttonClasses";
 import { t } from "@/lib/i18n";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col px-4 pt-6">
+    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col px-4 pt-6 pb-40">
       <Logo />
       <h1 className="font-voice mt-10 text-[40px] leading-[1.1]">
         <span className="block">{t("home.titleLine1")}</span>
@@ -21,14 +22,14 @@ export default function HomePage() {
       <div className="mt-8 flex flex-1 items-start">
         <HomeIllustration />
       </div>
-      <div className="flex flex-col gap-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <ActionBar>
         <Link href="/register" className={buttonClasses("primary")}>
           {t("home.createAccount")}
         </Link>
         <Link href="/login" className={buttonClasses("secondary")}>
           {t("home.logIn")}
         </Link>
-      </div>
+      </ActionBar>
     </main>
   );
 }

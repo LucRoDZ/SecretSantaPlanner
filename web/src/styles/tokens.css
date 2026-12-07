@@ -1,5 +1,8 @@
 @theme {
   --color-*: initial;
+  /* Kept for the switch thumb and the sheet backdrop, which stay the same in both schemes. */
+  --color-white: #ffffff;
+  --color-black: #000000;
 
   --color-bg: #f2f2f7;
   --color-surface: #ffffff;
