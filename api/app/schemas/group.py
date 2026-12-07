@@ -23,14 +23,12 @@ def _blank_to_none(value: object) -> object:
 GroupName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=60)]
 DisplayName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=30)]
 Description = Annotated[
-    str | None,
+    Annotated[str, StringConstraints(strip_whitespace=True, max_length=280)] | None,
     BeforeValidator(_blank_to_none),
-    StringConstraints(strip_whitespace=True, max_length=280),
 ]
 Wishlist = Annotated[
-    str | None,
+    Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None,
     BeforeValidator(_blank_to_none),
-    StringConstraints(strip_whitespace=True, max_length=1000),
 ]
 Budget = Annotated[int | None, Field(ge=1, le=1000)]
 
