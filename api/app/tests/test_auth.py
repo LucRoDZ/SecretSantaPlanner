@@ -75,6 +75,7 @@ def test_register_invalid_pseudo(client: TestClient) -> None:
         res = register(client, pseudo=pseudo)
         assert res.status_code == 422
         assert res.json()["error"]["code"] == "INVALID_PSEUDO"
+        assert res.json()["error"]["fields"][0]["field"] == "pseudo"
 
 
 def test_register_weak_password(client: TestClient) -> None:

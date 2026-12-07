@@ -12,11 +12,18 @@ logger = logging.getLogger("app.errors")
 
 
 class AppError(Exception):
-    def __init__(self, status_code: int, code: str, message: str) -> None:
+    def __init__(
+        self,
+        status_code: int,
+        code: str,
+        message: str,
+        fields: list[dict[str, str]] | None = None,
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.code = code
         self.message = message
+        self.fields = fields
 
 
 def error_body(
@@ -40,7 +47,9 @@ def internal_error_response() -> JSONResponse:
 
 async def _app_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, AppError)
-    return JSONResponse(status_code=exc.status_code, content=error_body(exc.code, exc.message))
+    return JSONResponse(
+        status_code=exc.status_code, content=error_body(exc.code, exc.message, exc.fields)
+    )
 
 
 async def _validation_error(_: Request, exc: Exception) -> JSONResponse:

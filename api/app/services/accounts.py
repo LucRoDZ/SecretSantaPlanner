@@ -36,6 +36,12 @@ def register(db: Session, pseudo: str, password: str, avatar_data: bytes | None)
             422,
             "INVALID_PSEUDO",
             "Use 3 to 20 letters, numbers, dots, dashes or underscores.",
+            fields=[
+                {
+                    "field": "pseudo",
+                    "message": "Use 3 to 20 letters, numbers, dots, dashes or underscores.",
+                }
+            ],
         )
     if db.scalar(select(User.id).where(User.pseudo == pseudo)) is not None:
         raise _taken()
