@@ -74,7 +74,7 @@
   - Tests : les six états de S08.
   - Fin : `pnpm vitest run src/components/join` vert.
 
-- [ ] **3.12 Bout en bout groupes**
+- [x] **3.12 Bout en bout groupes** (9582df4)
   - Fichiers : `web/tests/e2e/groups.spec.ts`.
   - Comportement : A crée un groupe ; B s'inscrit depuis le lien et revient sur le lien ; C rejoint ; B quitte puis rejoint ; A retire C ; A régénère le lien et l'ancien est refusé ; un non-membre reçoit 404 sur l'URL du groupe.
   - Fin : `pnpm --dir web exec playwright test groups` vert.

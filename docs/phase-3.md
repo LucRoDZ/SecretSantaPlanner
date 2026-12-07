@@ -13,7 +13,7 @@ Branche `phase-3-groupes` (depuis `master` après fusion de la PR #2). Tâches 3
 | 2 | D Salle d'attente et réglages | 3.9, 3.10 | worker | fait | dcb1ee4, a0a8812 |
 | 2 | E Jointure et erreurs (web) | 3.11 | worker | fait | 232b2db |
 | 2 | F RG18 groupes | 3.6 | worker | fait | d957926 |
-| 3 | G Bout en bout | 3.12 | pilote | à faire | |
+| 3 | G Bout en bout | 3.12 | pilote | fait | 9582df4 |
 
 ## Contrat (figé pour la phase)
 
