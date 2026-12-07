@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BudgetField } from "@/components/group/BudgetField";
 import { AppShell } from "@/components/layout/AppShell";
 import { HeroPhoto } from "@/components/layout/HeroPhoto";
@@ -37,7 +37,13 @@ const STEP_OF_FIELD: Record<string, 1 | 2> = {
 export function CreateWizard({ onSubmit }: CreateWizardProps) {
   const { toast } = useToast();
   const sending = useRef(false);
+  const stepTwo = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<1 | 2>(1);
+  // The Continue button that had focus is gone: start step 2 on the chosen budget mode.
+  useEffect(() => {
+    if (step !== 2) return;
+    stepTwo.current?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]')?.focus();
+  }, [step]);
   const [busy, setBusy] = useState(false);
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
@@ -142,7 +148,7 @@ export function CreateWizard({ onSubmit }: CreateWizardProps) {
     <AppShell>
       <NavBar back={{ onClick: () => setStep(1) }} />
       <StepProgress step={2} total={3} />
-      <div className="mt-6 flex flex-col gap-8">
+      <div ref={stepTwo} className="mt-6 flex flex-col gap-8">
         <PageTitle sub={t("create.budgetSub")}>
           <span className="block">{t("create.budgetTitleLine1")}</span>
           <span className="block">{t("create.budgetTitleLine2")}</span>

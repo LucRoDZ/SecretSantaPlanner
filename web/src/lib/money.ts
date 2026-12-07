@@ -1,4 +1,5 @@
 import type { components } from "./api-types";
+import { t } from "./i18n";
 
 export type Currency = components["schemas"]["GroupDetail"]["currency"];
 
@@ -40,7 +41,7 @@ type Budgeted = { budget_min: number | null; budget_max: number | null; currency
 /** "€30 max", "€10 min", "€10–€30", or null without a budget. */
 export function formatBudget({ budget_min: min, budget_max: max, currency }: Budgeted): string | null {
   if (min !== null && max !== null) return `${formatAmount(min, currency)}–${formatAmount(max, currency)}`;
-  if (max !== null) return `${formatAmount(max, currency)} max`;
-  if (min !== null) return `${formatAmount(min, currency)} min`;
+  if (max !== null) return t("money.max", { amount: formatAmount(max, currency) });
+  if (min !== null) return t("money.min", { amount: formatAmount(min, currency) });
   return null;
 }

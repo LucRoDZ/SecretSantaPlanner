@@ -86,7 +86,7 @@ export default function RevealPage() {
     const cancelled = reveal.error instanceof ApiError && reveal.error.code === "GROUP_NOT_DRAWN";
     if (cancelled) {
       return (
-        <AppShell theme={group.theme} className="flex flex-col items-start gap-4 pt-16">
+        <AppShell className="flex flex-col items-start gap-4 pt-16">
           <p role="alert" className="text-body text-text">
             {t("reveal.cancelled")}
           </p>
@@ -102,7 +102,7 @@ export default function RevealPage() {
       );
     }
     return (
-      <AppShell theme={group.theme} className="flex flex-col items-start gap-4 pt-16">
+      <AppShell className="flex flex-col items-start gap-4 pt-16">
         <p role="alert" className="text-body text-text">
           {t("reveal.error")}
         </p>
@@ -114,7 +114,7 @@ export default function RevealPage() {
   const showCard = reveal.data && (alreadyOpened || (phase === "opening" && animationDone));
   if (showCard && reveal.data) {
     return (
-      <AppShell theme={group.theme}>
+      <AppShell>
         <DrawCard reveal={reveal.data} onDone={goBack} />
       </AppShell>
     );
@@ -131,13 +131,13 @@ export default function RevealPage() {
   }
 
   if (phase === "opening") {
-    return <GiftOpening theme={group.theme} onDone={() => setAnimationDone(true)} />;
+    return <GiftOpening onDone={() => setAnimationDone(true)} />;
   }
 
   return (
     <>
       <GiftScene
-      theme={group.theme}
+     
       onOpen={() => {
         if (started.current) return;
         started.current = true;

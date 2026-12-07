@@ -17,7 +17,7 @@ export function DateTile({ value, onChange, disabled, error }: DateTileProps) {
   const errorId = useId();
   return (
     <div className="flex flex-col gap-1">
-      <div className="relative rounded-tile bg-surface-2 p-4">
+      <div className="relative rounded-tile bg-surface-2 p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
         <span className="block text-secondary text-text-2">{t("groupForm.dateLabel")}</span>
         <span className="mt-1 block text-title font-semibold text-text">
           {value ? formatTileDate(value) : t("groupForm.dateEmpty")}
@@ -37,7 +37,7 @@ export function DateTile({ value, onChange, disabled, error }: DateTileProps) {
         <button
           type="button"
           onClick={() => onChange("")}
-          className="self-start px-2 py-2 text-secondary text-text-2 underline focus-visible:outline-2 focus-visible:outline-accent"
+          className="inline-flex min-h-11 items-center self-start px-2 text-secondary text-text-2 underline focus-visible:outline-2 focus-visible:outline-accent"
         >
           {t("groupForm.dateClear")}
         </button>

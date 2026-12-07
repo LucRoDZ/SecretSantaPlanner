@@ -128,10 +128,7 @@ test("keyboard only: register then create a group, focus always visible", async 
         el.focus(); // after keyboard navigation, programmatic focus still matches :focus-visible
         visible = focused.some((f, i) => f.shadow !== "none" && f.shadow !== resting[i]);
       }
-      // Chromium's native calendar button inside a date field is a tab stop whose focus ring the browser
-      // draws itself; the host input then reports no :focus at all.
-      const nativePicker = (el as HTMLInputElement).type === "date" && !el.matches(":focus");
-      return { visible: visible || nativePicker, tag: el.tagName, id: el.id };
+      return { visible, tag: el.tagName, id: el.id };
     });
     expect(result, `${step}: something has focus`).not.toBeNull();
     expect(result!.visible, `${step}: focus ring on ${JSON.stringify(result)}`).toBe(true);

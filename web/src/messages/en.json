@@ -74,8 +74,6 @@
   "settings": {
     "title": "Profile",
     "photoSection": "Photo",
-    "accountSection": "Account",
-    "pseudoRow": "Username",
     "pseudoLocked": "Usernames can't be changed for now.",
     "passwordRow": "Change password",
     "passwordTitle": "Change your password",
@@ -86,7 +84,6 @@
     "photoSaved": "Photo updated.",
     "logout": "Log out",
     "loggingOut": "Logging you out…",
-    "dangerSection": "Danger zone",
     "deleteRow": "Delete my account",
     "deleteTitle": "Delete your account?",
     "deleteConsequence": "Your photo, sessions and username go at once. In a group that has already drawn names, your name in that group and your wishlist stay, shown as \"Deleted user\", so nobody's gift falls through.",
@@ -108,7 +105,6 @@
     "loadError": "We could not load your groups. Check your connection and try again.",
     "retry": "Try again",
     "openGroup": "Open {name}",
-    "newTitle": "New Secret Santa",
     "newSubmit": "Create the Secret Santa",
     "createError": "We could not create the group. Give it another try in a moment."
   },
@@ -121,24 +117,12 @@
       "open": "Open",
       "drawn": "Drawn"
     },
-    "themes": {
-      "red": "Christmas red",
-      "pine": "Pine",
-      "graphite": "Graphite"
-    },
     "adminBadge": "Organiser",
     "you": "You",
-    "budget": "Up to €{amount}",
     "noBudget": "No budget",
     "memberCount": "{count} people",
     "memberCountOne": "Just you so far",
-    "invite": "Invite",
-    "tagTitle": "Your group's tag",
-    "tagBody": "Hand it out in your group chat. Anyone with the link can join until the draw.",
-    "linkCopied": "Link copied. Paste it in your group chat.",
-    "shareTitle": "Join {name} on Santa Planner",
     "back": "Back",
-    "copyLink": "Copy link",
     "daysToGo": "{count} days to go",
     "daysToGoOne": "1 day to go",
     "exchangeToday": "Exchange today"
@@ -149,9 +133,7 @@
     "dateLabel": "Exchange date",
     "dateEmpty": "Pick a date",
     "dateClear": "Clear the date",
-    "dateInvalid": "That date does not look right. Pick one from the calendar.",
     "descriptionLabel": "Message to the group",
-    "descriptionInvalid": "Keep the message under 280 characters.",
     "budgetLabel": "Budget per gift",
     "budgetNone": "No budget",
     "budgetMax": "A max",
@@ -167,7 +149,6 @@
     "quickAmounts": "Quick amounts",
     "currencyChip": "Currency: {currency}. Change",
     "currencyTitle": "Pick a currency",
-    "budgetInvalid": "Pick whole amounts between 1 and 100,000.",
     "lockedHint": "The draw is done. Only the name and the message can change now."
   },
   "join": {
@@ -336,5 +317,9 @@
     "copyFailed": "Copying did not work. Here is the link: {url}",
     "shareTitle": "Join {name} on Santa Planner",
     "seeGroup": "See the group"
+  },
+  "money": {
+    "max": "{amount} max",
+    "min": "{amount} min"
   }
 }
