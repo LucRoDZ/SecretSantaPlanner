@@ -88,7 +88,8 @@ class Member(BaseModel):
 class GroupDetail(BaseModel):
     """R11, R12, R13, R17. members ordered by joined_at.
     invite_code: admin only (None for others). my_wishlist: the caller's own wishlist.
-    opened_count: admin only, once drawn (filled in phase 4; None until then)."""
+    opened_count: admin only, once drawn (members with opened_at set), else None.
+    has_opened: the caller has opened their gift (R22 called once since the last draw)."""
 
     id: uuid.UUID
     name: str
@@ -103,6 +104,7 @@ class GroupDetail(BaseModel):
     my_wishlist: str | None
     drawn_at: datetime | None
     opened_count: int | None
+    has_opened: bool
     draw_cancelled_at: datetime | None
 
 
@@ -136,3 +138,21 @@ class MemberUpdate(BaseModel):
 
     display_name: DisplayName | None = None
     wishlist: Wishlist = None
+
+
+MIN_DRAW_MEMBERS = 3  # RG10
+
+
+class RevealReceiver(BaseModel):
+    user_id: uuid.UUID
+    display_name: str
+    avatar_url: str | None
+    is_deleted: bool
+
+
+class Reveal(BaseModel):
+    """R22 response: only the caller's own receiver (RG12, RG17)."""
+
+    receiver: RevealReceiver
+    receiver_wishlist: str | None
+    max_budget_euros: int | None

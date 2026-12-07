@@ -140,6 +140,49 @@ export interface paths {
         patch: operations["update_group_api_groups__group_id__patch"];
         trace?: never;
     };
+    "/api/groups/{group_id}/draw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Launch Draw
+         * @description R20 (F20, RG10-RG12): admin. Under lock_group: 409 GROUP_DRAWN if drawn,
+         *     409 NOT_ENOUGH_MEMBERS under 3 members; else assignments inserted, status drawn,
+         *     drawn_at now, opened_at of every member reset, in one transaction.
+         */
+        post: operations["launch_draw_api_groups__group_id__draw_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{group_id}/draw/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel Draw
+         * @description R21 (F25, RG15): admin. 409 GROUP_NOT_DRAWN if open. Assignments deleted, opened_at
+         *     reset, status open, drawn_at None, draw_cancelled_at now.
+         */
+        post: operations["cancel_draw_api_groups__group_id__draw_cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/groups/{group_id}/invite/regenerate": {
         parameters: {
             query?: never;
@@ -197,6 +240,27 @@ export interface paths {
          *     409 GROUP_DRAWN; 409 ADMIN_CANNOT_LEAVE (the admin targets themselves).
          */
         delete: operations["remove_member_api_groups__group_id__members__user_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{group_id}/reveal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reveal
+         * @description R22 (F22, F23): member. 409 GROUP_NOT_DRAWN if open. Returns the caller's receiver only;
+         *     sets the caller's opened_at the first time (idempotent afterwards).
+         */
+        post: operations["reveal_api_groups__group_id__reveal_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -372,7 +436,8 @@ export interface components {
          * GroupDetail
          * @description R11, R12, R13, R17. members ordered by joined_at.
          *     invite_code: admin only (None for others). my_wishlist: the caller's own wishlist.
-         *     opened_count: admin only, once drawn (filled in phase 4; None until then).
+         *     opened_count: admin only, once drawn (members with opened_at set), else None.
+         *     has_opened: the caller has opened their gift (R22 called once since the last draw).
          */
         GroupDetail: {
             /** Description */
@@ -383,6 +448,8 @@ export interface components {
             drawn_at: string | null;
             /** Exchange Date */
             exchange_date: string | null;
+            /** Has Opened */
+            has_opened: boolean;
             /**
              * Id
              * Format: uuid
@@ -563,6 +630,31 @@ export interface components {
             current_password: string;
             /** New Password */
             new_password: string;
+        };
+        /**
+         * Reveal
+         * @description R22 response: only the caller's own receiver (RG12, RG17).
+         */
+        Reveal: {
+            /** Max Budget Euros */
+            max_budget_euros: number | null;
+            receiver: components["schemas"]["RevealReceiver"];
+            /** Receiver Wishlist */
+            receiver_wishlist: string | null;
+        };
+        /** RevealReceiver */
+        RevealReceiver: {
+            /** Avatar Url */
+            avatar_url: string | null;
+            /** Display Name */
+            display_name: string;
+            /** Is Deleted */
+            is_deleted: boolean;
+            /**
+             * User Id
+             * Format: uuid
+             */
+            user_id: string;
         };
         /**
          * UserOut
@@ -853,6 +945,68 @@ export interface operations {
             };
         };
     };
+    launch_draw_api_groups__group_id__draw_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_draw_api_groups__group_id__draw_cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     regenerate_invite_api_groups__group_id__invite_regenerate_post: {
         parameters: {
             query?: never;
@@ -937,6 +1091,37 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reveal_api_groups__group_id__reveal_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Reveal"];
+                };
             };
             /** @description Validation Error */
             422: {

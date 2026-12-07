@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -13,10 +14,15 @@ import { t } from "@/lib/i18n";
 import { useMe } from "@/lib/session";
 import type { Member } from "@/lib/types";
 import { AdminMenu } from "./AdminMenu";
+import { CancelDrawSheet } from "./CancelDrawSheet";
+import { DrawCancelledBanner } from "./DrawCancelledBanner";
+import { DrawStatus } from "./DrawStatus";
 import { InviteShare } from "./InviteShare";
 import { LeaveGroupSheet } from "./LeaveGroupSheet";
+import { OpenProgress } from "./OpenProgress";
 import { ParticipantList } from "./ParticipantList";
 import { RemoveMemberSheet } from "./RemoveMemberSheet";
+import { StartDrawButton } from "./StartDrawButton";
 import { WishlistCard } from "./WishlistCard";
 
 function Skeleton() {
@@ -37,6 +43,25 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
   const router = useRouter();
   const [removing, setRemoving] = useState<Member | null>(null);
   const [leaving, setLeaving] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const reduce = useReducedMotion();
+  const lastStatus = useRef<string | undefined>(undefined);
+  const [switching, setSwitching] = useState(false);
+
+  // F21: when this screen sees the group go from open to drawn (polling, or the organiser's own
+  // launch), everyone who has not opened their gift is sent to the gift scene. Opening the page
+  // on an already drawn group does not redirect: Back from the gift scene must not loop.
+  const status = group?.status;
+  const hasOpened = group?.has_opened;
+  useEffect(() => {
+    if (status === undefined) return;
+    if (lastStatus.current === "open" && status === "drawn" && !hasOpened) {
+      setSwitching(true);
+      router.push(`/groups/${groupId}/reveal`);
+    }
+    if (status === "open") setSwitching(false);
+    lastStatus.current = status;
+  }, [status, hasOpened, router, groupId]);
 
   if (error && !group) {
     const gone = error instanceof ApiError && error.status === 404;
@@ -57,6 +82,7 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
   if (!group) return <Skeleton />;
 
   const open = group.status === "open";
+  const drawn = group.status === "drawn";
   const info = [
     group.max_budget_euros !== null
       ? t("group.budget", { amount: group.max_budget_euros })
@@ -85,6 +111,26 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
           ) : null}
         </div>
 
+        {open && group.draw_cancelled_at ? (
+          <DrawCancelledBanner groupId={group.id} cancelledAt={group.draw_cancelled_at} />
+        ) : null}
+
+        {drawn ? (
+          <>
+            <DrawStatus groupId={group.id} opened={group.has_opened} />
+            {group.is_admin && group.opened_count !== null ? (
+              <OpenProgress
+                opened={group.opened_count}
+                total={group.members.filter((m) => !m.is_deleted).length}
+              />
+            ) : null}
+          </>
+        ) : null}
+
+        {open && group.is_admin ? (
+          <StartDrawButton groupId={group.id} memberCount={group.members.length} />
+        ) : null}
+
         {open && group.members.length === 1 ? (
           <div className="flex flex-col items-start gap-1 px-4">
             <p className="font-voice text-title text-text">{t("waitingRoom.aloneTitle")}</p>
@@ -108,7 +154,30 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
             {t("waitingRoom.leave")}
           </Button>
         ) : null}
+
+        {group.is_admin && drawn ? (
+          <div className="px-4">
+            <Button variant="ghost" onClick={() => setCancelling(true)}>
+              {t("draw.cancel")}
+            </Button>
+          </div>
+        ) : null}
       </div>
+      <CancelDrawSheet groupId={group.id} open={cancelling} onOpenChange={setCancelling} />
+      <AnimatePresence>
+        {switching ? (
+          <motion.div
+            key="reveal-veil"
+            role="status"
+            className="fixed inset-0 z-40 flex items-center justify-center bg-bg/80"
+            initial={{ opacity: 0, y: reduce ? 0 : "100%" }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 300, damping: 30 }}
+          >
+            <p className="font-voice text-title text-text">{t("draw.transition")}</p>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
       <RemoveMemberSheet
         groupId={group.id}
         member={removing}

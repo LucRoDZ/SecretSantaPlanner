@@ -14,6 +14,8 @@ export type GroupCreate = S["GroupCreate"];
 export type GroupUpdate = S["GroupUpdate"];
 export type MemberUpdate = S["MemberUpdate"];
 export type JoinIn = S["JoinIn"];
+export type Reveal = S["Reveal"];
+export type RevealReceiver = S["RevealReceiver"];
 export type Theme = GroupSummary["theme"];
 export type GroupStatus = GroupSummary["status"];
 

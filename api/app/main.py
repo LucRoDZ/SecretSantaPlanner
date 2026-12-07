@@ -21,7 +21,7 @@ from app.core.errors import internal_error_response, register_error_handlers
 from app.core.logging import setup_logging
 from app.core.ratelimit import limiter
 from app.core.security import require_csrf
-from app.routers import auth, groups, invites, me, members
+from app.routers import auth, draw, groups, invites, me, members
 from app.services.avatars import MEDIA_PREFIX
 
 setup_logging(settings.log_level)
@@ -80,6 +80,7 @@ app.include_router(me.router)
 app.include_router(groups.router)
 app.include_router(members.router)
 app.include_router(invites.router)
+app.include_router(draw.router)
 
 # Avatars: random file names, served read-only from the volume (D8). Slim images lack
 # /etc/mime.types, so .webp would otherwise go out as application/octet-stream.

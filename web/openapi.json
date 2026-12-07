@@ -127,7 +127,7 @@
         "type": "object"
       },
       "GroupDetail": {
-        "description": "R11, R12, R13, R17. members ordered by joined_at.\ninvite_code: admin only (None for others). my_wishlist: the caller's own wishlist.\nopened_count: admin only, once drawn (filled in phase 4; None until then).",
+        "description": "R11, R12, R13, R17. members ordered by joined_at.\ninvite_code: admin only (None for others). my_wishlist: the caller's own wishlist.\nopened_count: admin only, once drawn (members with opened_at set), else None.\nhas_opened: the caller has opened their gift (R22 called once since the last draw).",
         "properties": {
           "description": {
             "anyOf": [
@@ -175,6 +175,10 @@
               }
             ],
             "title": "Exchange Date"
+          },
+          "has_opened": {
+            "title": "Has Opened",
+            "type": "boolean"
           },
           "id": {
             "format": "uuid",
@@ -272,6 +276,7 @@
           "my_wishlist",
           "drawn_at",
           "opened_count",
+          "has_opened",
           "draw_cancelled_at"
         ],
         "title": "GroupDetail",
@@ -680,6 +685,79 @@
         "title": "PasswordChangeIn",
         "type": "object"
       },
+      "Reveal": {
+        "description": "R22 response: only the caller's own receiver (RG12, RG17).",
+        "properties": {
+          "max_budget_euros": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Budget Euros"
+          },
+          "receiver": {
+            "$ref": "#/components/schemas/RevealReceiver"
+          },
+          "receiver_wishlist": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receiver Wishlist"
+          }
+        },
+        "required": [
+          "receiver",
+          "receiver_wishlist",
+          "max_budget_euros"
+        ],
+        "title": "Reveal",
+        "type": "object"
+      },
+      "RevealReceiver": {
+        "properties": {
+          "avatar_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatar Url"
+          },
+          "display_name": {
+            "title": "Display Name",
+            "type": "string"
+          },
+          "is_deleted": {
+            "title": "Is Deleted",
+            "type": "boolean"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "display_name",
+          "avatar_url",
+          "is_deleted"
+        ],
+        "title": "RevealReceiver",
+        "type": "object"
+      },
       "UserOut": {
         "description": "`User` of the spec (12.2).",
         "properties": {
@@ -1078,6 +1156,94 @@
         ]
       }
     },
+    "/api/groups/{group_id}/draw": {
+      "post": {
+        "description": "R20 (F20, RG10-RG12): admin. Under lock_group: 409 GROUP_DRAWN if drawn,\n409 NOT_ENOUGH_MEMBERS under 3 members; else assignments inserted, status drawn,\ndrawn_at now, opened_at of every member reset, in one transaction.",
+        "operationId": "launch_draw_api_groups__group_id__draw_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Launch Draw",
+        "tags": [
+          "draw"
+        ]
+      }
+    },
+    "/api/groups/{group_id}/draw/cancel": {
+      "post": {
+        "description": "R21 (F25, RG15): admin. 409 GROUP_NOT_DRAWN if open. Assignments deleted, opened_at\nreset, status open, drawn_at None, draw_cancelled_at now.",
+        "operationId": "cancel_draw_api_groups__group_id__draw_cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancel Draw",
+        "tags": [
+          "draw"
+        ]
+      }
+    },
     "/api/groups/{group_id}/invite/regenerate": {
       "post": {
         "description": "R15 (RG8): admin. The previous code stops working at once.",
@@ -1220,6 +1386,50 @@
         "summary": "Remove Member",
         "tags": [
           "members"
+        ]
+      }
+    },
+    "/api/groups/{group_id}/reveal": {
+      "post": {
+        "description": "R22 (F22, F23): member. 409 GROUP_NOT_DRAWN if open. Returns the caller's receiver only;\nsets the caller's opened_at the first time (idempotent afterwards).",
+        "operationId": "reveal_api_groups__group_id__reveal_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reveal"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Reveal",
+        "tags": [
+          "draw"
         ]
       }
     },
