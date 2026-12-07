@@ -62,6 +62,12 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
     throw new ApiError(response.status, code, message, fields);
   }
 
-  if (response.status === 204) return undefined as T;
-  return (await response.json()) as T;
+  // 204, or any success without a body (e.g. 200/201 with nothing to say).
+  const raw = await response.text();
+  if (!raw) return undefined as T;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    throw new ApiError(response.status, "INVALID_RESPONSE", t("errors.generic"));
+  }
 }

@@ -25,6 +25,9 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       ENVIRONMENT: ${ENVIRONMENT:-dev}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # Requests arrive through the web container's /api rewrite: trust its X-Forwarded-For so the
+      # per-IP rate limit sees the real client. The API port is only published on 127.0.0.1.
+      FORWARDED_ALLOW_IPS: "*"
     volumes:
       - avatars:/data/avatars
     ports:

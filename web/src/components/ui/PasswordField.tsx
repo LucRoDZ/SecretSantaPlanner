@@ -2,6 +2,7 @@
 
 import { Eye, EyeOff } from "lucide-react";
 import { forwardRef, useState, type ReactNode } from "react";
+import { cn } from "@/lib/cn";
 import { t } from "@/lib/i18n";
 import { TextField, type TextFieldProps } from "./TextField";
 
@@ -11,7 +12,7 @@ export interface PasswordFieldProps extends Omit<TextFieldProps, "type"> {
 }
 
 export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
-  function PasswordField({ strength, ...rest }, ref) {
+  function PasswordField({ strength, inputClassName, ...rest }, ref) {
     const [visible, setVisible] = useState(false);
     return (
       <div className="w-full">
@@ -19,7 +20,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
           <TextField
             ref={ref}
             {...rest}
-            inputClassName="pr-12"
+            inputClassName={cn("pr-12", inputClassName)}
             type={visible ? "text" : "password"}
           />
           <button

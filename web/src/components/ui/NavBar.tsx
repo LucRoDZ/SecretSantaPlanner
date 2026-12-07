@@ -15,18 +15,19 @@ export interface NavBarProps {
   className?: string;
 }
 
-const BAR_HEIGHT = 44;
-
 export function NavBar({ title, back, trailing, voice = false, className }: NavBarProps) {
   const sentinel = useRef<HTMLDivElement>(null);
+  const header = useRef<HTMLElement>(null);
   const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
     const node = sentinel.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
+    // The bar is 44 px plus the top safe area (notch): measure it rather than assume 44.
+    const barHeight = header.current?.offsetHeight ?? 44;
     const observer = new IntersectionObserver(
       ([entry]) => setCollapsed(!entry.isIntersecting),
-      { rootMargin: `-${BAR_HEIGHT}px 0px 0px 0px` },
+      { rootMargin: `-${barHeight}px 0px 0px 0px` },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -35,6 +36,7 @@ export function NavBar({ title, back, trailing, voice = false, className }: NavB
   return (
     <>
       <header
+        ref={header}
         data-collapsed={collapsed}
         className={cn(
           "fixed inset-x-0 top-0 z-30 bg-bg/80 backdrop-blur-xl pt-[env(safe-area-inset-top)]",

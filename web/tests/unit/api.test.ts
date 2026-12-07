@@ -56,4 +56,14 @@ describe("api", () => {
     expect(error.code).toBe("NETWORK_ERROR");
     expect(error.message).toBe("You seem to be offline. Check your connection and try again.");
   });
+
+  it("returns undefined for a success without a body, whatever the status", async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 200 }));
+    await expect(api("/api/x", { method: "POST" })).resolves.toBeUndefined();
+  });
+
+  it("turns an unreadable success body into an ApiError", async () => {
+    fetchMock.mockResolvedValue(new Response("<html>", { status: 200 }));
+    await expect(api("/api/x")).rejects.toMatchObject({ code: "INVALID_RESPONSE" });
+  });
 });

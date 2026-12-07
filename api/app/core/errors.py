@@ -47,7 +47,8 @@ async def _validation_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, RequestValidationError)
     fields = [
         {
-            "field": ".".join(str(p) for p in err["loc"] if p not in ("body", "query", "path")),
+            # loc[0] is the location (body, query, path...); the rest is the field path.
+            "field": ".".join(str(p) for p in err["loc"][1:]),
             "message": str(err["msg"]),
         }
         for err in exc.errors()
@@ -60,7 +61,15 @@ async def _validation_error(_: Request, exc: Exception) -> JSONResponse:
 
 async def _http_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, StarletteHTTPException)
-    if exc.status_code == 404:
+    detail = exc.detail
+    if isinstance(detail, dict) and isinstance(detail.get("code"), str):
+        # Raised as HTTPException(status, {"code": ..., "message": ...}): keep the documented code.
+        code, message = detail["code"], str(detail.get("message", ""))
+    elif exc.status_code == 401:
+        code, message = "NOT_AUTHENTICATED", "Log in to keep going."
+    elif exc.status_code == 403:
+        code, message = "FORBIDDEN", "That isn't something you can do here."
+    elif exc.status_code == 404:
         code, message = "NOT_FOUND", "We couldn't find that."
     elif exc.status_code == 405:
         code, message = "METHOD_NOT_ALLOWED", "That action isn't available here."

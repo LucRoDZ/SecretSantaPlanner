@@ -63,5 +63,14 @@ code=0
 "$SCRIPT" "$TMP/empty" >/dev/null || code=$?
 if [[ $code -eq 0 ]]; then report 0 no-web-src; else report 1 no-web-src "exit $code"; fi
 
+# A grep that cannot run (here: no PCRE support) must fail the check, not pass it silently.
+mkdir -p "$TMP/fakebin" "$TMP/broken"
+cp -r "$FIXTURES/clean/." "$TMP/broken/"
+printf '#!/bin/sh\necho "grep: invalid option -- P" >&2\nexit 2\n' > "$TMP/fakebin/grep"
+chmod +x "$TMP/fakebin/grep"
+code=0
+PATH="$TMP/fakebin:$PATH" "$SCRIPT" "$TMP/broken" >/dev/null 2>&1 || code=$?
+if [[ $code -eq 2 ]]; then report 0 broken-grep; else report 1 broken-grep "exit $code, expected 2"; fi
+
 echo "passed: $PASS, failed: $FAIL"
 [[ $FAIL -eq 0 ]]

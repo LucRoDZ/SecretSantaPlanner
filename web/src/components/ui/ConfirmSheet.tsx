@@ -51,7 +51,7 @@ export function ConfirmSheet({
       await onConfirm();
       onOpenChange(false);
     } catch (e) {
-      if (e instanceof Error) setError(e.message);
+      setError(e instanceof Error && e.message ? e.message : t("errors.generic"));
     } finally {
       busy.current = false;
       setLoading(false);
@@ -60,8 +60,14 @@ export function ConfirmSheet({
 
   const danger = tone === "danger";
 
+  // While the action runs, the sheet stays open: the user must see whether it worked.
+  function requestOpenChange(next: boolean) {
+    if (!next && busy.current) return;
+    onOpenChange(next);
+  }
+
   return (
-    <Sheet open={open} onOpenChange={onOpenChange} title={title} description={consequence}>
+    <Sheet open={open} onOpenChange={requestOpenChange} title={title} description={consequence}>
       <div className="flex flex-col gap-3">
         {danger ? <TriangleAlert aria-hidden className="size-6 text-danger" /> : null}
         {confirmText !== undefined ? (
@@ -91,7 +97,7 @@ export function ConfirmSheet({
         >
           {confirmLabel}
         </Button>
-        <Button variant="ghost" onClick={() => onOpenChange(false)}>
+        <Button variant="ghost" disabled={loading} onClick={() => requestOpenChange(false)}>
           {t("ui.cancel")}
         </Button>
       </div>

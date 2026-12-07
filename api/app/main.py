@@ -25,6 +25,8 @@ _SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 app = FastAPI(title="Secret Santa Planner", openapi_url="/api/openapi.json", docs_url="/api/docs")
 app.state.limiter = limiter
 register_error_handlers(app)
+# Added first so it sits inside request_context: its 429s get logged and carry X-Request-ID.
+app.add_middleware(SlowAPIMiddleware)
 
 
 @app.middleware("http")
@@ -51,9 +53,6 @@ async def request_context(
         },
     )
     return response
-
-
-app.add_middleware(SlowAPIMiddleware)
 
 
 @app.get("/api/health")

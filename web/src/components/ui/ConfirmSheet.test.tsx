@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { t } from "@/lib/i18n";
 import { ConfirmSheet } from "./ConfirmSheet";
 
 beforeAll(() => {
@@ -16,11 +17,15 @@ beforeAll(() => {
   })) as unknown as typeof window.matchMedia;
 });
 
-function setup(onConfirm: () => void | Promise<void>, confirmText?: string) {
+function setup(
+  onConfirm: () => void | Promise<void>,
+  confirmText?: string,
+  onOpenChange: (open: boolean) => void = () => {},
+) {
   render(
     <ConfirmSheet
       open
-      onOpenChange={() => {}}
+      onOpenChange={onOpenChange}
       title="Delete group"
       consequence="This cannot be undone."
       confirmLabel="Delete"
@@ -64,5 +69,23 @@ describe("ConfirmSheet", () => {
     setup(() => Promise.reject(new Error("Nope, try again")));
     await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
     expect((await screen.findByRole("alert")).textContent).toBe("Nope, try again");
+  });
+
+  it("falls back to the generic message when onConfirm rejects with a non-Error", async () => {
+    setup(() => Promise.reject("plain string"));
+    await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
+    expect((await screen.findByRole("alert")).textContent).toBe(t("errors.generic"));
+  });
+
+  it("cannot be dismissed while the action runs", async () => {
+    let resolve!: () => void;
+    const onOpenChange = vi.fn();
+    setup(() => new Promise<void>((r) => (resolve = r)), undefined, onOpenChange);
+    await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
+    await userEvent.keyboard("{Escape}");
+    expect(onOpenChange).not.toHaveBeenCalledWith(false);
+    resolve();
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
   });
 });

@@ -40,7 +40,15 @@ scan() {
     targets+=("$f")
   done
   if [[ ${#targets[@]} -eq 0 ]]; then return 0; fi
-  report_hits "$rule" < <(grep -HnP -e "$re" -- "${targets[@]}" || true)
+  local hits rc=0
+  hits="$(grep -HnP -e "$re" -- "${targets[@]}")" || rc=$?
+  # grep exits 1 for "no match" only; 2 means it could not run (no PCRE, bad pattern): fail loudly.
+  if [[ $rc -gt 1 ]]; then
+    echo "check-slop: grep failed (exit $rc) on rule $rule; GNU grep with -P is required" >&2
+    exit 2
+  fi
+  [[ -n "$hits" ]] && report_hits "$rule" <<<"$hits"
+  return 0
 }
 
 # report_hits <rule>: reads "file:line:text" hits on stdin and prints the allowed-filtered ones.
@@ -115,7 +123,8 @@ rule_jsx_text_multiline() {
   local f files=()
   for f in "${FILES[@]}"; do [[ "$f" =~ \.tsx$ ]] && files+=("$f"); done
   if [[ ${#files[@]} -eq 0 ]]; then return 0; fi
-  report_hits jsx-text < <(perl -ne '
+  local hits
+  hits="$(perl -ne '
     if (/\S/) {
       if (defined $prev && $prev =~ /(?<![=\-])>\s*$/ && $prev !~ /^\s*(\/\/|\*)/
           && /^\s*[A-Za-z][^<>{}=;()\[\]`"]*$/ && /[A-Za-z]{2}/) {
@@ -124,7 +133,9 @@ rule_jsx_text_multiline() {
       $prev = $_;
     }
     if (eof) { close ARGV; undef $prev; }
-  ' -- "${files[@]}")
+  ' -- "${files[@]}")" || { echo "check-slop: perl failed on rule jsx-text" >&2; exit 2; }
+  [[ -n "$hits" ]] && report_hits jsx-text <<<"$hits"
+  return 0
 }
 
 collect_files
