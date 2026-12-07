@@ -73,3 +73,8 @@
     --color-accent-soft: #2c2c2e;
   }
 }
+
+/* Recomputed on each themed element so the pressed shade follows its own accent. */
+[data-theme] {
+  --color-accent-pressed: color-mix(in srgb, var(--color-accent) 85%, black);
+}
