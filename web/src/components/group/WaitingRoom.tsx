@@ -1,15 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { NavBar } from "@/components/ui/NavBar";
 import { ApiError } from "@/lib/api";
 import { formatExchangeDate, useGroup } from "@/lib/groups";
 import { t } from "@/lib/i18n";
 import { useMe } from "@/lib/session";
+import type { Member } from "@/lib/types";
+import { AdminMenu } from "./AdminMenu";
 import { InviteShare } from "./InviteShare";
+import { LeaveGroupSheet } from "./LeaveGroupSheet";
 import { ParticipantList } from "./ParticipantList";
+import { RemoveMemberSheet } from "./RemoveMemberSheet";
 import { WishlistCard } from "./WishlistCard";
 
 function Skeleton() {
@@ -27,6 +34,9 @@ function Skeleton() {
 export function WaitingRoom({ groupId }: { groupId: string }) {
   const { data: group, error } = useGroup(groupId, { poll: true });
   const { data: me } = useMe();
+  const router = useRouter();
+  const [removing, setRemoving] = useState<Member | null>(null);
+  const [leaving, setLeaving] = useState(false);
 
   if (error && !group) {
     const gone = error instanceof ApiError && error.status === 404;
@@ -58,7 +68,12 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
 
   return (
     <AppShell theme={group.theme}>
-      <NavBar title={group.name} back={{ href: "/groups" }} voice />
+      <NavBar
+        title={group.name}
+        back={{ href: "/groups" }}
+        trailing={group.is_admin ? <AdminMenu groupId={group.id} /> : undefined}
+        voice
+      />
       <div className="flex flex-col gap-6">
         <div className="flex flex-col items-start gap-2 px-4">
           <Badge variant={open ? "open" : "drawn"}>
@@ -79,10 +94,38 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
 
         {group.invite_code ? <InviteShare code={group.invite_code} groupName={group.name} /> : null}
 
-        <ParticipantList members={group.members} meId={me?.id} />
+        <ParticipantList
+          members={group.members}
+          meId={me?.id}
+          canRemove={group.is_admin && open}
+          onRemove={setRemoving}
+        />
 
         <WishlistCard groupId={group.id} wishlist={group.my_wishlist} />
+
+        {!group.is_admin && open ? (
+          <Button variant="ghost" onClick={() => setLeaving(true)}>
+            {t("waitingRoom.leave")}
+          </Button>
+        ) : null}
       </div>
+      <RemoveMemberSheet
+        groupId={group.id}
+        member={removing}
+        onOpenChange={(next) => {
+          if (!next) setRemoving(null);
+        }}
+      />
+      {me ? (
+        <LeaveGroupSheet
+          groupId={group.id}
+          groupName={group.name}
+          meId={me.id}
+          open={leaving}
+          onOpenChange={setLeaving}
+          onLeft={() => router.push("/groups")}
+        />
+      ) : null}
     </AppShell>
   );
 }
