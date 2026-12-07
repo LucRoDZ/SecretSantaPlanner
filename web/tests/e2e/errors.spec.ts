@@ -110,10 +110,7 @@ test("double-clicking the draw confirmation draws once, with no error", async ({
   expect((await again.json()).error.code).toBe("GROUP_DRAWN");
 });
 
-test("an expired session sends the user to the login page with a notice", async ({
-  browser,
-  playwright,
-}) => {
+test("an expired session sends the user to the login page with a notice", async ({ browser }) => {
   const context = await browser.newContext();
   const page = await context.newPage();
   await register(page, uniquePseudo("xa"));
