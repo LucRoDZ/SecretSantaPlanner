@@ -1,4 +1,5 @@
 import logging
+import mimetypes
 import re
 import time
 import uuid
@@ -77,6 +78,8 @@ def health(db: Annotated[Session, Depends(get_db)]) -> JSONResponse:
 app.include_router(auth.router)
 app.include_router(me.router)
 
-# Avatars: random file names, served read-only from the volume (D8).
+# Avatars: random file names, served read-only from the volume (D8). Slim images lack
+# /etc/mime.types, so .webp would otherwise go out as application/octet-stream.
+mimetypes.add_type("image/webp", ".webp")
 Path(settings.avatar_dir).mkdir(parents=True, exist_ok=True)
 app.mount(MEDIA_PREFIX, StaticFiles(directory=settings.avatar_dir), name="avatars")
