@@ -6,6 +6,8 @@ from app.core.errors import AppError
 from app.core.ratelimit import limiter
 from app.main import app
 
+CSRF = {"X-Requested-With": "fetch"}
+
 
 class Payload(BaseModel):
     name: str
@@ -50,13 +52,13 @@ def test_unknown_route(client: TestClient) -> None:
 
 
 def test_method_not_allowed(client: TestClient) -> None:
-    response = client.post("/api/health")
+    response = client.post("/api/health", headers=CSRF)
     assert response.status_code == 405
     assert response.json()["error"]["code"] == "METHOD_NOT_ALLOWED"
 
 
 def test_validation_fields(client: TestClient) -> None:
-    response = client.post("/api/_test/validate", json={})
+    response = client.post("/api/_test/validate", json={}, headers=CSRF)
     assert response.status_code == 422
     error = response.json()["error"]
     assert error["code"] == "VALIDATION_ERROR"
@@ -112,6 +114,8 @@ def test_http_exception_keeps_documented_code(client: TestClient) -> None:
 
 
 def test_validation_keeps_fields_named_like_locations(client: TestClient) -> None:
-    response = client.post("/api/_test/validate", json={"name": "Camille", "path": "x"})
+    response = client.post(
+        "/api/_test/validate", json={"name": "Camille", "path": "x"}, headers=CSRF
+    )
     assert response.status_code == 422
     assert [f["field"] for f in response.json()["error"]["fields"]] == ["path"]

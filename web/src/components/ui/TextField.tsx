@@ -56,7 +56,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         </label>
       </div>
       {error ? (
-        <p id={errorId} className="mt-1 flex items-center gap-1 text-caption text-danger">
+        <p id={errorId} role="alert" className="mt-1 flex items-center gap-1 text-caption text-danger">
           <AlertCircle aria-hidden className="size-4 shrink-0" />
           <span>{error}</span>
         </p>

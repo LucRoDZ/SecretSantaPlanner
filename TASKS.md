@@ -5,67 +5,6 @@
 > Phase terminée : `STOP: validation requise` seul sur la dernière ligne. Tout terminé : `ALL DONE` seul sur la dernière ligne.
 > Référentiel : `docs/cahier-des-charges.md` (IDs F, RG, S, R stables). Branche de base : `master`.
 
-## Phase 2 : Comptes (branche `phase-2-comptes`) : 10 tâches
-
-- [ ] **2.1 Contrat comptes (pilote)**
-  - Résultat : migration `users` + `sessions` (section 11), schémas `User`, signatures R01–R07 qui renvoient 501, codes d'erreur, types web régénérés.
-  - Fichiers : `api/alembic/versions/0002_accounts.py`, `api/app/models/{user,session}.py`, `api/app/schemas/auth.py`, `api/app/routers/{auth,me}.py` (signatures), `web/src/lib/api-types.ts`.
-  - Tests : migration montée et descendue.
-  - Fin : `uv run alembic upgrade head && uv run alembic downgrade base && uv run alembic upgrade head` vert.
-
-- [ ] **2.2 Sécurité de base**
-  - Fichiers : `api/app/core/security.py`, `api/app/tests/test_security.py`.
-  - Comportement : Argon2id ; politique RG2 (≥ 10 caractères, zxcvbn ≥ 3, contexte = pseudo) ; jeton de 256 bits, SHA-256 en base, 30 jours fixes, session expirée supprimée à l'accès ; dépendance `current_user` (401 `NOT_AUTHENTICATED`) ; dépendance CSRF : méthode qui modifie sans `X-Requested-With` → 403 `CSRF_HEADER_MISSING` ; cookie `HttpOnly`, `SameSite=Lax`, `Secure` selon `COOKIE_SECURE`.
-  - Tests : hash/vérif, mots de passe refusés, jeton expiré, en-tête CSRF absent.
-  - Fin : `uv run pytest -q app/tests/test_security.py` vert.
-
-- [ ] **2.3 Service photos (RG3)**
-  - Fichiers : `api/app/services/avatars.py`, `api/app/tests/test_avatars.py`, fixtures d'images.
-  - Comportement : contenu réel vérifié par Pillow (JPEG/PNG/WebP), 5 Mo max, bombe de décompression refusée, recadrage carré centré, 256 px et 64 px en WebP, EXIF supprimé, nom aléatoire, stockage dans `AVATAR_DIR`, suppression de l'ancien fichier ; erreurs `INVALID_IMAGE` ; fichiers servis en `/api/media/avatars/<nom>.webp`.
-  - Tests : formats acceptés, faux PNG, 6 Mo, EXIF absent après conversion, tailles produites.
-  - Fin : `uv run pytest -q app/tests/test_avatars.py` vert.
-
-- [ ] **2.4 Routes R01–R04**
-  - Fichiers : `api/app/routers/auth.py`, `api/app/services/accounts.py`, `api/app/tests/test_auth.py`.
-  - Comportement : inscription multipart (RG1, RG2, RG3) puis session ouverte ; `PSEUDO_TAKEN` insensible à la casse ; connexion avec message générique `BAD_CREDENTIALS` ; 5 essais par minute et par IP → 429 `RATE_LIMITED` ; déconnexion révoque la session ; `last_login_at` mis à jour.
-  - Tests : cas nominaux, pseudo pris (casse), pseudo invalide, mot de passe faible, image invalide, limitation, cookie posé et effacé.
-  - Fin : `uv run pytest -q app/tests/test_auth.py` vert.
-
-- [ ] **2.5 Routes R05–R07**
-  - Fichiers : `api/app/routers/me.py`, `api/app/services/accounts.py` (fonctions `change_password`, `delete_account`), `api/app/tests/test_me.py`.
-  - Comportement : changer la photo ; changer le mot de passe (ancien requis, nouvelle politique, autres sessions révoquées) ; suppression avec mot de passe : sessions et photo supprimées, pseudo anonymisé `deleted-<8 hex>`, `deleted_at` posé (la partie groupes de RG18 vient en 3.6).
-  - Tests : chaque route, mauvais mot de passe, compte supprimé ne peut plus se connecter et son pseudo est libéré.
-  - Fin : `uv run pytest -q app/tests/test_me.py` vert.
-
-- [ ] **2.6 Session côté web**
-  - Fichiers : `web/src/lib/session.ts`, `web/src/app/(app)/layout.tsx`, `web/src/lib/next-param.ts` et tests.
-  - Comportement : `useMe()` (TanStack Query) ; garde des pages `(app)` → `/login?next=<chemin>` ; `next` accepté seulement s'il commence par `/` et pas `//` ; 401 en cours d'usage → retour à la connexion avec le message « session expirée ».
-  - Tests : garde, `next` refusé (`//evil.com`, `https://…`), 401 global.
-  - Fin : `pnpm vitest run src/lib` vert.
-
-- [ ] **2.7 Inscription S02**
-  - Fichiers : `web/src/app/(public)/register/page.tsx`, `web/src/components/auth/{RegisterForm,PasswordStrength,PhotoPicker,PhotoCropSheet}.tsx` et tests.
-  - Comportement : pseudo, mot de passe avec œil et jauge, confirmation, photo ronde recadrée côté client ; erreurs serveur reliées au bon champ ; bouton en chargement ; redirection vers `next` ou `/groups`.
-  - Tests : validations, jauge, pseudo pris affiché sur le champ, envoi unique.
-  - Fin : `pnpm vitest run src/components/auth` vert.
-
-- [ ] **2.8 Connexion S03 et déconnexion**
-  - Fichiers : `web/src/app/(public)/login/page.tsx`, `web/src/components/auth/LoginForm.tsx` et tests.
-  - Comportement : erreur d'identifiants générique, état « trop d'essais » sur 429, lien vers l'inscription en conservant `next`.
-  - Tests : trois états de S03.
-  - Fin : `pnpm vitest run src/components/auth/LoginForm` vert.
-
-- [ ] **2.9 Profil S14**
-  - Fichiers : `web/src/app/(app)/settings/page.tsx`, `web/src/components/settings/*` et tests.
-  - Comportement : avatar modifiable, pseudo en lecture seule, changement de mot de passe, déconnexion, suppression du compte dans une feuille avec mot de passe.
-  - Tests : chaque action avec chargement, erreur et réussite.
-  - Fin : `pnpm vitest run src/components/settings` vert.
-
-- [ ] **2.10 Bout en bout comptes**
-  - Fichiers : `web/tests/e2e/accounts.spec.ts`, `web/tests/e2e/helpers.ts`.
-  - Comportement : inscription avec photo → déconnexion → connexion → changement de mot de passe → suppression du compte → connexion refusée.
-  - Fin : `pnpm --dir web exec playwright test accounts` vert.
-
 ## Phase 3 : Groupes et invitations (branche `phase-3-groupes`) : 12 tâches
 
 - [ ] **3.1 Contrat groupes (pilote)**
@@ -230,7 +169,7 @@
 
 - [ ] **6.1 Pile de production**
   - Fichiers : `deploy/compose.yml`, `deploy/.env.production.example`, ajustements des Dockerfile (utilisateur non root, système de fichiers en lecture seule si possible).
-  - Comportement : projet `santa-planner` ; `santa-planner-db` sur un réseau interne seulement ; `santa-planner-api` et `santa-planner-web` sur `proxy` avec alias préfixés ; labels Traefik `Host(santa.lucaszivan.app)` (web) et `&& PathPrefix(/api)` (api), `websecure`, `secure-headers@file` ; aucun port publié ; volumes base et avatars ; `restart: unless-stopped` ; healthchecks ; uvicorn `--proxy-headers` avec IP de confiance limitée au réseau `proxy`.
+  - Comportement : projet `santa-planner` ; `santa-planner-db` sur un réseau interne seulement ; `santa-planner-api` et `santa-planner-web` sur `proxy` avec alias préfixés ; labels Traefik `Host(santa.lucaszivan.app)` (web) et `&& PathPrefix(/api)` (api), `websecure`, `secure-headers@file` ; aucun port publié ; volumes base et avatars ; `restart: unless-stopped` ; healthchecks ; uvicorn `--proxy-headers` avec IP de confiance limitée à Traefik (jamais `*`) ; test : un `X-Forwarded-For` forgé par le client ne contourne pas la limite de connexion (D32).
   - Fin : `docker compose -f deploy/compose.yml config` valide.
 
 - [ ] **6.2 deploy.sh et sauvegardes**
@@ -254,14 +193,8 @@
 ## Critères de fin de phase
 
 > Phase 1 : `docs/archive/TASKS-phase-1.md` (S01 en clair et sombre à valider par l'utilisateur : `docs/captures/`).
+> Phase 2 : `docs/archive/TASKS-phase-2.md`.
 
-
-### Phase 2
-- [ ] F01 Inscription (`test_auth`, `accounts.spec`)
-- [ ] F02 Connexion, déconnexion, 5 essais/minute (`test_auth`)
-- [ ] F03 Profil (`test_me`, `settings` unitaires)
-- [ ] F04 Suppression de compte, partie comptes (`test_me`, `accounts.spec`)
-- [ ] RG1, RG2, RG3 (`test_security`, `test_avatars`, `test_auth`)
 
 ### Phase 3
 - [ ] F10 à F19 (`test_groups`, `test_invites`, `test_members`, `groups.spec`)
@@ -315,5 +248,10 @@
 - D26 : la base de Metabase du VPS ne lit pas la base de Santa Planner (aucun ajout à `hidden.conf`).
 - D27 : l'API ne fait confiance à `X-Forwarded-For` que depuis son proxy (`FORWARDED_ALLOW_IPS`, `*` en dev où l'API n'écoute que sur 127.0.0.1, réseau `proxy` en prod) ; la limitation par IP de 2.4 doit le vérifier par un test.
 - D28 : erreurs HTTP de FastAPI : 401 → `NOT_AUTHENTICATED`, 403 → `FORBIDDEN` ; `HTTPException(status, {"code", "message"})` garde le code documenté.
+
+- D29 : `AppError` porte `fields` ; `INVALID_PSEUDO` désigne le champ pseudo.
+- D30 : limite de connexion configurable (`LOGIN_RATE_LIMIT`, 5/minute par défaut) ; le compose local et l'e2e la montent à 100/minute.
+- D32 : l'API ne fait confiance à `X-Forwarded-For` que depuis un proxy désigné (web en dev, Traefik en prod) ; en prod `/api` passe par Traefik directement, qui ignore les en-têtes forwarded du client (à vérifier en 6.1/6.3).
+- D31 : `.webp` déclaré à `mimetypes` (image slim sans `/etc/mime.types`).
 
 ## Problèmes bloquants

@@ -1,6 +1,7 @@
 {
   "common": {
-    "appName": "Santa Planner"
+    "appName": "Santa Planner",
+    "deletedUser": "Deleted user"
   },
   "errors": {
     "network": "You seem to be offline. Check your connection and try again.",
@@ -26,5 +27,82 @@
     "illustrationTag": "To: ?",
     "createAccount": "Create account",
     "logIn": "Log in"
+  },
+  "auth": {
+    "pseudoLabel": "Username",
+    "pseudoHint": "3 to 20 letters, numbers, dots, dashes or underscores. It's how your friends find you.",
+    "passwordLabel": "Password",
+    "passwordConfirmLabel": "Password, once more",
+    "pseudoInvalid": "Use 3 to 20 letters, numbers, dots, dashes or underscores.",
+    "passwordTooShort": "Make it at least 10 characters long.",
+    "passwordMismatch": "The two passwords don't match yet.",
+    "required": "This one can't be empty."
+  },
+  "register": {
+    "title": "Create your account",
+    "lead": "A username, a password, and a photo if you like. No email, no spam.",
+    "submit": "Create my account",
+    "haveAccount": "Already have an account?",
+    "logInLink": "Log in",
+    "photoAdd": "Add a photo",
+    "photoChange": "Change photo",
+    "photoRemove": "Remove photo",
+    "photoHint": "Optional. Your friends will see it when they draw you.",
+    "photoInvalid": "That file isn't a photo we can use. Try a JPEG, PNG or WebP under 5 MB.",
+    "cropTitle": "Frame your photo",
+    "cropDescription": "Drag and pinch to fit your face in the circle.",
+    "cropZoom": "Zoom",
+    "cropConfirm": "Use this photo",
+    "photoPreviewAlt": "Your photo"
+  },
+  "password": {
+    "strengthLabel": "Password strength",
+    "strength0": "Very weak: anyone could guess this.",
+    "strength1": "Weak: add a few unusual words.",
+    "strength2": "Almost there: a little longer or less predictable.",
+    "strength3": "Strong: good to go.",
+    "strength4": "Very strong."
+  },
+  "login": {
+    "title": "Log in to your Secret Santas",
+    "submit": "Log in",
+    "noAccount": "New here?",
+    "createAccountLink": "Create account",
+    "tooManyTries": "Too many tries in a row. Wait a minute, then try again.",
+    "sessionExpired": "You've been logged out. Log in again to pick up where you left off."
+  },
+  "settings": {
+    "title": "Profile",
+    "photoSection": "Photo",
+    "accountSection": "Account",
+    "pseudoRow": "Username",
+    "pseudoLocked": "Usernames can't be changed for now.",
+    "passwordRow": "Change password",
+    "passwordTitle": "Change your password",
+    "currentPasswordLabel": "Current password",
+    "newPasswordLabel": "New password",
+    "passwordSubmit": "Save new password",
+    "passwordSaved": "Password changed. Your other devices have been logged out.",
+    "photoSaved": "Photo updated.",
+    "logout": "Log out",
+    "dangerSection": "Danger zone",
+    "deleteRow": "Delete my account",
+    "deleteTitle": "Delete your account?",
+    "deleteConsequence": "Your photo and your groups' gift ideas go with it. If a draw already happened, you'll stay in it as \"Deleted user\" so nobody's gift falls through.",
+    "deletePasswordLabel": "Your password, to confirm",
+    "deleteConfirm": "Delete my account",
+    "privacyLink": "How we handle your data",
+    "changePhoto": "Change photo",
+    "photoTooLarge": "That photo is over 5 MB. Pick a smaller one.",
+    "passwordTooShort": "Make it at least 10 characters long.",
+    "passwordRequired": "Enter your current password."
+  },
+  "groups": {
+    "placeholderTitle": "My Secret Santas",
+    "placeholderLead": "Your groups will show up here."
+  },
+  "session": {
+    "loadFailed": "We couldn't check whether you're logged in. Your connection or our server may be down.",
+    "retry": "Try again"
   }
 }

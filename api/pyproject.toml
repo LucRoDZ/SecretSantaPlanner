@@ -11,6 +11,10 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "alembic>=1.13",
     "slowapi>=0.1.9",
+    "argon2-cffi>=25.1.0",
+    "zxcvbn>=4.5.0",
+    "pillow>=13.0.0",
+    "python-multipart>=0.0.34",
 ]
 
 [dependency-groups]
@@ -43,3 +47,7 @@ files = ["app"]
 
 [tool.pytest.ini_options]
 testpaths = ["app/tests"]
+
+[[tool.mypy.overrides]]
+module = ["zxcvbn", "zxcvbn.*"]
+ignore_missing_imports = true

@@ -25,9 +25,12 @@ services:
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       ENVIRONMENT: ${ENVIRONMENT:-dev}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
-      # Requests arrive through the web container's /api rewrite: trust its X-Forwarded-For so the
-      # per-IP rate limit sees the real client. The API port is only published on 127.0.0.1.
-      FORWARDED_ALLOW_IPS: "*"
+      # Trust X-Forwarded-For only from the web container (fixed address below), never "*".
+      # Dev limit: Next keeps a client-sent X-Forwarded-For, so locally it can be spoofed.
+      # Production routes /api through Traefik straight to the API (task 6.1, D32).
+      FORWARDED_ALLOW_IPS: 172.30.57.10
+      # End-to-end runs log in many times from one machine; production keeps the spec's 5/minute.
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-100/minute}
     volumes:
       - avatars:/data/avatars
     ports:
@@ -43,9 +46,18 @@ services:
         API_URL: http://api:8000
     ports:
       - "127.0.0.1:3000:3000"
+    networks:
+      default:
+        ipv4_address: 172.30.57.10
     depends_on:
       api:
         condition: service_healthy
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.57.0/24
 
 volumes:
   db-data:
