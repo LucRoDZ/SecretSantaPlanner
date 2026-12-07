@@ -7,17 +7,17 @@
 
 ## Phase 6 : Déploiement (branche `phase-6-deploiement`) : 5 tâches
 
-- [ ] **6.1 Pile de production**
+- [x] **6.1 Pile de production** (47b7eaa)
   - Fichiers : `deploy/compose.yml`, `deploy/.env.production.example`, ajustements des Dockerfile (utilisateur non root, système de fichiers en lecture seule si possible).
   - Comportement : projet `santa-planner` ; `santa-planner-db` sur un réseau interne seulement ; `santa-planner-api` et `santa-planner-web` sur `proxy` avec alias préfixés ; labels Traefik `Host(santa.lucaszivan.app)` (web) et `&& PathPrefix(/api)` (api), `websecure`, `secure-headers@file` ; aucun port publié ; volumes base et avatars ; `restart: unless-stopped` ; healthchecks ; uvicorn `--proxy-headers` avec IP de confiance limitée à Traefik (jamais `*`) ; test : un `X-Forwarded-For` forgé par le client ne contourne pas la limite de connexion (D32).
   - Fin : `docker compose -f deploy/compose.yml config` valide.
 
-- [ ] **6.2 deploy.sh et sauvegardes**
+- [x] **6.2 deploy.sh et sauvegardes** (d9d6f36)
   - Fichiers : `deploy/deploy.sh`, `scripts/backup.sh`, `scripts/restore-db.sh`.
   - Comportement : sauvegarde, `git pull` (ou ref donnée), build, relance, attente des healthchecks, retour arrière sur échec ; `pg_dump` compressé et archive des avatars, 7 conservés, dans `/opt/backups/santa-planner`.
   - Fin : `shellcheck deploy/*.sh scripts/*.sh` vert.
 
-- [ ] **6.3 Test de fumée**
+- [x] **6.3 Test de fumée** (951fed5)
   - Fichiers : `scripts/smoke.sh`.
   - Comportement : `/api/health`, S01 en 200, lien invalide en 404, en-têtes de sécurité, cookie `Secure HttpOnly SameSite=Lax`.
   - Fin : `scripts/smoke.sh http://localhost:3000` vert en local.
