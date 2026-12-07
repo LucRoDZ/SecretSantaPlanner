@@ -108,12 +108,8 @@ export function CreateWizard({ onSubmit }: CreateWizardProps) {
         <div className="relative -mx-4">
           <HeroPhoto height="short" />
           <NavBar overPhoto back={{ href: "/groups" }} />
-          <StepProgress
-            step={1}
-            total={3}
-            className="absolute inset-x-4 top-[calc(env(safe-area-inset-top)+56px)]"
-          />
         </div>
+        <StepProgress step={1} total={3} className="my-4" />
         <form id="create-step-1" onSubmit={next} noValidate className="flex flex-col gap-6">
           <PageTitle>{t("create.title")}</PageTitle>
           <TextField

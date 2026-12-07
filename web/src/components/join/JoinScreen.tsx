@@ -115,7 +115,7 @@ export function JoinScreen({ code }: { code: string }) {
   }
 
   return (
-    <div className="min-h-dvh bg-bg pb-[calc(env(safe-area-inset-bottom)+160px)] text-text">
+    <div className="min-h-dvh bg-bg pb-[calc(var(--action-bar-h,env(safe-area-inset-bottom))+24px)] text-text">
       <main className="mx-auto w-full max-w-[480px]">
         <div className="relative">
           <HeroPhoto height="short" />

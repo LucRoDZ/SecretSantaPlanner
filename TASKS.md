@@ -54,6 +54,7 @@ Phases 1 à 7 archivées dans `docs/archive/`.
 - D40 : budget en unités entières de la devise du groupe, 1 à 100 000, min ≤ max ; devises EUR, USD, GBP, CHF, CAD, AUD, JPY, SEK, NOK, DKK, PLN ; `max_budget_euros` renommé `budget_max`.
 - D41 : refonte phase 7 : interface claire uniquement, Outfit, photo Pexels libre ; le choix du thème disparaît de l'interface (colonne conservée).
 - D42 : l'aperçu public du lien (F12) montre aussi la date d'échange et le budget, comme l'invitation de la référence ; rien d'autre.
+- D43 : retouches après essai sur téléphone : icônes sans fond coloré, contenu jamais caché sous la barre d'actions (hauteur mesurée), progression plus visible, phrase « Nobody ever draws themselves » retirée de l'accueil.
 
 ## Problèmes bloquants
 

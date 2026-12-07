@@ -68,12 +68,7 @@ export function InviteReady({ group }: InviteReadyProps) {
         <NavBar overPhoto back={{ href: `/groups/${group.id}` }} />
       </div>
       <div className="flex flex-col items-center gap-6">
-        <span
-          aria-hidden
-          className="flex size-16 items-center justify-center rounded-tile bg-accent-soft text-accent"
-        >
-          <Gift className="size-8" />
-        </span>
+        <Gift aria-hidden strokeWidth={1.5} className="size-12 text-accent" />
         <PageTitle className="text-center" sub={t("invite.sub")}>
           {t("invite.title")}
         </PageTitle>

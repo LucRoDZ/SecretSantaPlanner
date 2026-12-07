@@ -34,7 +34,7 @@ import { WishlistCard } from "./WishlistCard";
 function Page({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-bg text-text">
-      <div className="mx-auto w-full max-w-[480px] pb-[calc(env(safe-area-inset-bottom)+160px)]">{children}</div>
+      <div className="mx-auto w-full max-w-[480px] pb-[calc(var(--action-bar-h,env(safe-area-inset-bottom))+24px)]">{children}</div>
     </div>
   );
 }

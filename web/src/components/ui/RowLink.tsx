@@ -23,7 +23,7 @@ export function RowLink({
   className,
 }: RowLinkProps) {
   const classes = cn(
-    "flex w-full items-center gap-3 rounded-tile bg-surface-2 p-3 text-left transition-colors active:bg-surface-3",
+    "flex w-full items-center gap-3 rounded-tile bg-surface-2 px-4 py-3 text-left transition-colors active:bg-surface-3",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
     className,
   );
@@ -32,11 +32,11 @@ export function RowLink({
       <span
         aria-hidden
         className={cn(
-          "flex size-11 shrink-0 items-center justify-center rounded-field",
-          tone === "success" ? "bg-success-soft text-success" : "bg-accent-soft text-accent",
+          "flex size-6 shrink-0 items-center justify-center",
+          tone === "success" ? "text-success" : "text-accent",
         )}
       >
-        <Icon className="size-5" />
+        <Icon className="size-6" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-body font-semibold text-text">{title}</span>
