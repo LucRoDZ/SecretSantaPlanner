@@ -7,11 +7,11 @@ Branche `phase-2-comptes` (depuis `master` après fusion de la PR #1). Tâches 2
 | Vague | Cluster | Tâches | Par | Statut | Commits |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Contrat | 2.1, 2.6 | pilote | fait | b080052 |
-| 1 | A Sécurité et photos | 2.2, 2.3 | worker | à faire | |
-| 1 | C Inscription et connexion | 2.7, 2.8 | worker | à faire | |
-| 1 | D Profil | 2.9 | worker | à faire | |
-| 2 | B Routes comptes | 2.4, 2.5 | worker | à faire | |
-| 3 | E Bout en bout | 2.10 | pilote ou worker | à faire | |
+| 1 | A Sécurité et photos | 2.2, 2.3 | worker | fait | 95f2c68, ef95abf |
+| 1 | C Inscription et connexion | 2.7, 2.8 | worker | fait | 024fcb3, 929e890 |
+| 1 | D Profil | 2.9 | worker | fait | fa02335 |
+| 2 | B Routes comptes | 2.4, 2.5 | worker | fait | d90a220, 8b23e3a, 8d09955 |
+| 3 | E Bout en bout | 2.10 | pilote | fait | 41fac8a |
 
 ## Contrat (figé pour la phase)
 
@@ -50,3 +50,5 @@ Champs trouvés par leur libellé (`auth.pseudoLabel`, `auth.passwordLabel`, `au
 - P2.2 : `/groups` provisoire pour avoir où arriver après connexion avant la phase 3.
 - P2.3 : le bouton de confirmation du mot de passe est vérifié côté client seulement ; l'API reçoit `pseudo` et `password`.
 - P2.4 : titre de S03 « Log in to your Secret Santas » plutôt que « Welcome back » (proche des formules interdites en 19.3).
+- P2.5 : B lancé dès la fusion de A, sans attendre C et D (fichiers disjoints).
+- P2.6 : l'e2e a révélé deux défauts corrigés par le pilote : type MIME des avatars (85932e4), limite de connexion atteinte par les relances e2e (f3f1f8e).
