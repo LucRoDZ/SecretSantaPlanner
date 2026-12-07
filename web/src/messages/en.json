@@ -90,7 +90,11 @@
     "deleteConsequence": "Your photo and your groups' gift ideas go with it. If a draw already happened, you'll stay in it as \"Deleted user\" so nobody's gift falls through.",
     "deletePasswordLabel": "Your password, to confirm",
     "deleteConfirm": "Delete my account",
-    "privacyLink": "How we handle your data"
+    "privacyLink": "How we handle your data",
+    "changePhoto": "Change photo",
+    "photoTooLarge": "That photo is over 5 MB. Pick a smaller one.",
+    "passwordTooShort": "Make it at least 10 characters long.",
+    "passwordRequired": "Enter your current password."
   },
   "groups": {
     "placeholderTitle": "My Secret Santas",
