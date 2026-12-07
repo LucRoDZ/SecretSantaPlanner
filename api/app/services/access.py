@@ -33,4 +33,6 @@ def get_group_as_admin(db: Session, group_id: uuid.UUID, user: User) -> Group:
 
 def lock_group(db: Session, group_id: uuid.UUID) -> Group | None:
     """SELECT ... FOR UPDATE: serialises joins, removals and (phase 4) draws on one group."""
-    return db.scalar(select(Group).where(Group.id == group_id).with_for_update())
+    stmt = select(Group).where(Group.id == group_id).with_for_update()
+    # populate_existing: a Group already in the session is reloaded, not served stale.
+    return db.scalar(stmt.execution_options(populate_existing=True))
