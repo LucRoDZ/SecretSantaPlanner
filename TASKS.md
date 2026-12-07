@@ -5,42 +5,6 @@
 > Phase terminée : `STOP: validation requise` seul sur la dernière ligne. Tout terminé : `ALL DONE` seul sur la dernière ligne.
 > Référentiel : `docs/cahier-des-charges.md` (IDs F, RG, S, R stables). Branche de base : `master`.
 
-## Phase 5 : Finitions (branche `phase-5-finitions`) : 6 tâches
-
-> Contrat, vagues, avancement : `docs/phase-5.md`.
-
-- [x] **5.1 États et retours sur chaque action** (77c9c1e)
-  - Fichiers : composants existants concernés, `docs/design-log.md` (checklist 19.6 par écran).
-  - Comportement : chaque mutation a chargement, erreur précise (voix 19.3) et réussite (toast) ; aucun “Something went wrong”.
-  - Tests : un test par mutation qui n'en avait pas.
-  - Fin : checklist 19.6 cochée pour S01–S16 dans le journal, `pnpm vitest run` vert.
-
-- [x] **5.2 PWA** (8556806)
-  - Fichiers : `web/public/manifest.webmanifest`, icônes, `web/public/sw.js`, enregistrement dans `layout.tsx`.
-  - Comportement : installable, page hors ligne simple, aucune réponse d'API mise en cache.
-  - Tests : e2e : manifeste valide et service worker enregistré.
-  - Fin : `pnpm --dir web exec playwright test pwa` vert.
-
-- [x] **5.3 Accessibilité AA** (5bb154d)
-  - Fichiers : `web/tests/e2e/a11y.spec.ts`, corrections ciblées.
-  - Comportement : axe sur chaque écran en clair et en sombre, navigation clavier complète des parcours, focus visible, contraste des jetons vérifié par un test unitaire.
-  - Fin : `pnpm --dir web exec playwright test a11y` sans violation.
-
-- [x] **5.4 Confidentialité (RGPD)** (5403639)
-  - Fichiers : `web/src/app/(public)/privacy/page.tsx`, lien depuis S01, S02 et S14.
-  - Comportement : données collectées, durée, suppression en un geste, aucune adresse e-mail.
-  - Fin : `pnpm vitest run` vert et page accessible sans compte.
-
-- [x] **5.5 Bout en bout des cas d'erreur** (0b90bd7)
-  - Fichiers : `web/tests/e2e/errors.spec.ts`.
-  - Comportement : lien d'un groupe tiré, groupe plein (50 créés par l'API), lien invalide, limitation de connexion, double clic sur “Start the draw” (un seul tirage), session expirée.
-  - Fin : `pnpm --dir web exec playwright test errors` vert.
-
-- [x] **5.6 README et documentation d'exploitation** (4cad583)
-  - Fichiers : `README.md`, `.env.example`.
-  - Comportement : installation, lancement, tests, architecture, déploiement (renvoie à la phase 6).
-  - Fin : un clone vierge suit le README jusqu'au `docker compose up` sans étape manquante.
-
 ## Phase 6 : Déploiement (branche `phase-6-deploiement`) : 5 tâches
 
 - [ ] **6.1 Pile de production**
@@ -72,13 +36,8 @@
 > Phase 2 : `docs/archive/TASKS-phase-2.md`.
 > Phase 3 : `docs/archive/TASKS-phase-3.md`.
 > Phase 4 : `docs/archive/TASKS-phase-4.md`.
+> Phase 5 : `docs/archive/TASKS-phase-5.md` (à valider par l'utilisateur : PWA sur téléphone, fluidité et 4G, captures 19.6).
 
-
-### Phase 5
-- [ ] Accessibilité AA (`a11y.spec`)
-- [ ] PWA installable (`pwa.spec` ; installation sur un vrai téléphone à valider par l'utilisateur)
-- [ ] Checklist 19.6 de chaque écran (journal de design)
-- [ ] Fluidité 60 images par seconde et premier affichage sous 2 s en 4G (à valider par l'utilisateur)
 
 ### Phase 6
 - [ ] Application en ligne en HTTPS sur santa.lucaszivan.app (6.4, `smoke.sh`)
@@ -125,5 +84,8 @@
 - D35 : R18 et R19 dans `app/routers/members.py` ; `GroupDetail.opened_count` existe déjà (`None` jusqu'à la phase 4).
 - D36 : R20–R22 dans `app/routers/draw.py` ; seul R22 lit `assignments`. Un compte supprimé reste dans un groupe tiré et le quitte à l'annulation (RG18 + RG15).
 - D37 : la page du groupe ne bascule vers `/reveal` que sur un passage open → drawn observé ; sinon bouton « Open my gift » (pas de boucle avec Retour).
+- D38 : le service worker ne met en cache que la page hors ligne et les icônes, en réseau d'abord ; `/api/*` et les pages ne passent jamais par le cache.
 
 ## Problèmes bloquants
+
+STOP: validation requise
