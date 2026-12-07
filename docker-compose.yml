@@ -1,0 +1,52 @@
+# Local development and end-to-end tests. Production lives in deploy/compose.yml (phase 6).
+name: santa-planner
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-santa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-santa}
+      POSTGRES_DB: ${POSTGRES_DB:-santa}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-santa}:${POSTGRES_PASSWORD:-santa}@db:5432/${POSTGRES_DB:-santa}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ENVIRONMENT: ${ENVIRONMENT:-dev}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # Requests arrive through the web container's /api rewrite: trust its X-Forwarded-For so the
+      # per-IP rate limit sees the real client. The API port is only published on 127.0.0.1.
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - avatars:/data/avatars
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  avatars:

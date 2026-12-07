@@ -1,0 +1,83 @@
+@theme {
+  --color-*: initial;
+  /* Kept for the switch thumb and the sheet backdrop, which stay the same in both schemes. */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-bg: #f2f2f7;
+  --color-surface: #ffffff;
+  --color-surface-2: #e5e5ea;
+  --color-text: #1c1c1e;
+  --color-text-2: #6c6c70;
+  --color-separator: #d1d1d6;
+  --color-accent: #c8102e;
+  --color-accent-pressed: color-mix(in srgb, var(--color-accent) 85%, black);
+  --color-accent-soft: #fdecef;
+  --color-on-accent: #ffffff;
+  --color-success: #34c759;
+  --color-danger: #d70015;
+
+  --radius-field: 10px;
+  --radius-button: 14px;
+  --radius-sheet: 22px;
+
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Public Sans", sans-serif;
+  --font-voice: "Young Serif", "New York", Georgia, serif;
+
+  --text-large-title: 34px;
+  --text-title: 22px;
+  --text-body: 17px;
+  --text-secondary: 15px;
+  --text-caption: 13px;
+}
+
+[data-theme="red"] {
+  --color-accent: #c8102e;
+  --color-accent-soft: #fdecef;
+}
+
+[data-theme="pine"] {
+  --color-accent: #1f6b45;
+  --color-accent-soft: #e6f2ec;
+}
+
+[data-theme="graphite"] {
+  --color-accent: #3a3a3c;
+  --color-accent-soft: #ebebed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #000000;
+    --color-surface: #1c1c1e;
+    --color-surface-2: #2c2c2e;
+    --color-text: #ffffff;
+    --color-text-2: #98989f;
+    --color-separator: #38383a;
+    --color-accent: #ff453a;
+    --color-accent-soft: #3a1418;
+    --color-on-accent: #000000;
+    --color-success: #30d158;
+    --color-danger: #ff453a;
+  }
+
+  [data-theme="red"] {
+    --color-accent: #ff453a;
+    --color-accent-soft: #3a1418;
+  }
+
+  [data-theme="pine"] {
+    --color-accent: #3ddc84;
+    --color-accent-soft: #0f2a1e;
+  }
+
+  [data-theme="graphite"] {
+    --color-accent: #aeaeb2;
+    --color-accent-soft: #2c2c2e;
+  }
+}
+
+/* Recomputed on each themed element so the pressed shade follows its own accent. */
+[data-theme] {
+  --color-accent-pressed: color-mix(in srgb, var(--color-accent) 85%, black);
+}
