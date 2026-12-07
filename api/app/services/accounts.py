@@ -22,6 +22,9 @@ from app.services.avatars import delete_avatar, save_avatar
 _DUMMY_HASH = hash_password("not-a-real-password")
 
 
+DELETED_PREFIX = "deleted-"
+
+
 def _taken() -> AppError:
     return AppError(409, "PSEUDO_TAKEN", "That username is taken. Try adding a number.")
 
@@ -43,6 +46,9 @@ def register(db: Session, pseudo: str, password: str, avatar_data: bytes | None)
                 }
             ],
         )
+    # "deleted-" names anonymised accounts (RG18): reserved so nobody can pose as one.
+    if pseudo.lower().startswith(DELETED_PREFIX):
+        raise _taken()
     if db.scalar(select(User.id).where(User.pseudo == pseudo)) is not None:
         raise _taken()
     check_password_policy(password, pseudo)
@@ -104,7 +110,7 @@ def delete_account(db: Session, user: User, password: str) -> None:
         raise _wrong_password()
     old_avatar = user.avatar_path
     db.execute(delete(UserSession).where(UserSession.user_id == user.id))
-    user.pseudo = "deleted-" + secrets.token_hex(4)
+    user.pseudo = DELETED_PREFIX + secrets.token_hex(4)
     user.password_hash = hash_password(secrets.token_urlsafe(32))
     user.avatar_path = None
     user.deleted_at = datetime.now(UTC)

@@ -255,5 +255,3 @@
 - D31 : `.webp` déclaré à `mimetypes` (image slim sans `/etc/mime.types`).
 
 ## Problèmes bloquants
-
-STOP: validation requise

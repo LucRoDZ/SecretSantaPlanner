@@ -136,3 +136,9 @@ def test_logout(client: TestClient) -> None:
 
 def test_me_without_cookie(client: TestClient) -> None:
     assert client.get("/api/auth/me").status_code == 401
+
+
+def test_register_reserved_deleted_prefix(client: TestClient) -> None:
+    res = register(client, pseudo="Deleted-1a2b3c4d")
+    assert res.status_code == 409
+    assert res.json()["error"]["code"] == "PSEUDO_TAKEN"
