@@ -28,7 +28,7 @@ export const PasswordField = forwardRef<HTMLInputElement, PasswordFieldProps>(
             onClick={() => setVisible((v) => !v)}
             aria-label={visible ? t("ui.hidePassword") : t("ui.showPassword")}
             aria-pressed={visible}
-            className="absolute top-1.5 right-0 flex size-11 items-center justify-center rounded-field text-text-2 focus-visible:outline-2 focus-visible:outline-accent"
+            className="absolute bottom-1.5 right-0 flex size-11 items-center justify-center rounded-field text-text-2 focus-visible:outline-2 focus-visible:outline-accent"
           >
             {visible ? (
               <EyeOff aria-hidden className="size-5" />

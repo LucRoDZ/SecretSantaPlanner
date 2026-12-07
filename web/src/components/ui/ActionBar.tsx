@@ -11,7 +11,7 @@ export function ActionBar({ children, className }: ActionBarProps) {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-30 border-t border-separator bg-bg/80 backdrop-blur-xl",
+        "fixed inset-x-0 bottom-0 z-30 bg-bg",
         className,
       )}
     >

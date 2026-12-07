@@ -48,7 +48,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               onOpenChange={(open) => {
                 if (!open) remove(item.id);
               }}
-              className="flex items-start gap-3 rounded-sheet bg-surface p-3 text-text shadow-[0_8px_24px_rgb(0_0_0/0.10)]"
+              className="flex items-start gap-3 rounded-tile bg-surface-2 p-4 text-text"
             >
               <Icon
                 aria-hidden
