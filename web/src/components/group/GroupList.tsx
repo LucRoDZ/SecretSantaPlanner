@@ -13,7 +13,7 @@ export function GroupList() {
     return (
       <div role="status" aria-label={t("groups.loadingList")} className="flex flex-col gap-3 pt-2">
         {[0, 1, 2].map((i) => (
-          <div key={i} aria-hidden className="h-28 rounded-sheet bg-surface-2" />
+          <div key={i} aria-hidden className="h-32 rounded-tile bg-surface-2" />
         ))}
       </div>
     );

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoginForm } from "@/components/auth/LoginForm";
+import { NavBar } from "@/components/ui/NavBar";
+import { PageTitle } from "@/components/ui/PageTitle";
 import { t } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -9,11 +11,14 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col px-4 pt-8 pb-40">
-      <h1 className="font-voice mb-6 text-[32px] leading-[1.1]">{t("login.title")}</h1>
-      <Suspense>
-        <LoginForm />
-      </Suspense>
+    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col pb-48">
+      <NavBar back={{ href: "/" }} />
+      <div className="px-4">
+        <PageTitle className="mb-6">{t("login.title")}</PageTitle>
+        <Suspense>
+          <LoginForm />
+        </Suspense>
+      </div>
     </main>
   );
 }
