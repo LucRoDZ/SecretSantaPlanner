@@ -98,8 +98,19 @@
     "passwordRequired": "Enter your current password."
   },
   "groups": {
-    "placeholderTitle": "My Secret Santas",
-    "placeholderLead": "Your groups will show up here."
+    "title": "My Secret Santas",
+    "newGroup": "New Secret Santa",
+    "settings": "Settings",
+    "emptyTitle": "No Secret Santa yet",
+    "emptyLead": "Start one, drop the link in your group chat, and let the draw do the sneaky part.",
+    "emptyIllustration": "A gift box with a ribbon, waiting for a name",
+    "loadingList": "Loading your groups",
+    "loadError": "We could not load your groups. Check your connection and try again.",
+    "retry": "Try again",
+    "openGroup": "Open {name}",
+    "newTitle": "New Secret Santa",
+    "newSubmit": "Create",
+    "createError": "We could not create the group. Give it another try in a moment."
   },
   "session": {
     "loadFailed": "We couldn't check whether you're logged in. Your connection or our server may be down.",
@@ -125,5 +136,21 @@
     "linkCopied": "Link copied. Paste it in your group chat.",
     "shareTitle": "Join {name} on Santa Planner",
     "back": "Back"
+  },
+  "groupForm": {
+    "nameLabel": "Group name",
+    "nameInvalid": "Give it a name between 2 and 60 characters.",
+    "budgetLabel": "Budget per gift",
+    "budgetSlider": "Budget in euros",
+    "budgetNumber": "Amount in euros",
+    "budgetInvalid": "Pick a whole amount between 1 and 1000 euros.",
+    "noBudget": "No budget",
+    "dateLabel": "Exchange date",
+    "dateHint": "Optional. You can set it later.",
+    "dateInvalid": "That date does not look right. Pick one from the calendar.",
+    "descriptionLabel": "Message to the group",
+    "descriptionInvalid": "Keep the message under 280 characters.",
+    "themeLabel": "Theme",
+    "lockedHint": "The draw is done. Only the name and the message can change now."
   }
 }
