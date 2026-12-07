@@ -1,0 +1,96 @@
+# Production stack for https://santa.lucaszivan.app, behind the server's Traefik (/opt/README.md).
+# Variables come from the stack's .env (/opt/forge/stacks/santa-planner/.env, mode 600, never in git):
+# see deploy/.env.production.example. Deploy with deploy/deploy.sh, which runs this file.
+# - Only Traefik publishes ports: nothing here does.
+# - db stays on the internal network; api and web join "proxy" under prefixed aliases.
+# - Traefik routes /api straight to the API (its X-Forwarded-For is the only one trusted, D32).
+name: santa-planner
+
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      internal:
+        aliases: [santa-planner-db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  api:
+    <<: *hardened
+    build: ../api
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@santa-planner-db:5432/${POSTGRES_DB}
+      ENVIRONMENT: prod
+      COOKIE_SECURE: "true"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # uvicorn --proxy-headers trusts X-Forwarded-For only from the proxy network (Traefik), never "*".
+      # Traefik drops any X-Forwarded-For sent by the client (no forwardedHeaders.trustedIPs).
+      FORWARDED_ALLOW_IPS: ${PROXY_SUBNET:?set in .env}
+    tmpfs: [/tmp]
+    volumes:
+      - avatars:/data/avatars
+    networks:
+      proxy:
+        aliases: [santa-planner-api]
+      internal: {}
+    depends_on:
+      db:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.santa-planner-api.rule=Host(`${SANTA_HOST:?set in .env}`) && PathPrefix(`/api`)
+      - traefik.http.routers.santa-planner-api.entrypoints=websecure
+      - traefik.http.routers.santa-planner-api.middlewares=secure-headers@file
+      - traefik.http.services.santa-planner-api.loadbalancer.server.port=8000
+
+  web:
+    <<: *hardened
+    build:
+      context: ../web
+      args:
+        API_URL: http://santa-planner-api:8000
+    tmpfs: [/tmp, /app/.next/cache]
+    networks:
+      proxy:
+        aliases: [santa-planner-web]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.santa-planner-web.rule=Host(`${SANTA_HOST}`)
+      - traefik.http.routers.santa-planner-web.entrypoints=websecure
+      - traefik.http.routers.santa-planner-web.middlewares=secure-headers@file,compress@file
+      - traefik.http.services.santa-planner-web.loadbalancer.server.port=3000
+
+volumes:
+  db-data:
+  avatars:
+
+networks:
+  proxy:
+    external: true
+  internal: {}
