@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { t } from "@/lib/i18n";
@@ -17,6 +18,9 @@ export function DrawCard({ reveal, onDone }: DrawCardProps) {
   const { receiver, receiver_wishlist: wishlist, max_budget_euros: budget } = reveal;
   const name = receiver.is_deleted ? t("common.deletedUser") : receiver.display_name;
   const ideas = wishlist?.trim() ? wishlist : null;
+  // The gift button that had focus is gone: move focus to the name so it is announced.
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
 
   return (
     <motion.section
@@ -30,7 +34,9 @@ export function DrawCard({ reveal, onDone }: DrawCardProps) {
       <div className="flex flex-col gap-4">
         <Avatar size="L" name={name} src={receiver.is_deleted ? null : receiver.avatar_url} />
         <p className="text-body text-text-2">{t("reveal.givingTo")}</p>
-        <h2 className="font-voice text-large-title text-text">{name}</h2>
+        <h2 ref={heading} tabIndex={-1} className="font-voice text-large-title text-text focus:outline-none">
+          {name}
+        </h2>
         <p className="text-body font-semibold text-accent">
           {budget === null ? t("group.noBudget") : t("group.budget", { amount: budget })}
         </p>

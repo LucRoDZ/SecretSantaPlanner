@@ -45,17 +45,23 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
   const [leaving, setLeaving] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const reduce = useReducedMotion();
-  const pushed = useRef(false);
+  const lastStatus = useRef<string | undefined>(undefined);
+  const [switching, setSwitching] = useState(false);
 
-  // F21: once drawn, everyone (organiser included) goes to the gift scene until they have opened it.
-  const toReveal = group?.status === "drawn" && !group.has_opened;
+  // F21: when this screen sees the group go from open to drawn (polling, or the organiser's own
+  // launch), everyone who has not opened their gift is sent to the gift scene. Opening the page
+  // on an already drawn group does not redirect: Back from the gift scene must not loop.
+  const status = group?.status;
+  const hasOpened = group?.has_opened;
   useEffect(() => {
-    if (!toReveal) pushed.current = false;
-    else if (!pushed.current) {
-      pushed.current = true;
+    if (status === undefined) return;
+    if (lastStatus.current === "open" && status === "drawn" && !hasOpened) {
+      setSwitching(true);
       router.push(`/groups/${groupId}/reveal`);
     }
-  }, [toReveal, router, groupId]);
+    if (status === "open") setSwitching(false);
+    lastStatus.current = status;
+  }, [status, hasOpened, router, groupId]);
 
   if (error && !group) {
     const gone = error instanceof ApiError && error.status === 404;
@@ -109,11 +115,14 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
           <DrawCancelledBanner groupId={group.id} cancelledAt={group.draw_cancelled_at} />
         ) : null}
 
-        {drawn && group.has_opened ? (
+        {drawn ? (
           <>
-            <DrawStatus groupId={group.id} />
+            <DrawStatus groupId={group.id} opened={group.has_opened} />
             {group.is_admin && group.opened_count !== null ? (
-              <OpenProgress opened={group.opened_count} total={group.members.length} />
+              <OpenProgress
+                opened={group.opened_count}
+                total={group.members.filter((m) => !m.is_deleted).length}
+              />
             ) : null}
           </>
         ) : null}
@@ -156,16 +165,17 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
       </div>
       <CancelDrawSheet groupId={group.id} open={cancelling} onOpenChange={setCancelling} />
       <AnimatePresence>
-        {toReveal ? (
+        {switching ? (
           <motion.div
             key="reveal-veil"
             role="status"
-            aria-label={t("draw.transition")}
-            className="fixed inset-0 z-40 bg-bg/80"
+            className="fixed inset-0 z-40 flex items-center justify-center bg-bg/80"
             initial={{ opacity: 0, y: reduce ? 0 : "100%" }}
             animate={{ opacity: 1, y: 0 }}
             transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 300, damping: 30 }}
-          />
+          >
+            <p className="font-voice text-title text-text">{t("draw.transition")}</p>
+          </motion.div>
         ) : null}
       </AnimatePresence>
       <RemoveMemberSheet

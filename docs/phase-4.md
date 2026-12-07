@@ -35,3 +35,4 @@ Boutons par texte : `draw.start`, `draw.confirm`, `reveal.tapToOpen` (le cadeau 
 - P4.1 : R20–R22 dans `app/routers/draw.py` : un seul worker API (4.2 à 4.4 se suivent).
 - P4.2 : `GroupDetail.has_opened` et `RevealReceiver.is_deleted` ajoutés au schéma du cahier : la bascule S09/S12 et l'affichage d'un bénéficiaire supprimé en ont besoin.
 - P4.3 : la concurrence de deux lancements est prouvée par le verrou (second appel → `GROUP_DRAWN`) ; une vraie course est impossible avec la session de test partagée.
+- P4.4 : revue de clôture : 5 problèmes corrigés (comptes supprimés retirés à l'annulation et exclus d'un nouveau tirage ; plus de boucle de redirection vers /reveal : bascule seulement sur un passage open → drawn vu par l'écran, bouton « Open my gift » et lien « Not now » sur la scène ; annulation détectée sur la page reveal (polling, message dédié) ; focus sur le nom tiré ; voile de transition lisible par les lecteurs d'écran).

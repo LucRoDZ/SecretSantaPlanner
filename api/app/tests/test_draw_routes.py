@@ -77,3 +77,21 @@ def test_second_launch_sees_drawn(db: Session) -> None:
         launch_draw(db, group.id, admin)
     assert exc.value.code == "GROUP_DRAWN"
     assert db.get(Group, group.id) is not None
+
+
+def test_cancel_drops_deleted_members(client: TestClient, db: Session) -> None:
+    """RG18 + RG15: after a cancellation a deleted account leaves, so it is never drawn again."""
+    from datetime import UTC, datetime
+
+    admin, b, c = make_user(db), make_user(db), make_user(db)
+    group = make_group(db, admin, [b, c])
+    db.commit()
+    url = f"/api/groups/{group.id}"
+    client_admin = act_as(client, db, admin)
+    assert client_admin.post(url + "/draw", headers=CSRF).status_code == 200
+    c.deleted_at = datetime.now(UTC)  # what account deletion leaves in a drawn group
+    db.commit()
+    res = client_admin.post(url + "/draw/cancel", headers=CSRF)
+    assert [m["user_id"] for m in res.json()["members"]] == [str(admin.id), str(b.id)]
+    res = client_admin.post(url + "/draw", headers=CSRF)
+    assert res.json()["error"]["code"] == "NOT_ENOUGH_MEMBERS"

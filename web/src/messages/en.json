@@ -238,7 +238,9 @@
     "gotIt": "Got it",
     "error": "We could not open your gift just now. Check your connection and try again.",
     "retry": "Try again",
-    "loading": "Wrapping things up…"
+    "loading": "Wrapping things up…",
+    "close": "Not now, back to the group",
+    "cancelled": "The organiser just cancelled the draw. Head back to the group."
   },
   "draw": {
     "start": "Start the draw",
@@ -259,6 +261,7 @@
     "cancelConfirm": "Yes, cancel the draw",
     "cancelledBanner": "The draw was cancelled",
     "cancelledBannerHint": "Names will be drawn again when the organiser restarts it.",
-    "dismissBanner": "Dismiss"
+    "dismissBanner": "Dismiss",
+    "openGift": "Open my gift"
   }
 }

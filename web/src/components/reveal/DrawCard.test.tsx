@@ -21,6 +21,11 @@ describe("DrawCard", () => {
     expect(screen.getByRole("img")).toHaveTextContent("C");
   });
 
+  it("moves focus to the receiver's name so it is announced", () => {
+    render(<DrawCard reveal={base} onDone={vi.fn()} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveFocus();
+  });
+
   it("uses the photo when there is one", () => {
     const reveal = { ...base, receiver: { ...base.receiver, avatar_url: "/a.png" } };
     render(<DrawCard reveal={reveal} onDone={vi.fn()} />);

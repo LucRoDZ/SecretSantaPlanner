@@ -155,6 +155,14 @@ describe("WaitingRoom", () => {
     drawn_at: "2026-12-01T10:00:00Z",
   };
 
+  it("does not bounce back to the reveal when opened on an unopened drawn group", async () => {
+    fetchMock.mockImplementation(() => reply(200, { ...drawn, has_opened: false }));
+    setup();
+    const link = await screen.findByRole("link", { name: t("draw.openGift") });
+    expect(link).toHaveAttribute("href", "/groups/g1/reveal");
+    expect(push).not.toHaveBeenCalled();
+  });
+
   it("shows the draw status and opening progress to the organiser", async () => {
     fetchMock.mockImplementation(() => reply(200, drawn));
     setup();

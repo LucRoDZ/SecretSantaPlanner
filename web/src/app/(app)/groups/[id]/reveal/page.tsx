@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DrawCard } from "@/components/reveal/DrawCard";
@@ -7,6 +8,7 @@ import { GiftOpening } from "@/components/reveal/GiftOpening";
 import { GiftScene } from "@/components/reveal/GiftScene";
 import { AppShell } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/Button";
+import { ApiError } from "@/lib/api";
 import { useReveal } from "@/lib/draw";
 import { useGroup } from "@/lib/groups";
 import { t } from "@/lib/i18n";
@@ -16,7 +18,8 @@ type Phase = "scene" | "opening";
 export default function RevealPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { data: group, error: groupError } = useGroup(id);
+  // Polled: a cancellation (RG15) while the gift scene is open sends the member back.
+  const { data: group, error: groupError, refetch } = useGroup(id, { poll: true });
   const reveal = useReveal(id);
   const { mutate } = reveal;
   const [phase, setPhase] = useState<Phase>("scene");
@@ -71,6 +74,24 @@ export default function RevealPage() {
   }
 
   if (reveal.isError) {
+    const cancelled = reveal.error instanceof ApiError && reveal.error.code === "GROUP_NOT_DRAWN";
+    if (cancelled) {
+      return (
+        <AppShell theme={group.theme} className="flex flex-col items-start gap-4 pt-16">
+          <p role="alert" className="text-body text-text">
+            {t("reveal.cancelled")}
+          </p>
+          <Button
+            onClick={() => {
+              void refetch();
+              goBack();
+            }}
+          >
+            {t("group.back")}
+          </Button>
+        </AppShell>
+      );
+    }
     return (
       <AppShell theme={group.theme} className="flex flex-col items-start gap-4 pt-16">
         <p role="alert" className="text-body text-text">
@@ -105,7 +126,8 @@ export default function RevealPage() {
   }
 
   return (
-    <GiftScene
+    <>
+      <GiftScene
       theme={group.theme}
       onOpen={() => {
         if (started.current) return;
@@ -113,6 +135,14 @@ export default function RevealPage() {
         setPhase("opening");
         mutate();
       }}
-    />
+      />
+      {/* Opening can wait (P5 of the spec: "close and come back later"): a way back to the group without seeing the draw. */}
+      <Link
+        href={`/groups/${id}`}
+        className="fixed left-4 top-[calc(env(safe-area-inset-top)+16px)] z-50 inline-flex min-h-11 items-center rounded-full bg-black/25 px-4 text-secondary font-semibold text-white focus-visible:outline-2 focus-visible:outline-white"
+      >
+        {t("reveal.close")}
+      </Link>
+    </>
   );
 }

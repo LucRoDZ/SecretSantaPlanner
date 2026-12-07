@@ -39,11 +39,24 @@ def _locked(db: Session, group_id: uuid.UUID) -> Group:
     return group
 
 
+def _drop_deleted_members(db: Session, group_id: uuid.UUID) -> None:
+    """RG18: a deleted account only stays in a drawn group. Once the group is open again (RG15)
+    it leaves, so a new draw never gives to, or expects a gift from, a deleted user."""
+    deleted = select(User.id).where(User.deleted_at.is_not(None))
+    db.execute(
+        delete(GroupMember).where(
+            GroupMember.group_id == group_id, GroupMember.user_id.in_(deleted)
+        )
+    )
+    db.flush()
+
+
 def launch_draw(db: Session, group_id: uuid.UUID, admin: User) -> Group:
     get_group_as_admin(db, group_id, admin)
     group = _locked(db, group_id)
     if group.status == "drawn":
         raise group_drawn()
+    _drop_deleted_members(db, group_id)
     members = list(db.scalars(select(GroupMember).where(GroupMember.group_id == group_id)))
     try:
         pairs = draw_cycle([m.user_id for m in members])
@@ -65,6 +78,7 @@ def cancel_draw(db: Session, group_id: uuid.UUID, admin: User) -> Group:
     if group.status != "drawn":
         raise group_not_drawn()
     db.execute(delete(Assignment).where(Assignment.group_id == group_id))
+    _drop_deleted_members(db, group_id)
     for m in db.scalars(select(GroupMember).where(GroupMember.group_id == group_id)):
         m.opened_at = None
     group.status = "open"
