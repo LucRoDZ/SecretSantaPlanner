@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { register, uniquePseudo } from "./helpers";
 
 test("manifest is valid and its icons are served", async ({ request }) => {
   const res = await request.get("/manifest.webmanifest");
@@ -15,12 +16,16 @@ test("manifest is valid and its icons are served", async ({ request }) => {
   }
 });
 
-test("service worker is served, registers, and never caches the API", async ({ page, request }) => {
+test("service worker is served, registers, and never caches the API", async ({ page, request, baseURL }) => {
   expect((await request.get("/sw.js")).status()).toBe(200);
   await page.goto("/login");
   const scope = await page.evaluate(async () => (await navigator.serviceWorker.ready).scope);
-  expect(scope).toContain("/");
-  await page.evaluate(() => fetch("/api/health").catch(() => null));
+  expect(scope).toBe(new URL("/", baseURL).href);
+  // Go through authenticated pages and API calls with the worker in control, then read its caches.
+  await page.reload();
+  await register(page, uniquePseudo("pw"));
+  await page.evaluate(() => fetch("/api/auth/me").catch(() => null));
+  await page.goto("/settings");
   const urls = await page.evaluate(async () => {
     const out: string[] = [];
     for (const name of await caches.keys()) {
@@ -31,4 +36,6 @@ test("service worker is served, registers, and never caches the API", async ({ p
   });
   expect(urls.length).toBeGreaterThan(0);
   expect(urls.filter((u) => u.includes("/api/"))).toEqual([]);
+  // Only the offline shell is stored: no authenticated page either.
+  expect(urls.every((u) => /\/(offline\.html|[\w-]+\.png)$/.test(new URL(u).pathname))).toBe(true);
 });

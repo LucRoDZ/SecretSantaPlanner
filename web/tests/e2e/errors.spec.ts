@@ -101,7 +101,9 @@ test("double-clicking the draw confirmation draws once, with no error", async ({
   await page.getByRole("dialog").getByRole("button", { name: en.draw.confirm }).dblclick();
 
   await expect(page).toHaveURL(/\/groups\/[0-9a-f-]{36}\/reveal$/);
-  await expect(page.getByText(/409|GROUP_DRAWN|already drawn/i)).toHaveCount(0);
+  // No error surfaced from a second POST: the sheet's error slot (role=alert) never appeared.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toHaveCount(0);
   const group = await (await page.request.get(`/api/groups/${id}`)).json();
   expect(group.status).toBe("drawn");
 

@@ -27,3 +27,4 @@ Branche `phase-5-finitions` (depuis `master` après fusion de la PR #4). Tâches
 - P5.3 : étiquette cadeau du journal de design réalisée (`components/ui/GiftTag.tsx`) pour S04, S06, S11 ; les points 1 et 10 de la checklist 19.6 (jugement visuel) restent à valider sur captures après déploiement.
 - P5.4 : e2e de limitation de connexion avec un `X-Forwarded-For` propre au test (possible en local seulement, D32) ; e2e « session expirée » par un 401 en cours d'usage (le drapeau `expired=1` ne vient que de là).
 - P5.5 : délai Playwright porté à 90 s (parcours multi-utilisateurs qui attendent le polling).
+- P5.6 : revue de clôture : 7 problèmes corrigés (page /privacy et S14 disent ce qui reste d'un compte supprimé dans un groupe tiré ; test de focus qui acceptait une ombre permanente ; assertions e2e toujours vraies (double clic, portée et cache du SW) ; coquille du SW en réseau d'abord ; 404 de la page reveal traité comme « introuvable »).

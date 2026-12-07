@@ -34,7 +34,9 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(fetch(request).catch(() => caches.match("/offline.html")));
     return;
   }
+  // Network first for the shell too: a changed icon or offline page reaches installed users
+  // without a new sw.js; the cached copy is only the offline fallback.
   if (SHELL.includes(url.pathname)) {
-    event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request)));
+    event.respondWith(fetch(request).catch(() => caches.match(request)));
   }
 });

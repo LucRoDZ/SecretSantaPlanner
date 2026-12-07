@@ -54,12 +54,20 @@ export default function RevealPage() {
   const goBack = () => router.push(`/groups/${id}`);
 
   if (groupError && !group) {
+    // RG20: a non-member (or removed member) gets 404; retrying cannot help.
+    const gone = groupError instanceof ApiError && groupError.status === 404;
     return (
       <AppShell className="flex flex-col items-start gap-4 pt-16">
         <p role="alert" className="text-body text-text">
-          {t("waitingRoom.loadFailed")}
+          {gone ? t("waitingRoom.notFoundTitle") : t("waitingRoom.loadFailed")}
         </p>
-        <Button onClick={() => void refetch()}>{t("reveal.retry")}</Button>
+        {gone ? (
+          <Link href="/groups" className="inline-flex min-h-11 items-center text-body text-accent underline">
+            {t("waitingRoom.notFoundBack")}
+          </Link>
+        ) : (
+          <Button onClick={() => void refetch()}>{t("reveal.retry")}</Button>
+        )}
       </AppShell>
     );
   }

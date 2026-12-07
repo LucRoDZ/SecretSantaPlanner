@@ -105,20 +105,27 @@ test("group screens: waiting room, settings, join, leave sheet, gift, card, afte
 });
 
 test("keyboard only: register then create a group, focus always visible", async ({ page }) => {
-  /** The focused element, or a wrapper that shows focus-within, has a non-empty outline or shadow ring. */
+  /** The focused element, or a wrapper that shows focus-within, draws a ring only while focused: an
+   * outline, or a box-shadow that differs from the one it has unfocused (a permanent shadow does not count). */
   const focusVisible = async (step: string) => {
     const result = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
-      const ring = (e: Element) => {
-        const s = getComputedStyle(e);
-        return (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== "none";
-      };
-      let node: Element | null = el;
-      let visible = false;
-      while (node && node !== document.body && node.matches(":focus-within")) {
-        if (ring(node)) visible = true;
-        node = node.parentElement;
+      const chain: Element[] = [];
+      for (let n: Element | null = el; n && n !== document.body && n.matches(":focus-within"); n = n.parentElement) {
+        chain.push(n);
+      }
+      const focused = chain.map((n) => {
+        const s = getComputedStyle(n);
+        return { outline: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0, shadow: s.boxShadow };
+      });
+      let visible = focused.some((f) => f.outline);
+      if (!visible && focused.some((f) => f.shadow !== "none")) {
+        // Shadow only: it counts if it is not there at rest (a permanent shadow is no focus ring).
+        el.blur();
+        const resting = chain.map((n) => getComputedStyle(n).boxShadow);
+        el.focus(); // after keyboard navigation, programmatic focus still matches :focus-visible
+        visible = focused.some((f, i) => f.shadow !== "none" && f.shadow !== resting[i]);
       }
       // Chromium's native calendar button inside a date field is a tab stop whose focus ring the browser
       // draws itself; the host input then reports no :focus at all.
