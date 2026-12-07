@@ -30,21 +30,21 @@
   - Tests : `i18n` (clé connue, clé absente), `api.ts` (en-tête, parsing d'erreur, erreur réseau).
   - Fin : `cd web && pnpm lint && pnpm typecheck && pnpm vitest run && pnpm build` vert.
 
-- [ ] **1.4 Primitives d'interface : saisie et identité**
+- [x] **1.4 Primitives d'interface : saisie et identité** (8dd8ebb, 67c7fd1)
   - Résultat : composants de base habillés selon 8.5 et 8.7.
   - Fichiers : `web/src/components/ui/{Button,TextField,PasswordField,Avatar,AvatarStack,Badge,ProgressBar,Switch,SegmentedControl}.tsx` et leurs tests.
   - Comportement : Button primaire/secondaire/danger/fantôme, désactivé, chargement (désactivé pendant l'envoi, anti double clic), 50 px ; TextField à libellé flottant avec erreur liée par `aria-describedby` ; Avatar photo ou initiale, `alt` ; cibles ≥ 44 px.
   - Tests : rendu des états, accessibilité des libellés, double clic ignoré en chargement.
   - Fin : `cd web && pnpm vitest run src/components/ui` vert.
 
-- [ ] **1.5 Primitives d'interface : structure**
+- [x] **1.5 Primitives d'interface : structure** (39945bf)
   - Résultat : navigation, feuilles et retours utilisateur.
   - Fichiers : `web/src/components/ui/{NavBar,ActionBar,Sheet,ConfirmSheet,Toast,GroupedList}.tsx`, `web/src/components/layout/AppShell.tsx` et tests.
   - Comportement : grand titre qui se réduit au défilement ; flou seulement sur NavBar et ActionBar ; Sheet (Radix Dialog) en feuille basse avec poignée, focus piégé, Échap ; ConfirmSheet = titre + conséquence + boutons, saisie de confirmation facultative ; largeur max 480 px ; zones sûres.
   - Tests : ouverture/fermeture, focus, confirmation par saisie, toast annoncé (`role="status"`).
   - Fin : `cd web && pnpm vitest run src/components` vert.
 
-- [ ] **1.6 Accueil S01 et journal de design**
+- [x] **1.6 Accueil S01 et journal de design** (417f324, 10d2adb)
   - Résultat : page d'accueil asymétrique et décisions de direction écrites.
   - Fichiers : `web/src/app/(public)/page.tsx`, `web/src/components/brand/{Logo,HomeIllustration}.tsx` (SVG dessiné), `docs/design-log.md`.
   - Comportement : un message dans la voix 19.3, une illustration, “Create account” et “Log in” ; le journal liste police, couleurs, rayons, rôle du rouge, élément distinctif, cinq directions pour S01/S04/S06/S09 avec les deux plus attendues rejetées et la raison.
@@ -58,21 +58,21 @@
   - Tests : une fixture par règle (doit échouer) et une fixture propre (doit passer).
   - Fin : `scripts/tests/check-slop.test.sh && scripts/check-slop.sh` vert.
 
-- [ ] **1.8 Docker Compose de développement**
+- [x] **1.8 Docker Compose de développement** (b8acc70)
   - Résultat : `docker compose up` lance db, api et web.
   - Fichiers : `docker-compose.yml`, `.env.example`, `.gitignore`, `.dockerignore`, `README.md` (installation et lancement).
   - Comportement : PostgreSQL 16 avec healthcheck, API attend la base et applique les migrations, web sur :3000, volume avatars, aucun secret réel.
   - Tests : aucun (observation).
   - Fin : `docker compose up -d --build && curl -sf localhost:3000/api/health` renvoie `"ok"`.
 
-- [ ] **1.9 Chaîne de contrat OpenAPI (pilote)**
+- [x] **1.9 Chaîne de contrat OpenAPI (pilote)** (ab2a87b)
   - Résultat : types web générés depuis l'API.
   - Fichiers : `api/scripts/export_openapi.py`, `web/openapi.json`, `web/src/lib/api-types.ts`, script `gen:api` de `web/package.json`.
   - Comportement : export sans base ni serveur ; `pnpm gen:api` régénère les deux fichiers.
   - Tests : aucun (la CI contrôle la dérive).
   - Fin : `pnpm --dir web gen:api && git diff --exit-code web/` vert.
 
-- [ ] **1.10 Intégration continue**
+- [x] **1.10 Intégration continue** (58c4542)
   - Résultat : CI sur chaque push et PR.
   - Fichiers : `.github/workflows/ci.yml`.
   - Comportement : jobs `slop`, `api` (service PostgreSQL 16), `web` (lint, typecheck, tests, build), `contract` (dérive des types), `e2e` (compose + Playwright, rapport en artefact) ; cache uv et pnpm.
