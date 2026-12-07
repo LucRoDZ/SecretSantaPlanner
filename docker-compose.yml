@@ -28,6 +28,8 @@ services:
       # Requests arrive through the web container's /api rewrite: trust its X-Forwarded-For so the
       # per-IP rate limit sees the real client. The API port is only published on 127.0.0.1.
       FORWARDED_ALLOW_IPS: "*"
+      # End-to-end runs log in many times from one machine; production keeps the spec's 5/minute.
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-100/minute}
     volumes:
       - avatars:/data/avatars
     ports:

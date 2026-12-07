@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     avatar_dir: str = "./data/avatars"
     log_level: str = "INFO"
     environment: Literal["dev", "test", "prod"] = "dev"
+    # Spec F02: 5 per minute per IP. Only the local/e2e compose raises it (many logins per run).
+    login_rate_limit: str = "5/minute"
 
 
 settings = Settings()

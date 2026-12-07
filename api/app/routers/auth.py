@@ -5,6 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, File, Form, Request, Response, UploadFile
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.db import get_db
 from app.core.ratelimit import limiter
 from app.core.security import (
@@ -22,7 +23,7 @@ from app.services.avatars import MAX_AVATAR_BYTES, avatar_url
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
-LOGIN_RATE = "5/minute"
+LOGIN_RATE = settings.login_rate_limit
 
 
 def _user_out(user: User) -> UserOut:
