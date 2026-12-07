@@ -9,13 +9,13 @@
 
 > Contrat, vagues, avancement : `docs/phase-5.md`.
 
-- [ ] **5.1 États et retours sur chaque action**
+- [x] **5.1 États et retours sur chaque action** (77c9c1e)
   - Fichiers : composants existants concernés, `docs/design-log.md` (checklist 19.6 par écran).
   - Comportement : chaque mutation a chargement, erreur précise (voix 19.3) et réussite (toast) ; aucun “Something went wrong”.
   - Tests : un test par mutation qui n'en avait pas.
   - Fin : checklist 19.6 cochée pour S01–S16 dans le journal, `pnpm vitest run` vert.
 
-- [ ] **5.2 PWA**
+- [x] **5.2 PWA** (8556806)
   - Fichiers : `web/public/manifest.webmanifest`, icônes, `web/public/sw.js`, enregistrement dans `layout.tsx`.
   - Comportement : installable, page hors ligne simple, aucune réponse d'API mise en cache.
   - Tests : e2e : manifeste valide et service worker enregistré.
@@ -31,12 +31,12 @@
   - Comportement : données collectées, durée, suppression en un geste, aucune adresse e-mail.
   - Fin : `pnpm vitest run` vert et page accessible sans compte.
 
-- [ ] **5.5 Bout en bout des cas d'erreur**
+- [x] **5.5 Bout en bout des cas d'erreur** (0b90bd7)
   - Fichiers : `web/tests/e2e/errors.spec.ts`.
   - Comportement : lien d'un groupe tiré, groupe plein (50 créés par l'API), lien invalide, limitation de connexion, double clic sur “Start the draw” (un seul tirage), session expirée.
   - Fin : `pnpm --dir web exec playwright test errors` vert.
 
-- [ ] **5.6 README et documentation d'exploitation**
+- [x] **5.6 README et documentation d'exploitation** (4cad583)
   - Fichiers : `README.md`, `.env.example`.
   - Comportement : installation, lancement, tests, architecture, déploiement (renvoie à la phase 6).
   - Fin : un clone vierge suit le README jusqu'au `docker compose up` sans étape manquante.
