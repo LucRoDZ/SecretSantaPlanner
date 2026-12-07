@@ -53,4 +53,4 @@ Toutes les phases sont archivées dans `docs/archive/`.
 
 ## Problèmes bloquants
 
-STOP: validation requise
+ALL DONE
