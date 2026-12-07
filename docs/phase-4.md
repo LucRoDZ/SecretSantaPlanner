@@ -7,9 +7,9 @@ Branche `phase-4-tirage` (depuis `master` après fusion de la PR #3). Tâches 4.
 | Vague | Cluster | Tâches | Par | Statut | Commits |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Contrat | 4.1 | pilote | fait | 20947f1 |
-| 1 | A Tirage API | 4.2, 4.3, 4.4 | worker | à faire | |
-| 1 | B Scène cadeau | 4.5, 4.6, 4.7 | worker | à faire | |
-| 1 | C Tirage dans le groupe | 4.8 | worker | à faire | |
+| 1 | A Tirage API | 4.2, 4.3, 4.4 | worker | fait | 13c5b71, 58b1610, 0c5cc28 |
+| 1 | B Scène cadeau | 4.5, 4.6, 4.7 | worker | fait | 9edba6c, 0b9ef08, afa3dd3 |
+| 1 | C Tirage dans le groupe | 4.8 | worker | fait | 19daefd |
 | 2 | D Bout en bout | 4.9 | pilote | à faire | |
 
 ## Contrat (figé pour la phase)
@@ -34,3 +34,4 @@ Boutons par texte : `draw.start`, `draw.confirm`, `reveal.tapToOpen` (le cadeau 
 ## Décisions de la phase
 - P4.1 : R20–R22 dans `app/routers/draw.py` : un seul worker API (4.2 à 4.4 se suivent).
 - P4.2 : `GroupDetail.has_opened` et `RevealReceiver.is_deleted` ajoutés au schéma du cahier : la bascule S09/S12 et l'affichage d'un bénéficiaire supprimé en ont besoin.
+- P4.3 : la concurrence de deux lancements est prouvée par le verrou (second appel → `GROUP_DRAWN`) ; une vraie course est impossible avec la session de test partagée.

@@ -14,43 +14,43 @@
   - Fichiers : `api/alembic/versions/0004_assignments.py`, `api/app/models/assignment.py`, `api/app/schemas/reveal.py`, `api/app/routers/groups.py` (signatures), `web/src/lib/api-types.ts`, `web/src/messages/en.json`.
   - Fin : migration montée/descendue ; `pnpm gen:api` sans dérive.
 
-- [ ] **4.2 Algorithme et contraintes**
+- [x] **4.2 Algorithme et contraintes** (13c5b71)
   - Fichiers : `api/app/services/draw.py` (`draw_cycle`), `api/app/tests/{test_draw_cycle,test_assignment_constraints}.py`.
   - Comportement : section 13.
   - Tests : 1 000 tirages de 3 à 50 membres (cycle unique, aucun auto-tirage, chacun tiré une fois) ; moins de 3 → exception ; en base, auto-tirage et bénéficiaire en double refusés.
   - Fin : `uv run pytest -q app/tests/test_draw_cycle.py app/tests/test_assignment_constraints.py` vert.
 
-- [ ] **4.3 Lancer et annuler (R20, R21)**
+- [x] **4.3 Lancer et annuler (R20, R21)** (58b1610)
   - Fichiers : `api/app/services/draw.py` (`launch_draw`, `cancel_draw`), `api/app/routers/groups.py` (handlers), `api/app/tests/test_draw_routes.py`.
   - Comportement : transaction, `SELECT … FOR UPDATE`, `NOT_ENOUGH_MEMBERS`, `GROUP_DRAWN` ; annulation : paires supprimées, `opened_at` remis à zéro, statut `open`, `draw_cancelled_at` posé (RG15) ; `GROUP_NOT_DRAWN`.
   - Tests : droits, deux lancements simultanés (un seul réussit), annulation puis nouveau tirage.
   - Fin : `uv run pytest -q app/tests/test_draw_routes.py` vert.
 
-- [ ] **4.4 Révélation R22 et confidentialité**
+- [x] **4.4 Révélation R22 et confidentialité** (0c5cc28)
   - Fichiers : `api/app/routers/groups.py` (handler reveal), `api/app/tests/{test_reveal,test_privacy}.py`.
   - Comportement : renvoie seulement le bénéficiaire de l'appelant, ses idées et le budget ; `opened_at` posé une fois (idempotent) ; `opened_count` pour l'administrateur seulement.
   - Tests : `test_privacy` appelle chaque route GET et POST de groupe en tant que chaque membre (administrateur compris) et vérifie qu'aucune réponse ne contient le bénéficiaire d'un autre ni les idées d'un non-bénéficiaire (RG12, RG13, RG17).
   - Fin : `uv run pytest -q app/tests/test_reveal.py app/tests/test_privacy.py` vert.
 
-- [ ] **4.5 Cadeau fermé S09**
+- [x] **4.5 Cadeau fermé S09** (9edba6c)
   - Fichiers : `web/src/components/reveal/{GiftScene,Snow,GiftBox}.tsx`, tests.
   - Comportement : plein écran, dégradé vers le rouge sombre du thème (seul dégradé autorisé), neige CSS légère, oscillation de 2°, “Tap to open” ; activable au clavier ; `prefers-reduced-motion` coupe neige et oscillation.
   - Tests : rendu, mouvement réduit, activation clavier.
   - Fin : `pnpm vitest run src/components/reveal/GiftScene` vert.
 
-- [ ] **4.6 Ouverture S10 et carte S11**
+- [x] **4.6 Ouverture S10 et carte S11** (0b9ef08)
   - Fichiers : `web/src/components/reveal/{GiftOpening,DrawCard}.tsx`, tests.
   - Comportement : couvercle, confettis rouge/blanc/argent, flash chaud, carte retournée en 1,2 s ; carte : photo, nom (serif), “You're giving a gift to…”, budget, idées ou état sans idées, “Got it” ; mouvement réduit = fondu simple.
   - Tests : avec/sans photo, avec/sans idées, mouvement réduit sans confettis.
   - Fin : `pnpm vitest run src/components/reveal` vert.
 
-- [ ] **4.7 Page de révélation**
+- [x] **4.7 Page de révélation** (afa3dd3)
   - Fichiers : `web/src/app/(app)/groups/[id]/reveal/page.tsx`, tests.
   - Comportement : appelle R22 à l'ouverture ; si déjà ouvert, montre directement la carte ; “Got it” revient au groupe.
   - Tests : premier passage, retour.
   - Fin : `pnpm vitest run src/app` vert.
 
-- [ ] **4.8 Tirage et après tirage S07, S12, F21**
+- [x] **4.8 Tirage et après tirage S07, S12, F21** (19daefd)
   - Fichiers : `web/src/components/group/{StartDrawButton,DrawConfirmSheet,DrawStatus,OpenProgress,CancelDrawSheet,DrawCancelledBanner}.tsx`, `web/src/components/group/WaitingRoom.tsx`, tests.
   - Comportement : bouton “Start the draw” inactif sous 3 avec explication ; confirmation ; tous les écrans ouverts basculent en moins de 6 s quand le statut passe à `drawn` (transition 8.6) ; S12 : “See my draw again”, progression administrateur “5 of 8 have opened”, annulation discrète ; bannière “The draw was cancelled” jusqu'à fermeture.
   - Tests : inactif sous 3, bascule sur changement de statut, progression, bannière.
