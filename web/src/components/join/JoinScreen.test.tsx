@@ -56,6 +56,8 @@ describe("JoinScreen", () => {
     renderScreen();
     expect(await screen.findByText("Cousins 2026")).toBeInTheDocument();
     expect(screen.getByText(t("join.organisedBy", { name: "marie" }))).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Cousins 2026" })).toBeInTheDocument();
+    expect(screen.getByText(t("join.participants", { count: 4 }))).toBeInTheDocument();
     expect(screen.getByRole("link", { name: t("join.createAccount") })).toHaveAttribute(
       "href",
       "/register?next=%2Fjoin%2Fabc123",
