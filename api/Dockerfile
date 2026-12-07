@@ -10,10 +10,10 @@ COPY alembic.ini ./
 RUN uv sync --frozen --no-dev
 
 FROM python:3.12-slim
-RUN useradd --create-home --uid 10001 app
+RUN useradd --create-home --uid 10001 app && mkdir -p /data/avatars && chown app:app /data/avatars
 WORKDIR /app
 COPY --from=build --chown=app:app /app /app
-ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
+ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 AVATAR_DIR=/data/avatars
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
