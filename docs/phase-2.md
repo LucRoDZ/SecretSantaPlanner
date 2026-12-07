@@ -52,3 +52,4 @@ Champs trouvés par leur libellé (`auth.pseudoLabel`, `auth.passwordLabel`, `au
 - P2.4 : titre de S03 « Log in to your Secret Santas » plutôt que « Welcome back » (proche des formules interdites en 19.3).
 - P2.5 : B lancé dès la fusion de A, sans attendre C et D (fichiers disjoints).
 - P2.6 : l'e2e a révélé deux défauts corrigés par le pilote : type MIME des avatars (85932e4), limite de connexion atteinte par les relances e2e (f3f1f8e).
+- P2.7 : revue de clôture : 4 importants (redirection ouverte via next, X-Forwarded-For de confiance pour tous, erreurs serveur non annoncées, erreur photo non reliée) et 2 nits, corrigés en 8c941f2.
