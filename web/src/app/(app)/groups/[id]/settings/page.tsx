@@ -37,7 +37,7 @@ export default function GroupSettingsPage() {
     return (
       <AppShell>
         <div role="alert" className="flex flex-col items-start gap-4 pt-16">
-          <h1 className="text-large-title font-bold tracking-tight text-text">
+          <h1 className="font-voice text-large-title font-bold tracking-tight text-text">
             {notFound ? t("waitingRoom.notFoundTitle") : t("waitingRoom.loadFailed")}
           </h1>
           {notFound ? <p className="text-body text-text-2">{t("waitingRoom.notFoundBody")}</p> : null}

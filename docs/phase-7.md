@@ -54,3 +54,4 @@ Branche `phase-7-refonte`. Direction : `docs/design-log.md` section 7. Référen
 - P7.6 : composants morts retirés (`GiftTag`, `InviteShare`, `AdminMenu`, props `trailing`/`voice`) ; aperçu public avec date et budget (D42).
 - P7.7 : `a11y.spec` en clair seulement ; parcours clavier adapté aux étapes.
 - P7.8 : revue de clôture : 6 problèmes corrigés (double création pendant la navigation, cibles de 40 px, focus invisible du champ date, focus perdu à l'étape 2, « max »/« min » en dur, thème appliqué sur la révélation) ; code mort et 15 clés inutilisées retirés ; exception du champ date retirée du test clavier.
+- P7.9 : typographie mixte à la demande de l'utilisateur : Outfit pour les titres d'écran, les grands nombres et le nom tiré ; police du système et échelle de `/opt/inventaire/docs/hig.md` pour le reste (titre 34/41, corps 17/22, secondaire 15/20, chiffres tabulaires).

@@ -10,7 +10,7 @@ export interface PageTitleProps {
 export function PageTitle({ children, sub, className }: PageTitleProps) {
   return (
     <div className={cn("text-left", className)}>
-      <h1 className="text-large-title font-bold leading-[1.05] tracking-tight text-text">
+      <h1 className="font-voice text-large-title font-bold tracking-tight text-text">
         {children}
       </h1>
       {sub ? <p className="mt-3 text-body text-text-2">{sub}</p> : null}

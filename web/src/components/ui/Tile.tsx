@@ -19,7 +19,7 @@ export function Tile({ label, value, onClick, href, className }: TileProps) {
   const content = (
     <>
       <span className="block text-secondary text-text-2">{label}</span>
-      <span className="mt-1 block text-title font-semibold text-text">{value}</span>
+      <span className="mt-1 block text-title font-semibold tabular-nums text-text">{value}</span>
     </>
   );
   if (href) {

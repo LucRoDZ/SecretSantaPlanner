@@ -61,7 +61,7 @@ function AmountStepper({ label, amount, currency, size, disabled, onChange }: St
       </button>
       <output
         aria-label={t("groupForm.amountLabel", { label, amount: formatAmount(amount, currency) })}
-        className={cn("flex items-baseline gap-1 font-bold tracking-tight text-text", big ? "text-display" : "text-[40px]")}
+        className={cn("flex items-baseline gap-1 font-voice font-bold tracking-tight text-text", big ? "text-display" : "text-[40px]")}
       >
         <span>{amount}</span>
         <span aria-hidden className={cn("text-text-2", big ? "text-title" : "text-secondary")}>

@@ -156,7 +156,7 @@ export function WaitingRoom({ groupId }: { groupId: string }) {
 
         <div className="flex flex-col gap-1">
           <p className="flex items-baseline gap-3">
-            <span className="text-display font-bold leading-none tracking-tight">{count}</span>
+            <span className="font-voice text-display font-bold leading-none tracking-tight">{count}</span>
             <span className="text-title font-semibold text-text-2">{t("waitingRoom.joined")}</span>
           </p>
           <p className="text-body text-text-2">

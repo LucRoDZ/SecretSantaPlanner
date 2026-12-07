@@ -56,5 +56,3 @@ Phases 1 à 7 archivées dans `docs/archive/`.
 - D42 : l'aperçu public du lien (F12) montre aussi la date d'échange et le budget, comme l'invitation de la référence ; rien d'autre.
 
 ## Problèmes bloquants
-
-STOP: validation requise

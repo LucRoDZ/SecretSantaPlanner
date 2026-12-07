@@ -1,5 +1,5 @@
 /* Phase 7 direction (docs/design-log.md section 7): white everywhere, one light scheme only,
-   soft grey tiles without borders, one warm red for the main action, Outfit for all text. */
+   soft grey tiles without borders, one warm red for the main action, Outfit for titles only. */
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
@@ -27,15 +27,23 @@
   --radius-button: 999px;
   --radius-sheet: 28px;
 
-  --font-ui: "Outfit Variable", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-voice: "Outfit Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* P7.9: Outfit only for what is read at a glance (screen titles, big numbers, the drawn name);
+     everything else is the system font with the scale of /opt/inventaire/docs/hig.md. */
+  --font-ui: system-ui, -apple-system, "SF Pro Text", Roboto, "Segoe UI", sans-serif;
+  --font-voice: "Outfit Variable", system-ui, -apple-system, sans-serif;
 
   --text-display: 64px;
-  --text-large-title: 36px;
-  --text-title: 24px;
+  --text-display--line-height: 1;
+  --text-large-title: 34px;
+  --text-large-title--line-height: 41px;
+  --text-title: 22px;
+  --text-title--line-height: 28px;
   --text-body: 17px;
+  --text-body--line-height: 22px;
   --text-secondary: 15px;
+  --text-secondary--line-height: 20px;
   --text-caption: 13px;
+  --text-caption--line-height: 18px;
 }
 
 /* Group themes keep only their accent; text and surfaces never change. */

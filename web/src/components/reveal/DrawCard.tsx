@@ -41,7 +41,7 @@ export function DrawCard({ reveal, onDone }: DrawCardProps) {
         <h2
           ref={heading}
           tabIndex={-1}
-          className="text-large-title font-bold leading-[1.05] tracking-tight text-text focus:outline-none"
+          className="font-voice text-large-title font-bold tracking-tight text-text focus:outline-none"
         >
           {name}
         </h2>

@@ -25,7 +25,7 @@ export default function InvitePage() {
     return (
       <AppShell>
         <div role="alert" className="flex flex-col items-start gap-4 pt-16">
-          <h1 className="text-large-title font-bold tracking-tight text-text">
+          <h1 className="font-voice text-large-title font-bold tracking-tight text-text">
             {t("waitingRoom.loadFailed")}
           </h1>
           <Button onClick={() => void refetch()}>{t("groups.retry")}</Button>
