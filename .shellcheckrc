@@ -1,0 +1,2 @@
+# $VARS inside single quotes are expanded by the container shell (docker compose exec ... sh -c), on purpose.
+disable=SC2016
