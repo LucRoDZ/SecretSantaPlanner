@@ -226,5 +226,18 @@
     "deleteTitle": "Delete {name}?",
     "deleteConsequence": "The group, its members and every gift idea are gone for good. This cannot be undone.",
     "deleteConfirm": "Delete forever"
+  },
+  "reveal": {
+    "title": "Your Secret Santa draw is in",
+    "subtitle": "One name, just for you. Make sure nobody is reading over your shoulder.",
+    "tapToOpen": "Tap to open",
+    "givingTo": "You're giving a gift to…",
+    "budgetLabel": "Budget",
+    "ideasLabel": "Their gift ideas",
+    "noIdeas": "No ideas yet. Ask around, or go with your gut.",
+    "gotIt": "Got it",
+    "error": "We could not open your gift just now. Check your connection and try again.",
+    "retry": "Try again",
+    "loading": "Wrapping things up…"
   }
 }
